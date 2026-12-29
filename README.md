@@ -47,6 +47,16 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m fastf1 auth f1tv --authenticate
 ```
 
+## Menjalankan Feature Store & Dynamic Bayesian Ratings (Sprint 2)
+```powershell
+# Membangun latent_ratings.parquet dan 5 tabel checkpoint anti-leakage di data/processed/
+.\.venv\Scripts\python.exe -m f1_predictor.features.build_dataset --start-season 2018 --end-season 2026
+
+# Backfill historis resumable (aman rate limit)
+.\.venv\Scripts\python.exe scripts/backfill_history.py --mode full-openf1 --seasons 2026 2025 2024 2023
+.\.venv\Scripts\python.exe scripts/backfill_history.py --mode full-mirror --seasons 2022 2021
+```
+
 ## Menjalankan Unit & Integration Tests
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
@@ -55,7 +65,7 @@ python -m venv .venv
 ## Status Roadmap
 - [x] **Phase 0:** Setup struktur proyek & virtual environment terisolasi
 - [x] **Phase 1 (Sprint 1):** Studi Regulasi FIA 2027, Pipeline Ingestion Fast-F1/OpenF1, Metadata Sirkuit, & Audit Data Musim 2026
-- [ ] **Phase 2 (Sprint 2):** Dynamic Bayesian State-Space Ratings & Anti-Leakage Checkpoint Feature Store
+- [x] **Phase 2 (Sprint 2):** Dynamic Bayesian State-Space Ratings (2-Tier Regime Reset) & Anti-Leakage Checkpoint Feature Store (`CP-0`, `CP-S1`, `CP-S2`, `CP-Q`, `CP-R`)
 - [ ] **Phase 3 (Sprint 3):** Strong Baselines, Listwise GBDT, Kalibrasi, & Backtesting Kronologis
 - [ ] **Phase 4 (Sprint 4):** Neural Set-Ranker (PyTorch) & Ensembling
 - [ ] **Phase 5 (Sprint 5):** Live 2027 Inference CLI & Portfolio Presentation

@@ -147,13 +147,16 @@ def upsert_table(
 def get_ingested_session_keys(
     results_df: pd.DataFrame,
     laps_df: pd.DataFrame,
+    *,
+    results_only: bool = False,
 ) -> set[tuple[int, int, str]]:
     """Return ``(season, round, session_type)`` keys that are already validly stored.
 
-    A session is considered validly stored when it has at least one row in
-    ``session_results`` AND at least one row in ``laps``.
+    When ``results_only=False`` (default), requires at least one row in BOTH
+    ``session_results`` and ``laps``. When ``results_only=True`` (e.g. 2018–2020
+    warm-start ingestion), checks ``session_results`` only.
     """
-    if results_df.empty or laps_df.empty:
+    if results_df.empty:
         return set()
     res_keys = set(
         zip(
@@ -162,6 +165,10 @@ def get_ingested_session_keys(
             results_df["session_type"].astype(str),
         )
     )
+    if results_only:
+        return res_keys
+    if laps_df.empty:
+        return set()
     lap_keys = set(
         zip(
             laps_df["season"].astype(int),
@@ -562,6 +569,8 @@ def _load_session_with_retry(
     round_number: int,
     raw_session_name: str,
     *,
+    load_laps: bool = True,
+    load_weather: bool = True,
     load_telemetry: bool = False,
     max_retries: int = 3,
     backoff_seconds: float = 5.0,
@@ -572,9 +581,9 @@ def _load_session_with_retry(
         try:
             session = fastf1.get_session(season, round_number, raw_session_name)
             session.load(
-                laps=True,
+                laps=load_laps,
                 telemetry=load_telemetry,
-                weather=True,
+                weather=load_weather,
                 messages=False,
             )
             return session
@@ -611,6 +620,7 @@ def ingest_season(
     max_retries: int = 3,
     request_delay_sec: float = 0.0,
     source: str = "auto",
+    results_only: bool = False,
 ) -> IngestionSummary:
     """Incrementally ingest a single Championship season into Silver Parquet tables.
 
@@ -627,6 +637,8 @@ def ingest_season(
         source: Data backend strategy: ``"auto"`` (Fast-F1 primary, falling back to OpenF1
             historical API for >=2023 if Fast-F1 live timing is unauthenticated/unavailable),
             ``"fastf1"`` (Fast-F1 only), or ``"openf1"`` (OpenF1 + Fast-F1 schedule).
+        results_only: If True, load only Fast-F1/Ergast ``session_results`` (no laps/weather),
+            ideal for fast 2018–2020 warm-start ingestion without F1 TV credentials.
 
     Returns:
         An ``IngestionSummary`` detailing ingested, skipped, and failed sessions.
@@ -634,7 +646,11 @@ def ingest_season(
     enable_fastf1_cache(cache_dir)
     raw_dir.mkdir(parents=True, exist_ok=True)
     summary = IngestionSummary(seasons_processed=[season])
-    openf1_client = OpenF1Client(cache_dir) if source in {"auto", "openf1"} else None
+    openf1_client = (
+        OpenF1Client(cache_dir)
+        if (not results_only and source in {"auto", "openf1"})
+        else None
+    )
 
     logger.info("Fetching %d event schedule from Fast-F1...", season)
     schedule = fastf1.get_event_schedule(season, include_testing=False)
@@ -649,7 +665,11 @@ def ingest_season(
     laps_df = read_existing_table(raw_dir, "laps", season)
     weather_df = read_existing_table(raw_dir, "weather", season)
 
-    existing_keys = set() if force else get_ingested_session_keys(results_df, laps_df)
+    existing_keys = (
+        set()
+        if force
+        else get_ingested_session_keys(results_df, laps_df, results_only=results_only)
+    )
     normalized_filter = (
         {normalize_session_type(s, season=season) for s in sessions_filter}
         if sessions_filter
@@ -657,6 +677,9 @@ def ingest_season(
     )
     rounds_set = set(rounds) if rounds else None
     now_utc = pd.Timestamp.now(tz="UTC")
+    # Once Fast-F1 live timing fails (e.g. HTTP 401 without F1 TV) on a >=2023 season,
+    # skip redundant live-timing probes on subsequent sessions and enrich via OpenF1 directly.
+    fastf1_livetiming_unavailable = False
 
     for _, ev in schedule.iterrows():
         round_num = int(ev["RoundNumber"])
@@ -713,12 +736,23 @@ def ingest_season(
                 weather_part = empty_dataframe("weather")
                 backend_used = "fastf1"
 
-                if source in {"auto", "fastf1"}:
+                use_fastf1 = source in {"auto", "fastf1"} and not (
+                    fastf1_livetiming_unavailable
+                    and season >= MIN_OPENF1_SEASON
+                    and canonical_type not in {"Q", "S", "R"}
+                )
+                if use_fastf1:
+                    want_laps = (not results_only) and not (
+                        fastf1_livetiming_unavailable and season >= MIN_OPENF1_SEASON
+                    )
+                    want_weather = want_laps
                     session = _load_session_with_retry(
                         season,
                         round_num,
                         raw_session_name,
-                        load_telemetry=load_telemetry,
+                        load_laps=want_laps,
+                        load_weather=want_weather,
+                        load_telemetry=load_telemetry and want_laps,
                         max_retries=max_retries,
                     )
                     res_part = extract_session_results_frame(
@@ -729,26 +763,32 @@ def ingest_season(
                         raw_session_name=raw_session_name,
                         session_date_utc=session_dt_utc,
                     )
-                    laps_part = extract_laps_frame(
-                        session,
-                        season=season,
-                        round_number=round_num,
-                        session_type=canonical_type,
-                    )
-                    weather_part = extract_weather_frame(
-                        session,
-                        season=season,
-                        round_number=round_num,
-                        session_type=canonical_type,
-                    )
+                    if want_laps:
+                        laps_part = extract_laps_frame(
+                            session,
+                            season=season,
+                            round_number=round_num,
+                            session_type=canonical_type,
+                        )
+                        weather_part = extract_weather_frame(
+                            session,
+                            season=season,
+                            round_number=round_num,
+                            session_type=canonical_type,
+                        )
+                        if laps_part.empty and season >= MIN_OPENF1_SEASON and source == "auto":
+                            fastf1_livetiming_unavailable = True
 
-                needs_openf1 = source == "openf1" or (
-                    source == "auto"
-                    and season >= MIN_OPENF1_SEASON
-                    and (laps_part.empty or res_part.empty)
+                needs_openf1 = (not results_only) and (
+                    source == "openf1"
+                    or (
+                        source == "auto"
+                        and season >= MIN_OPENF1_SEASON
+                        and (laps_part.empty or res_part.empty)
+                    )
                 )
                 if needs_openf1 and openf1_client is not None:
-                    if source == "auto":
+                    if source == "auto" and not fastf1_livetiming_unavailable:
                         logger.info(
                             "  [FALLBACK->OpenF1] Fast-F1 live timing unavailable for %d R%02d %s "
                             "(configure F1_USERNAME/F1_PASSWORD for F1TV live timing); "
@@ -779,7 +819,9 @@ def ingest_season(
                 results_df = upsert_table(results_df, res_part, "session_results")
                 laps_df = upsert_table(laps_df, laps_part, "laps")
                 weather_df = upsert_table(weather_df, weather_part, "weather")
-                if not res_part.empty and not laps_part.empty:
+                if results_only and not res_part.empty:
+                    existing_keys.add(key)
+                elif not res_part.empty and not laps_part.empty:
                     existing_keys.add(key)
                 summary.sessions_ingested.append(key)
                 round_dirty = True
@@ -832,6 +874,7 @@ def ingest_seasons(
     max_retries: int = 3,
     request_delay_sec: float = 0.0,
     source: str = "auto",
+    results_only: bool = False,
 ) -> IngestionSummary:
     """Run incremental ingestion across multiple Championship seasons."""
     combined = IngestionSummary()
@@ -850,6 +893,7 @@ def ingest_seasons(
             max_retries=max_retries,
             request_delay_sec=request_delay_sec,
             source=source,
+            results_only=results_only,
         )
         combined.seasons_processed.extend(part.seasons_processed)
         combined.sessions_ingested.extend(part.sessions_ingested)
@@ -934,6 +978,11 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         help="Backend source strategy: auto (Fast-F1 primary + OpenF1 fallback), fastf1, or openf1.",
     )
     parser.add_argument(
+        "--results-only",
+        action="store_true",
+        help="Load only session_results (no laps/weather) for fast 2018-2020 warm-start backfill.",
+    )
+    parser.add_argument(
         "--log-level",
         type=str,
         default="INFO",
@@ -973,6 +1022,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         max_retries=args.max_retries,
         request_delay_sec=args.delay,
         source=args.source,
+        results_only=args.results_only,
     )
 
     logger.info(

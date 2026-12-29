@@ -99,6 +99,8 @@ class OpenF1Client:
                 return []
             if resp.status_code == 429:
                 wait = max(2.5 * attempt, float(resp.headers.get("Retry-After", 3)))
+                # Adaptively pace subsequent calls to OpenF1's 30 req/min free tier
+                self.min_interval_sec = max(self.min_interval_sec, 2.05)
                 logger.warning(
                     "OpenF1 429 rate-limited on %s (attempt %d/%d); sleeping %.1fs",
                     endpoint,
@@ -279,17 +281,31 @@ def fetch_openf1_session_tables(
     pit_raw = client.get("pit", {"session_key": session_key})
     rc_raw = client.get("race_control", {"session_key": session_key})
 
-    # Optional starting grid for Race / Sprint (keyed on Qualifying / SQ session in OpenF1)
+    # Optional starting grid for Race / Sprint (keyed on Qualifying / SQ session in same meeting)
     grid_by_num: dict[str, float] = {}
     if session_type in {"R", "S"}:
         q_type = "Q" if session_type == "R" else "SQ"
-        q_meta = client.resolve_session(
-            season=season,
-            canonical_session_type=q_type,
-            session_date_utc=None,
-            location=sess_meta.get("location") or location,
-            country=sess_meta.get("country_name") or country,
-        )
+        meeting_key = sess_meta.get("meeting_key")
+        q_meta = None
+        if meeting_key is not None:
+            for rec in client.list_year_sessions(season):
+                if rec.get("meeting_key") != meeting_key:
+                    continue
+                raw_n = str(rec.get("session_name") or "").strip()
+                try:
+                    if normalize_session_type(raw_n, season=season) == q_type:
+                        q_meta = rec
+                        break
+                except ValueError:
+                    continue
+        if q_meta is None:
+            q_meta = client.resolve_session(
+                season=season,
+                canonical_session_type=q_type,
+                session_date_utc=None,
+                location=sess_meta.get("location") or location,
+                country=sess_meta.get("country_name") or country,
+            )
         if q_meta is not None:
             for g in client.get("starting_grid", {"session_key": int(q_meta["session_key"])}):
                 if g.get("driver_number") is not None and g.get("position") is not None:
