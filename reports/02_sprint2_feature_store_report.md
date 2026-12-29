@@ -1,7 +1,19 @@
 # Laporan Validasi Sprint 2: Dynamic Bayesian State-Space Engine & Anti-Leakage Checkpoint Feature Store
 
 **Tanggal:** 29 Desember 2026  
-**Cakupan Data Silver Aktif (`data/raw/`):** 52 akhir pekan lintas 6 musim (`2018`, `2019`, `2020`, `2022`, `2025`, `2026`), termasuk dua musim *Major Reset* (`2022` & `2026`), dua musim *full telemetry* era modern (`2022` via Fast-F1 Mirror; `2025–2026` via OpenF1), dan format grid baru **22 mobil / 11 tim** pada musim 2026.
+**Cakupan Data Silver Penuh (`data/raw/`):** **156 akhir pekan** lintas **8 musim** (`2018–2020`: 41 ronde *warm-start* Q/R; **`2022–2026`: 115/115 ronde penuh = 575 sesi, 315.729 lap bersih + cuaca**), mencakup 100% kedua musim *Major Reset* (**2022**: 22/22 ronde & **2026**: 23/23 ronde, 22 mobil / 11 tim) serta seluruh era *ground-effect* **2023–2025** (70/70 ronde penuh).
+
+| Musim | Ronde | Sesi | Baris `session_results` | Total Laps | Sumber Data |
+| :---: | ---: | ---: | ---: | ---: | :--- |
+| **2018** | 18 | 33 | 660 | — | Fast-F1 (Jolpica/Ergast *warm-start*) |
+| **2019** | 15 | 28 | 558 | — | Fast-F1 (Jolpica/Ergast *warm-start*) |
+| **2020** | 8 | 15 | 300 | — | Fast-F1 (Jolpica/Ergast *warm-start*) |
+| **2022** | **22/22** | **110** | 2.200 | 59.565 | Fast-F1 Mirror (*Major Reset #1*) |
+| **2023** | **22/22** | **110** | 2.213 | 59.059 | Fast-F1 + OpenF1 |
+| **2024** | **24/24** | **120** | 2.397 | 64.101 | Fast-F1 + OpenF1 |
+| **2025** | **24/24** | **120** | 2.399 | 64.953 | Fast-F1 + OpenF1 |
+| **2026** | **23/23** | **115** | 2.529 | 68.051 | Fast-F1 + OpenF1 (*Major Reset #2*, 22 mobil) |
+| **Total** | **156** | **651** | **13.256** | **315.729** | 100% tervalidasi skema Arrow & 0 duplikat PK |
 
 ---
 
@@ -11,48 +23,49 @@ Seluruh 6 tabel Gold berhasil dibangun secara deterministik melalui `python -m f
 
 | File Gold (`data/processed/`) | Checkpoint | Baris | Ronde | Kolom | Target & Sinyal Inti |
 | :--- | :---: | ---: | ---: | ---: | :--- |
-| `latent_ratings.parquet` | Pre-Round | 1.048 | 52 | 21 | Pre-round causal prior $\mu, \sigma$ untuk Driver, Car, & Total (Quali + Race) |
-| `features_cp0_preweekend.parquet` | `CP-0` | 1.048 | 52 | 67 | Zero weekend session data (`n_sessions_completed == 0`); seluruh 4 target |
-| `features_cp_sprint_pole.parquet` | `CP-S1` | 64 | 3 | 64 | Sprint Weekends saja; pasca-FP1 (`target_sprint_pole`) |
-| `features_cp_sprint_win.parquet` | `CP-S2` | 84 | 4 | 71 | Sprint Weekends saja; pasca-SQ + `sprint_grid_position` (`target_sprint_win`) |
-| `features_cp_main_pole.parquet` | `CP-Q` | 986 | 49 | 66 | Pasca-FP1–FP3 (Normal) atau pasca-FP1+SQ+S (Sprint + flag *Split Parc Fermé*) |
-| `features_cp_main_win.parquet` | `CP-R` | 988 | 49 | 73 | Pasca-Q + `grid_position`, `grid_penalty_places`, `grid × overtaking × wet` |
+| `latent_ratings.parquet` | Pre-Round | 3.165 | 156 | 21 | Pre-round causal prior $\mu, \sigma$ untuk Driver, Car, & Total (Quali + Race) |
+| `features_cp0_preweekend.parquet` | `CP-0` | 3.165 | 156 | 67 | Zero weekend session data (`n_sessions_completed == 0`); seluruh 4 target |
+| `features_cp_sprint_pole.parquet` | `CP-S1` | 492 | 24 | 64 | Sprint Weekends 2023–2026; pasca-FP1 (`target_sprint_pole`) |
+| `features_cp_sprint_win.parquet` | `CP-S2` | 551 | 27 | 71 | Sprint Weekends 2022–2026; pasca-SQ + `sprint_grid_position` (`target_sprint_win`) |
+| `features_cp_main_pole.parquet` | `CP-Q` | 3.103 | 153 | 66 | Pasca-FP1–FP3 (Normal) atau pasca-FP1+SQ+S (Sprint + flag *Split Parc Fermé*) |
+| `features_cp_main_win.parquet` | `CP-R` | 3.103 | 153 | 73 | Pasca-Q + `grid_position`, `grid_penalty_places`, `grid × overtaking × wet` |
 
 ---
 
-## 2. Validasi Dynamic Bayesian State-Space Engine
+## 2. Validasi Dynamic Bayesian State-Space Engine (156 Ronde Penuh)
 
 ### 2.1 Visualisasi Trajektori Konstruktor & Inflasi Varians (*Regime Reset*)
 
 ![Dynamic Bayesian State-Space Trajectories](figures/bayesian_rating_trajectories.png)
 
-- **Panel Atas:** Memperlihatkan konvergensi kekuatan konstruktor lintas era (`mercedes`, `ferrari`, `red_bull`, `mclaren`, `aston_martin`, `cadillac`), termasuk kemampuan model beradaptasi cepat terhadap kebangkitan **Mercedes** & **Ferrari** di awal era Active Aero **2026** serta inisialisasi berketidakpastian tinggi bagi tim baru **Cadillac**.
-- **Panel Bawah:** Memperlihatkan lonjakan terukur pada ketidakpastian epistemik mobil ($\sigma_{\text{car}}$) tepat saat memasuki musim *Major Reset* (`2022` dan `2026`), lalu menyusut cepat dalam 3–4 balapan awal seiring masuknya data pace bersih, sementara ketidakpastian skill pembalap ($\sigma_{\text{driver}}$) tetap stabil lintas regulasi.
+- **Panel Atas:** Menangkap secara akurat seluruh narasi historis F1: dominasi Mercedes 2018–2020 → lonjakan Red Bull & Ferrari di *Major Reset 2022* → dominasi Red Bull 2023 → kebangkitan McLaren di 2024–2025 → pergeseran total menuju **Mercedes** & **Ferrari** di *Major Reset Active Aero 2026* serta masuknya **Cadillac** sebagai tim ke-11.
+- **Panel Bawah:** Memperlihatkan lonjakan tegas $\sigma_{\text{car}}$ (~`0,90%`) pada *Major Reset* `2022` dan `2026`, diikuti konvergensi cepat dalam 3–4 balapan awal, sementara $\sigma_{\text{driver}}$ tetap rendah dan stabil lintas regulasi.
 
 ### 2.2 Proyeksi Prior Awal Musim 2027 (Pasca *Moderate Powertrain/Energy-Split Reset*)
-Dengan mengaplikasikan kalibrasi *Moderate Reset 2027* ($\gamma_{\text{car}} = 0.70$, $\sigma_{\text{noise, car}} = 0.55\%$) di atas posterior akhir data 2026:
+Berdasarkan posterior akhir seluruh 23 ronde musim 2026 yang di-evolve ke Round 1 musim 2027 dengan *Moderate Reset* ($\gamma_{\text{car}} = 0.70$, $\sigma_{\text{noise, car}} = 0.55\%$):
 
 | Driver | Tim | `driver_race_mu` (%) | `car_race_mu` (%) | `car_race_sigma` (%) | `total_race_mu` (%) | `total_quali_mu` (%) |
 | :---: | :--- | ---: | ---: | ---: | ---: | ---: |
-| **RUS** | Mercedes | -0.023 | +1.229 | 0.587 | **+1.206** | +1.091 |
-| **PIA** | McLaren | +0.199 | +0.993 | 0.589 | **+1.192** | +0.985 |
-| **ANT** | Mercedes | -0.087 | +1.229 | 0.587 | **+1.142** | +1.052 |
-| **NOR** | McLaren | +0.080 | +0.993 | 0.589 | **+1.072** | +0.939 |
-| **LEC** | Ferrari | +0.179 | +0.859 | 0.579 | **+1.038** | +0.928 |
-| **HAM** | Ferrari | +0.032 | +0.859 | 0.579 | **+0.891** | +0.829 |
-| **VER** | Red Bull Racing | **+0.326** | +0.331 | 0.581 | **+0.657** | +0.719 |
+| **VER** | Red Bull Racing | **+0.674** | +0.644 | 0.583 | **+1.318** | +1.078 |
+| **ANT** | Mercedes | +0.036 | **+1.034** | 0.593 | **+1.070** | +0.998 |
+| **LEC** | Ferrari | +0.109 | +0.829 | 0.588 | **+0.939** | +0.613 |
+| **NOR** | McLaren | +0.178 | +0.654 | 0.596 | **+0.832** | +0.904 |
+| **RUS** | Mercedes | -0.206 | **+1.034** | 0.593 | **+0.828** | +1.009 |
+| **HAM** | Ferrari | -0.031 | +0.829 | 0.588 | **+0.798** | +0.566 |
+| **HAD** | Red Bull Racing | +0.109 | +0.644 | 0.583 | **+0.753** | +0.865 |
+| **PIA** | McLaren | +0.068 | +0.654 | 0.596 | **+0.722** | +0.724 |
 
-*Sorotan utama:* Model secara otomatis memisahkan skill pembalap tertinggi di grid (**VER** `+0.326%`, **PIA** `+0.199%`, **LEC** `+0.179%`) dari kecepatan sasis/PU 2026 (**Mercedes** `+1.229%`, **McLaren** `+0.993%`, **Ferrari** `+0.859%`), sambil menaikkan `car_race_sigma` menjadi `~0.58%` untuk menyerap pergeseran ICE `3150 MJ/h` + MGU-K `300/250/350 kW` + upgrade ADUO di awal 2027.
+*Sorotan utama:* Dengan 156 ronde penuh, model secara tajam memisahkan kekuatan mobil terbaik 2026 (**Mercedes** `+1.034%`, **Ferrari** `+0.829%`, **McLaren** `+0.654%`, **Red Bull** `+0.644%`) dari keunggulan *driver skill* individu (**VER** `+0.674%`, **NOR** `+0.178%`, **GAS** `+0.170%`, **LEC** `+0.109%`), dengan `car_race_sigma ≈ 0.59%` siap menyerap pergeseran ICE `3150 MJ/h`, MGU-K `300/250/350 kW`, dan ADUO di awal musim 2027.
 
 ---
 
 ## 3. Verifikasi Anti-Data-Leakage & Testing (`pytest`)
-Seluruh **41 test** lulus (`41 passed in 8.15s`):
-- [test_no_leakage.py](file:///d:/Project/Formula%201/tests/test_no_leakage.py): Uji mutasi kontrafaktual masa depan memastikan seluruh fitur di `CP-0`, `CP-S1`, `CP-S2`, `CP-Q`, dan `CP-R` serta `latent_ratings` **identik bit-for-bit** ketika sesi atau ronde di masa depan diubah ekstrem, plus verifikasi langsung atas file Gold Parquet di `data/processed/`.
-- [test_features.py](file:///d:/Project/Formula%201/tests/test_features.py): Memvalidasi hirarki 2-tier regime reset (`Major > Moderate > Normal`), pemisahan driver vs car + perpindahan tim, ketahanan *Huber outlier scaling*, koreksi bahan bakar dinamis (290 km vs 305 km), deteksi *Rookie FP1* (`B1.7.3`), dan *round-trip* feature store.
-- [test_ingestion.py](file:///d:/Project/Formula%201/tests/test_ingestion.py): Memvalidasi skema Arrow/Parquet, primary key, Normal vs Sprint Weekend, dan fallback OpenF1.
+Seluruh **41 test** lulus (`41 passed in 10.46s`) pada dataset penuh 156 ronde:
+- [test_no_leakage.py](file:///d:/Project/Formula%201/tests/test_no_leakage.py): Uji mutasi kontrafaktual masa depan + integritas langsung seluruh 6 tabel Gold di `data/processed/`.
+- [test_features.py](file:///d:/Project/Formula%201/tests/test_features.py): Verifikasi 2-tier regime reset, pemisahan driver/car, *Huber outlier*, *fuel correction*, *Rookie FP1*, dan *round-trip* feature store.
+- [test_ingestion.py](file:///d:/Project/Formula%201/tests/test_ingestion.py): Seluruh 31 test skema & ingestion tetap lulus.
 
 ---
 
-## 4. Catatan Sebelum Masuk ke Sprint 3 (Modeling & Backtesting)
-Dataset Gold saat ini sudah siap pakai dan teruji end-to-end pada 52 ronde lintas 2018–2026. Untuk memaksimalkan jumlah sampel training model Listwise GBDT & uji stres penuh musim 2022 & 2026 di Sprint 3, Anda dapat melengkapi ronde historis tersisa secara *resumable* menggunakan [backfill_history.py](file:///d:/Project/Formula%201/scripts/backfill_history.py) lalu menjalankan ulang `python -m f1_predictor.features.build_dataset`.
+## 4. Kesiapan Masuk ke Sprint 3
+Dataset Gold kini memuat **3.103 baris pembalap-balapan (153 Main Race, 153 Main Quali, 24 Sprint Quali, 27 Sprint Race)** dengan 100% cakupan penuh pada **kedua musim Stress Test Regime-Reset (`2022` dan `2026`)** — siap langsung masuk ke **Sprint 3 (Strong Baselines, Listwise GBDT + Temperature Scaling, DNF Post-Processing, Expanding-Window Backtest, & SHAP)**!

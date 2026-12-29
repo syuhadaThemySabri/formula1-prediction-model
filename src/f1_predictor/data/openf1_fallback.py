@@ -278,7 +278,12 @@ def fetch_openf1_session_tables(
     laps_raw = client.get("laps", {"session_key": session_key})
     stints_raw = client.get("stints", {"session_key": session_key})
     weather_raw = client.get("weather", {"session_key": session_key})
-    pit_raw = client.get("pit", {"session_key": session_key})
+    # Pit stop endpoint is only required for Race & Sprint; skipping on FP/Q/SQ saves ~10% API calls
+    pit_raw = (
+        client.get("pit", {"session_key": session_key})
+        if session_type in {"R", "S"}
+        else []
+    )
     rc_raw = client.get("race_control", {"session_key": session_key})
 
     # Optional starting grid for Race / Sprint (keyed on Qualifying / SQ session in same meeting)
@@ -468,12 +473,24 @@ def fetch_openf1_session_tables(
         if num:
             res_by_num[num] = rec
 
+    def _to_float(val: Any) -> float:
+        if val is None:
+            return np.nan
+        try:
+            f = float(val)
+            return f if np.isfinite(f) else np.nan
+        except (TypeError, ValueError):
+            return np.nan
+
+    def _sort_pos(num_key: str) -> float:
+        p = _to_float(res_by_num.get(num_key, {}).get("position"))
+        if np.isnan(p):
+            p = _to_float(f1_by_num.get(num_key, {}).get("position"))
+        return 999.0 if np.isnan(p) else p
+
     all_nums = sorted(
         set(driver_info) | set(res_by_num) | set(f1_by_num),
-        key=lambda n: (
-            float(res_by_num.get(n, {}).get("position") or f1_by_num.get(n, {}).get("position") or 999),
-            int(n) if n.isdigit() else 999,
-        ),
+        key=lambda n: (_sort_pos(n), int(n) if n.isdigit() else 999),
     )
 
     result_rows: list[dict[str, Any]] = []
@@ -488,23 +505,22 @@ def fetch_openf1_session_tables(
             or num
         ).strip()
 
-        pos = rmeta.get("position")
-        if pos is None and fmeta.get("position") is not None and not pd.isna(fmeta.get("position")):
-            pos = float(fmeta["position"])
-        pos_f = float(pos) if pos is not None else np.nan
+        pos_f = _to_float(rmeta.get("position"))
+        if np.isnan(pos_f):
+            pos_f = _to_float(fmeta.get("position"))
 
         duration_val = rmeta.get("duration")
         q1 = q2 = q3 = np.nan
         time_sec = np.nan
         if isinstance(duration_val, list):
-            if len(duration_val) >= 1 and duration_val[0] is not None:
-                q1 = float(duration_val[0])
-            if len(duration_val) >= 2 and duration_val[1] is not None:
-                q2 = float(duration_val[1])
-            if len(duration_val) >= 3 and duration_val[2] is not None:
-                q3 = float(duration_val[2])
-        elif isinstance(duration_val, (int, float)) and not pd.isna(duration_val):
-            time_sec = float(duration_val)
+            if len(duration_val) >= 1:
+                q1 = _to_float(duration_val[0])
+            if len(duration_val) >= 2:
+                q2 = _to_float(duration_val[1])
+            if len(duration_val) >= 3:
+                q3 = _to_float(duration_val[2])
+        else:
+            time_sec = _to_float(duration_val)
 
         # Backfill Q1/Q2/Q3 or time_sec from Fast-F1 Ergast if OpenF1 lacked it
         if np.isnan(q1) and fmeta.get("q1_sec") is not None and not pd.isna(fmeta.get("q1_sec")):
