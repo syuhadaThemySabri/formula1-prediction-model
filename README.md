@@ -57,6 +57,12 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts/backfill_history.py --mode full-mirror --seasons 2022 2021
 ```
 
+## Menjalankan Backtesting, Kalibrasi, & SHAP (Sprint 3)
+```powershell
+# Expanding-window backtest 2022-2026 (4 target × checkpoint), kalibrasi, SHAP, & ekspor model
+.\.venv\Scripts\python.exe scripts/run_sprint3_backtest.py
+```
+
 ## Menjalankan Unit & Integration Tests
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
@@ -66,6 +72,6 @@ python -m venv .venv
 - [x] **Phase 0:** Setup struktur proyek & virtual environment terisolasi
 - [x] **Phase 1 (Sprint 1):** Studi Regulasi FIA 2027, Pipeline Ingestion Fast-F1/OpenF1, Metadata Sirkuit, & Audit Data Musim 2026
 - [x] **Phase 2 (Sprint 2):** Dynamic Bayesian State-Space Ratings (2-Tier Regime Reset) & Anti-Leakage Checkpoint Feature Store (`CP-0`, `CP-S1`, `CP-S2`, `CP-Q`, `CP-R`)
-- [ ] **Phase 3 (Sprint 3):** Strong Baselines, Listwise GBDT, Kalibrasi, & Backtesting Kronologis
+- [x] **Phase 3 (Sprint 3):** Strong Baselines (Heuristic + Plackett-Luce), Listwise LightGBM + Temperature Scaling + DNF Post-Processing, Expanding-Window Backtesting (`2022` & `2026` Stress Tests), & Exact TreeSHAP
 - [ ] **Phase 4 (Sprint 4):** Neural Set-Ranker (PyTorch) & Ensembling
 - [ ] **Phase 5 (Sprint 5):** Live 2027 Inference CLI & Portfolio Presentation
