@@ -1,0 +1,36 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data, Fast-F1 / OpenF1 Cache & Temporary Files
+data/cache/*
+!data/cache/.gitkeep
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.parquet.tmp
+*.tmp
+
+# Reference FIA Regulation PDFs (large third-party binaries; technical summary lives in docs/)
+fia_regulations/*.pdf
+
+# Trained Model Artifacts
+models/*
+!models/.gitkeep
+
+# Environment variables, secrets & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db

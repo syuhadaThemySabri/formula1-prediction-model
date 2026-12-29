@@ -1,0 +1,52 @@
+project:
+  name: f1-predictor
+  targets:
+    - sprint_pole
+    - sprint_winner
+    - main_pole
+    - main_race_winner
+
+paths:
+  fastf1_cache: data/cache
+  raw_data: data/raw
+  processed_data: data/processed
+  external_data: data/external
+  models: models
+  figures: reports/figures
+
+data:
+  start_season: 2018
+  end_season: 2026
+  regulation_reset_seasons:
+    - 2022
+    - 2026
+    - 2027
+  major_reset_seasons:
+    - 2022
+    - 2026
+  moderate_reset_seasons:
+    - 2027
+
+regulations_2027:
+  expected_grid_size: 22
+  max_grid_size: 24
+  race_distance_km: 290
+  monaco_race_distance_km: 260
+  sprint_distance_km: 100
+  qualifying_durations_min:
+    q1: 18
+    q2: 15
+    q3: 13
+  sprint_qualifying_durations_min:
+    sq1: 12
+    sq2: 10
+    sq3: 8
+  pu_limits:
+    fuel_energy_flow_mj_h: 3150
+    turbo_boost_max_bara: 5.0
+    ers_k_dc_max_kw: 375
+    ers_k_propulsion_normal_kw: 300
+    ers_k_propulsion_sector_limited_kw: 250
+    ers_k_propulsion_overtake_kw: 350
+    es_delta_soc_mj: 4.5
+    recharge_max_mj_per_lap: 8.5

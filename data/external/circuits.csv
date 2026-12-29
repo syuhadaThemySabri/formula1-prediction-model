@@ -1,0 +1,33 @@
+circuit_key,event_name,location,country,circuit_type,power_vs_downforce,overtaking_difficulty,overtaking_difficulty_score,lap_length_km,is_2026_calendar,notes
+melbourne,Australian Grand Prix,Melbourne,Australia,street,balanced,medium,3,5.278,True,Semi-permanent Albert Park street circuit; medium-high speed flow
+shanghai,Chinese Grand Prix,Shanghai,China,permanent,balanced,low,2,5.451,True,Long back straight favors Overtake Mode and straight-line efficiency
+suzuka,Japanese Grand Prix,Suzuka,Japan,permanent,high_downforce,high,4,5.807,True,High-speed S-curves; aero efficiency and tyre wear dominate
+miami,Miami Grand Prix,Miami Gardens,United States,street,power,medium,3,5.412,True,Long back straight with slow technical chicane sector
+montreal,Canadian Grand Prix,Montréal,Canada,street,power,low,2,4.361,True,Stop-and-go heavy braking; high MGU-K harvest potential and traction
+monaco,Monaco Grand Prix,Monte Carlo,Monaco,street,high_downforce,very_high,5,3.337,True,260 km race distance (Art. B2.5.2b); qualifying position dominates
+barcelona,Barcelona Grand Prix,Barcelona,Spain,permanent,high_downforce,high,4,4.657,True,Benchmark aero balance and front-left tyre degradation circuit
+spielberg,Austrian Grand Prix,Spielberg,Austria,permanent,power,low,2,4.318,True,Short lap with three heavy-traction power straights; easy overtaking
+silverstone,British Grand Prix,Silverstone,United Kingdom,permanent,high_downforce,medium,3,5.891,True,High-speed sweeps (Maggotts-Becketts); high lateral energy load
+spa,Belgian Grand Prix,Spa-Francorchamps,Belgium,permanent,power,low,2,7.004,True,Long full-throttle Kemmel straight; extreme PU/energy sensitivity
+budapest,Hungarian Grand Prix,Budapest,Hungary,permanent,high_downforce,high,4,4.381,True,Twisty low-speed technical track; high track-position value
+zandvoort,Dutch Grand Prix,Zandvoort,Netherlands,permanent,high_downforce,high,4,4.259,True,Narrow banked corners; difficult overtaking
+monza,Italian Grand Prix,Monza,Italy,permanent,power,low,2,5.793,True,Temple of Speed; extreme ICE/ERS deployment and low-drag sensitivity
+madrid,Spanish Grand Prix,Madrid,Spain,street,balanced,medium,3,5.470,True,New 2026 semi-street Madring circuit; initial balanced prior pending data
+baku,Azerbaijan Grand Prix,Baku,Azerbaijan,street,power,low,2,6.003,True,2.2 km main straight + tight castle section; high SC probability
+sakhir,Bahrain Grand Prix,Sakhir,Bahrain,permanent,balanced,low,2,5.412,True,Rear-limited traction and abrasive asphalt; strong overtaking zones
+singapore,Singapore Grand Prix,Marina Bay,Singapore,street,high_downforce,high,4,4.940,True,High-humidity night street race; high SC and Heat Hazard probability
+austin,United States Grand Prix,Austin,United States,permanent,balanced,medium,3,5.513,True,Mixed high-speed esses and heavy-braking back straight
+mexico_city,Mexico City Grand Prix,Mexico City,Mexico,permanent,high_downforce,medium,3,4.304,True,High altitude (2200 m) stresses turbocharger and cooling; long main straight
+interlagos,São Paulo Grand Prix,São Paulo,Brazil,permanent,balanced,low,2,4.309,True,Short undulating lap with frequent weather swings and strong overtaking
+las_vegas,Las Vegas Grand Prix,Las Vegas,United States,street,power,low,2,6.201,True,Cool night conditions and ultra-long Strip straight; peak top speed
+lusail,Qatar Grand Prix,Lusail,Qatar,permanent,high_downforce,medium,3,5.419,True,Fast flowing corners; severe tyre thermal and structural loading
+yas_marina,Abu Dhabi Grand Prix,Yas Marina,United Arab Emirates,permanent,balanced,medium,3,5.281,True,Long back straights plus slow hotel sector; twilight cooling track
+jeddah,Saudi Arabian Grand Prix,Jeddah,Saudi Arabia,street,power,medium,3,6.174,False,Ultra-fast walls-lined street circuit; high SC risk (2021-2025)
+imola,Emilia Romagna Grand Prix,Imola,Italy,permanent,balanced,high,4,4.909,False,Narrow old-school circuit; high grid-to-win correlation (2020-2025)
+le_castellet,French Grand Prix,Le Castellet,France,permanent,balanced,medium,3,5.842,False,Historical 2018-2022 circuit
+sochi,Russian Grand Prix,Sochi,Russia,street,balanced,medium,3,5.848,False,Historical 2018-2021 circuit
+portimao,Portuguese Grand Prix,Portimão,Portugal,permanent,balanced,medium,3,4.653,False,Historical 2020-2021 circuit
+istanbul,Turkish Grand Prix,Istanbul,Turkey,permanent,high_downforce,medium,3,5.338,False,Historical 2020-2021 circuit
+hockenheim,German Grand Prix,Hockenheim,Germany,permanent,balanced,medium,3,4.574,False,Historical 2018-2019 circuit
+mugello,Tuscan Grand Prix,Mugello,Italy,permanent,high_downforce,high,4,5.245,False,Historical 2020 circuit
+nurburgring,Eifel Grand Prix,Nürburg,Germany,permanent,balanced,medium,3,5.148,False,Historical 2020 circuit
