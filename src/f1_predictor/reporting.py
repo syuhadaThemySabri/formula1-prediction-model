@@ -181,8 +181,8 @@ def render_prediction_card_figure(
             fontweight="bold",
             color=INK_PRIMARY,
         )
-    ax.set_xlabel("Probabilitas Terkalibrasi (%)", color=INK_PRIMARY, fontsize=9.2)
-    ax.set_title("A. 10 Kandidat Teratas: Causal-Ensemble dan Konsensus 4 Model", fontweight="bold", fontsize=10.2, color=INK_PRIMARY)
+    ax.set_xlabel("Calibrated Probability (%)", color=INK_PRIMARY, fontsize=9.2)
+    ax.set_title("A. Top 10 Contenders: Causal-Ensemble & Model Consensus", fontweight="bold", fontsize=10.2, color=INK_PRIMARY)
     ax.grid(axis="x", alpha=0.28, color=RULE_MUTED)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
@@ -202,9 +202,9 @@ def render_prediction_card_figure(
         s_colors = [TEAL_POSITIVE if v >= 0 else ACCENT_CRIMSON for v in s_top.values]
         ax2.barh(formal_labels, s_top.values, color=s_colors, edgecolor=INK_PRIMARY, linewidth=0.4, height=0.64)
         ax2.axvline(0.0, color=INK_PRIMARY, linewidth=0.85)
-        ax2.set_xlabel("Kontribusi Log-Odds Exact TreeSHAP (+ menaikkan, - menurunkan)", color=INK_PRIMARY, fontsize=9.0)
+        ax2.set_xlabel("Exact TreeSHAP Log-Odds Contribution (+ boosts, - reduces)", color=INK_PRIMARY, fontsize=9.0)
         ax2.set_title(
-            f"B. Faktor Penentu Favorit #1: {fav_row['driver']} ({fav_row['team_name']}, {fav_row['ensemble_prob']*100:.1f}%)",
+            f"B. Key Drivers for Favorite #1: {fav_row['driver']} ({fav_row['team_name']}, {fav_row['ensemble_prob']*100:.1f}%)",
             fontweight="bold",
             fontsize=10.0,
             color=INK_PRIMARY,
@@ -214,7 +214,7 @@ def render_prediction_card_figure(
         ax2.spines["top"].set_visible(False)
         ax2.spines["right"].set_visible(False)
     else:
-        ax2.text(0.5, 0.5, "Atribusi SHAP tidak tersedia untuk checkpoint ini.", ha="center", va="center", color=INK_SECONDARY)
+        ax2.text(0.5, 0.5, "SHAP attribution unavailable for this checkpoint.", ha="center", va="center", color=INK_SECONDARY)
         ax2.set_axis_off()
 
     fig.suptitle(title, fontsize=13.0, fontweight="bold", color=INK_PRIMARY, y=0.985)
@@ -676,30 +676,32 @@ def build_markdown_briefing(
     strategy_forecast: object | None = None,
     quali_summary: object | None = None,
 ) -> str:
-    """Build a natural Indonesian motorsport Markdown briefing with formal parameter names."""
+    """Build a session-specific English motorsport Markdown briefing with formal parameter names."""
     from f1_predictor.pdf_report import (
         _compose_divergence_note,
         _compose_editorial_lead,
         _compose_shap_commentary,
         _compose_strategy_commentary,
+        _session_family,
         driver_display_name,
     )
 
+    fam = _session_family(metadata)
     lead_p1, lead_p2 = _compose_editorial_lead(
         pred_df, metadata, strategy_forecast=strategy_forecast, quali_summary=quali_summary  # type: ignore[arg-type]
     )
-    consensus_note = _compose_divergence_note(pred_df)
+    consensus_note = _compose_divergence_note(pred_df, include_sim=(fam == "main_race"))
     shap_note = _compose_shap_commentary(pred_df, shap_by_driver)
 
     lines = [
-        f"# Laporan Prediksi F1: {metadata.get('season')} Round {metadata.get('round')} ({metadata.get('event_name')})",
+        f"# F1 Prediction Briefing: {metadata.get('season')} Round {metadata.get('round')} ({metadata.get('event_name')})",
         "",
-        f"- **Sesi / Target:** `{metadata.get('task_name')}` ({metadata.get('checkpoint')}: {metadata.get('target_label')})",
-        f"- **Model Aktif:** `{metadata.get('promoted_model')}` ({metadata.get('n_drivers')} mobil pada grid)",
-        f"- **Format Akhir Pekan:** `{metadata.get('event_format', 'conventional')}` | **Skenario:** `{metadata.get('scenario', 'Baseline (Actual/Forecast)')}`",
-        f"- **Verifikasi Jumlah Probabilitas:** `{pred_df['ensemble_prob'].sum()*100:.2f}%` | **Total Peluang Top-3:** `{pred_df['ensemble_prob'].head(3).sum()*100:.1f}%`",
+        f"- **Session / Target:** `{metadata.get('task_name')}` ({metadata.get('checkpoint')}: {metadata.get('target_label')})",
+        f"- **Active Model:** `{metadata.get('promoted_model')}` ({metadata.get('n_drivers')} cars on grid)",
+        f"- **Weekend Format:** `{metadata.get('event_format', 'conventional')}` | **Scenario:** `{metadata.get('scenario', 'Baseline (Actual/Forecast)')}`",
+        f"- **Probability Sum Check:** `{pred_df['ensemble_prob'].sum()*100:.2f}%` | **Top-3 Share:** `{pred_df['ensemble_prob'].head(3).sum()*100:.1f}%`",
         "",
-        "## Ringkasan Analisis",
+        "## Session Analysis",
         "",
         lead_p1,
         "",
@@ -707,13 +709,13 @@ def build_markdown_briefing(
         "",
         consensus_note,
         "",
-        "## 10 Kandidat Teratas",
+        "## Top 10 Contenders",
         "",
-        "| Rank | Pembalap | Konstruktor | Grid | Ensemble % | Fair Odds | Heuristic % | Plackett-Luce % | Listwise-LGBM % | SetRanker % |",
+        "| Rank | Driver | Constructor | Grid | Ensemble % | Fair Odds | Heuristic % | Plackett-Luce % | Listwise-LGBM % | SetRanker % |",
         "| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
     for rank, (_, r) in enumerate(pred_df.head(10).iterrows(), start=1):
-        grid_str = _grid_str_for_row(r)
+        grid_str = "-" if fam == "qualifying" else _grid_str_for_row(r)
         p_ens = float(r["ensemble_prob"])
         odds = f"{1.0 / max(p_ens, 1e-4):.2f}x"
         h_s = f"{float(r['prob_heuristic'])*100:.1f}%" if pd.notna(r.get("prob_heuristic")) else "-"
@@ -725,35 +727,35 @@ def build_markdown_briefing(
             f"| {rank} | {d_disp} | {r['team_name']} | {grid_str} | {p_ens*100:.1f}% | {odds} | {h_s} | {pl_s} | {lg_s} | {sr_s} |"
         )
 
-    if strategy_forecast is not None and not getattr(strategy_forecast, "circuit_strategies", pd.DataFrame()).empty:
+    if fam == "main_race" and strategy_forecast is not None and not getattr(strategy_forecast, "circuit_strategies", pd.DataFrame()).empty:
         ph = strategy_forecast.physics  # type: ignore[attr-defined]
         lines.extend(
             [
                 "",
-                "## Strategi Pit Stop & Proyeksi Race Pace",
+                "## Pit Stop Strategy & Race Pace",
                 "",
                 _compose_strategy_commentary(strategy_forecast),  # type: ignore[arg-type]
                 "",
-                f"- **Jarak Lomba:** {ph.race_laps} lap ({ph.lap_length_km:.3f} km) | **Pit Loss:** {ph.pit_lane_loss_sec:.1f} dtk (SC: {ph.sc_pit_lane_loss_sec:.1f} dtk) | **Potensi SC/VSC:** {ph.sc_vsc_race_prob * 100:.0f}%",
+                f"- **Race Distance:** {ph.race_laps} laps ({ph.lap_length_km:.3f} km) | **Pit Loss:** {ph.pit_lane_loss_sec:.1f}s (SC: {ph.sc_pit_lane_loss_sec:.1f}s) | **SC/VSC Rate:** {ph.sc_vsc_race_prob * 100:.0f}%",
                 "",
-                "| Peringkat | Strategi | Pit Window | Selisih Waktu | Penghematan SC |",
+                "| Rank | Strategy | Pit Window | Time Delta | SC Saving |",
                 "| :---: | :--- | :--- | :---: | :---: |",
             ]
         )
         for _, st_r in strategy_forecast.circuit_strategies.head(4).iterrows():  # type: ignore[attr-defined]
-            d_s = "Acuan" if float(st_r["delta_to_best_sec"]) == 0.0 else f"+{float(st_r['delta_to_best_sec']):.1f} dtk"
+            d_s = "Baseline" if float(st_r["delta_to_best_sec"]) == 0.0 else f"+{float(st_r['delta_to_best_sec']):.1f}s"
             lines.append(
-                f"| {int(st_r['rank'])} | {st_r['strategy_name']} | {st_r['pit_window']} | {d_s} | {float(st_r['sc_saving_sec']):.1f} dtk |"
+                f"| {int(st_r['rank'])} | {st_r['strategy_name']} | {st_r['pit_window']} | {d_s} | -{float(st_r['sc_saving_sec']):.1f}s |"
             )
 
-    if quali_summary is not None and not getattr(quali_summary, "predictions", pd.DataFrame()).empty:
-        q_df = quali_summary.predictions.head(5)  # type: ignore[attr-defined]
+    if fam == "qualifying" and quali_summary is not None and not getattr(quali_summary, "predictions", pd.DataFrame()).empty:
+        q_df = quali_summary.predictions.head(10)  # type: ignore[attr-defined]
         lines.extend(
             [
                 "",
-                "## Proyeksi Waktu Lap Kualifikasi (Top-5)",
+                "## Projected Qualifying Lap Times (Top 10 / Q3 Cut-Off)",
                 "",
-                "| Pos | Pembalap | Konstruktor | Estimasi Lap | Rentang P10-P90 | Gap |",
+                "| Pos | Driver | Constructor | Projected Lap | P10-P90 Window | Gap |",
                 "| :---: | :--- | :--- | :---: | :---: | :---: |",
             ]
         )
@@ -762,7 +764,7 @@ def build_markdown_briefing(
                 f"| {int(qr['pred_quali_rank'])} | {driver_display_name(str(qr['driver']))} ({qr['driver']}) | {qr['team_name']} | {qr['pred_quali_formatted']} | {qr['pred_quali_range']} | +{float(qr['pred_gap_to_pole_sec']):.3f}s |"
             )
 
-    lines.extend(["", "## Faktor Penentu Kinerja (Top-3 Kandidat)", "", shap_note, ""])
+    lines.extend(["", "## Key Performance Drivers (Top 3 Contenders)", "", shap_note, ""])
     used_feats: list[str] = []
     for rank, (_, r) in enumerate(pred_df.head(3).iterrows(), start=1):
         drv = str(r["driver"])
@@ -773,17 +775,17 @@ def build_markdown_briefing(
             for k in list(top3_pos.index) + list(top2_neg.index):
                 if str(k) not in used_feats:
                     used_feats.append(str(k))
-            pos_str = ", ".join(f"{format_feature_label(str(k))} (+{v:.2f})" for k, v in top3_pos.items()) or "tidak ada"
-            neg_str = ", ".join(f"{format_feature_label(str(k))} ({v:.2f})" for k, v in top2_neg.items()) or "tidak ada"
+            pos_str = ", ".join(f"{format_feature_label(str(k))} (+{v:.2f})" for k, v in top3_pos.items()) or "none"
+            neg_str = ", ".join(f"{format_feature_label(str(k))} ({v:.2f})" for k, v in top2_neg.items()) or "none"
             lines.append(
-                f"{rank}. {driver_display_name(drv)} ({drv}, {r['team_name']}, {r['ensemble_prob']*100:.1f}%). Pendorong: {pos_str}. Penahan: {neg_str}."
+                f"{rank}. {driver_display_name(drv)} ({drv}, {r['team_name']}, {r['ensemble_prob']*100:.1f}%). Positive drivers: {pos_str}. Negative drags: {neg_str}."
             )
 
     footnote = build_glossary_footnote(used_feats, max_items=8)
     if footnote:
         lines.extend(["", f"*{footnote}*"])
 
-    lines.extend(["", "Laporan lengkap tersedia pada [report.pdf](report.pdf).", "", "![Prediction Card](prediction_card.png)", ""])
+    lines.extend(["", "Full editorial dossier available in [report.pdf](report.pdf).", "", "![Prediction Card](prediction_card.png)", ""])
     return "\n".join(lines)
 
 
@@ -813,8 +815,8 @@ def export_prediction_card(
 
     title = f"{metadata.get('season')} R{int(metadata.get('round', 0)):02d} {metadata.get('event_name')}: {metadata.get('target_label')} ({metadata.get('checkpoint')})"
     subtitle = (
-        f"Model Aktif: {metadata.get('promoted_model')} | Grid: {metadata.get('n_drivers')} mobil | "
-        f"Skenario: {metadata.get('scenario', 'Baseline')}"
+        f"Active Model: {metadata.get('promoted_model')} | Grid: {metadata.get('n_drivers')} cars | "
+        f"Scenario: {metadata.get('scenario', 'Baseline')}"
     )
     render_prediction_card_figure(
         pred_df, fav_shap, title=title, subtitle=subtitle, output_path=fig_path

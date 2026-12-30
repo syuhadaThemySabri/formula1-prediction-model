@@ -1,21 +1,21 @@
-# Laporan Prediksi F1: 2026 Round 2 (Chinese Grand Prix)
+# F1 Prediction Briefing: 2026 Round 2 (Chinese Grand Prix)
 
-- **Sesi / Target:** `CP-R_main_win` (CP-R: Main Race Winner)
-- **Model Aktif:** `Causal-Ensemble (5-Model + Strategy)` (22 mobil pada grid)
-- **Format Akhir Pekan:** `sprint_qualifying` | **Skenario:** `Baseline (Actual/Forecast)`
-- **Verifikasi Jumlah Probabilitas:** `100.00%` | **Total Peluang Top-3:** `90.9%`
+- **Session / Target:** `CP-R_main_win` (CP-R: Main Race Winner)
+- **Active Model:** `Causal-Ensemble (5-Model + Strategy)` (22 cars on grid)
+- **Weekend Format:** `sprint_qualifying` | **Scenario:** `Baseline (Actual/Forecast)`
+- **Probability Sum Check:** `100.00%` | **Top-3 Share:** `90.9%`
 
-## Ringkasan Analisis
+## Session Analysis
 
-Antonelli (Mercedes) memulai balapan di Shanghai dari start P1 sebagai unggulan utama dengan peluang 55.4%. Ancaman terdekat datang dari rekan setimnya Russell (25.6%) yang mengawali lomba dari P2, sedangkan Leclerc (Ferrari, 9.9%) menjadi penantang utama berikutnya apabila ritme balapan atau insiden di lintasan mengubah jalannya lomba.
+Antonelli (Mercedes) lines up from P1 in Shanghai as the decisive race favorite at 55.4%. The closest challenge comes from teammate Russell (25.6%) starting P2, while Leclerc (Ferrari, 9.9%) anchors the next tier if tyre wear or a mid-race Safety Car opens an alternative strategic lane.
 
-Dari sisi taktik pit wall (56 lap, pit loss sekitar 24.5 detik), acuan tercepat adalah 1-Stop: S -> H dengan jendela pit Lap 19-23. Opsi 1-stop lebih hemat 4.2 detik dibanding 2-stop tercepat pada kondisi kering normal. Dengan peluang Safety Car atau VSC historis 50%, waktu masuk pit akan sangat sensitif terhadap potensi undercut.
+From the pit wall (56 laps, 24.5s green pit loss, 50% historical SC/VSC rate), the baseline reference is 1-Stop: S -> H targeting Lap 19-23. A 1-stop saves 4.2s over the quickest 2-stop in green-flag running.
 
-Perbedaan pembacaan terbesar terjadi pada Antonelli (Mercedes), dengan rentang estimasi 14.9% sampai 78.3%. Lebarnya rentang ini menandakan bobot faktor posisi start dan sinyal latihan bebas saling tarik-menarik dibanding tren balapan historis. Kesepakatan paling rapat tercatat pada Piastri (McLaren) dengan sebaran hanya 0.7% sampai 7.6%.
+Model disagreement peaks on Antonelli (Mercedes), spanning 14.9% to 78.3% (63.4 pp spread). This reflects tension between weekend track position / practice pace and longer-horizon historical race ratings. Tightest consensus sits on Piastri (McLaren) within 0.7% to 7.6%.
 
-## 10 Kandidat Teratas
+## Top 10 Contenders
 
-| Rank | Pembalap | Konstruktor | Grid | Ensemble % | Fair Odds | Heuristic % | Plackett-Luce % | Listwise-LGBM % | SetRanker % |
+| Rank | Driver | Constructor | Grid | Ensemble % | Fair Odds | Heuristic % | Plackett-Luce % | Listwise-LGBM % | SetRanker % |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | Antonelli (ANT) | Mercedes | P1 | 55.4% | 1.81x | 42.0% | 14.9% | 78.3% | 29.7% |
 | 2 | Russell (RUS) | Mercedes | P2 | 25.6% | 3.91x | 28.0% | 37.6% | 6.8% | 22.2% |
@@ -28,39 +28,29 @@ Perbedaan pembacaan terbesar terjadi pada Antonelli (Mercedes), dengan rentang e
 | 9 | Gasly (GAS) | Alpine | P7 | 0.0% | 2550.73x | 0.3% | 0.0% | 0.1% | 0.1% |
 | 10 | Bearman (BEA) | Haas F1 Team | P10 | 0.0% | 4517.19x | 0.1% | 0.1% | 0.1% | 0.1% |
 
-## Strategi Pit Stop & Proyeksi Race Pace
+## Pit Stop Strategy & Race Pace
 
-Pada suhu aspal 31.2 C, ban Medium terdegradasi sekitar 0.108 detik/lap dan Hard sekitar 0.056 detik/lap. Pola 1-Stop: S -> H (Lap 19-23) menjadi acuan tercepat, dengan Russell memiliki profil keawetan ban paling kuat di kelompok depan. Dari data pit stop historis, kru Mercedes mencatat eksekusi paling efisien (-0.11 detik vs median grid), memberi margin penting bila terjadi adu undercut.
+At 31.2 C track temperature, baseline degradation runs 0.108 s/lap on Medium and 0.056 s/lap on Hard. 1-Stop: S -> H (Lap 19-23) sets the time benchmark, while Russell carries the strongest tyre-preservation index among front-runners. Pit-crew telemetry gives Mercedes a -0.11s execution edge over the grid median, widening their undercut margin.
 
-- **Jarak Lomba:** 56 lap (5.451 km) | **Pit Loss:** 24.5 dtk (SC: 14.2 dtk) | **Potensi SC/VSC:** 50%
+- **Race Distance:** 56 laps (5.451 km) | **Pit Loss:** 24.5s (SC: 14.2s) | **SC/VSC Rate:** 50%
 
-| Peringkat | Strategi | Pit Window | Selisih Waktu | Penghematan SC |
+| Rank | Strategy | Pit Window | Time Delta | SC Saving |
 | :---: | :--- | :--- | :---: | :---: |
-| 1 | 1-Stop: S -> H | Lap 19-23 | Acuan | 5.7 dtk |
-| 2 | 2-Stop: S -> M -> H | Lap 15-19 & 30-34 | +4.2 dtk | 8.2 dtk |
-| 3 | 2-Stop: S -> M -> M | Lap 18-21 & 36-40 | +12.0 dtk | 8.2 dtk |
-| 4 | 2-Stop: M -> H -> H | Lap 11-15 & 32-38 | +12.2 dtk | 8.2 dtk |
+| 1 | 1-Stop: S -> H | Lap 19-23 | Baseline | -5.7s |
+| 2 | 2-Stop: S -> M -> H | Lap 15-19 & 30-34 | +4.2s | -8.2s |
+| 3 | 2-Stop: S -> M -> M | Lap 18-21 & 36-40 | +12.0s | -8.2s |
+| 4 | 2-Stop: M -> H -> H | Lap 11-15 & 32-38 | +12.2s | -8.2s |
 
-## Proyeksi Waktu Lap Kualifikasi (Top-5)
+## Key Performance Drivers (Top 3 Contenders)
 
-| Pos | Pembalap | Konstruktor | Estimasi Lap | Rentang P10-P90 | Gap |
-| :---: | :--- | :--- | :---: | :---: | :---: |
-| 1 | Antonelli (ANT) | Mercedes | 1:31.275 | 1:30.259 - 1:32.290 | +0.000s |
-| 2 | Russell (RUS) | Mercedes | 1:31.328 | 1:30.313 - 1:32.343 | +0.053s |
-| 3 | Leclerc (LEC) | Ferrari | 1:31.584 | 1:30.577 - 1:32.591 | +0.309s |
-| 4 | Hamilton (HAM) | Ferrari | 1:31.654 | 1:30.647 - 1:32.661 | +0.379s |
-| 5 | Piastri (PIA) | McLaren | 1:31.705 | 1:30.698 - 1:32.712 | +0.430s |
+Antonelli's margin is anchored primarily by FP Quali-Sim Pace Gap (%) (+0.91) and Grid x Circuit Overtaking Difficulty (+0.65). The main drag on Antonelli's edge is Driver Quali Skill vs Leader (-0.05). In response, Russell stays competitive through Grid x Circuit Overtaking Difficulty (+0.41) and Starting Grid Position (+0.40), meaning any shift in opening-lap position or early tyre drop-off can rapidly compress the gap between the top two.
 
-## Faktor Penentu Kinerja (Top-3 Kandidat)
+1. Antonelli (ANT, Mercedes, 55.4%). Positive drivers: FP Quali-Sim Pace Gap (%) (+0.91), Grid x Circuit Overtaking Difficulty (+0.65), FP Quali-Sim Pace (Z-Score) (+0.65). Negative drags: Driver Quali Skill vs Leader (-0.05), Combined Race Rating (Z-Score) (-0.04).
+2. Russell (RUS, Mercedes, 25.6%). Positive drivers: Grid x Circuit Overtaking Difficulty (+0.41), Starting Grid Position (+0.40), Starting Grid Offset from Pole (+0.37). Negative drags: FP Quali-Sim Delta vs Teammate (%) (-0.26), Driver Quali Skill vs Leader (-0.09).
+3. Leclerc (LEC, Ferrari, 9.9%). Positive drivers: Race Pace Rating vs Leader (+0.52), Recent Quali Form (5-Race EWMA) (+0.38), FP Quali-Sim Pace (Z-Score) (+0.31). Negative drags: FP Long-Run Race Pace Gap (%) (-0.10), Straight-Line Speed Trap (Z-Score) (-0.08).
 
-Keunggulan Antonelli paling banyak dibangun oleh FP Quali-Sim Pace Gap (%) (+0.91) dan Grid x Circuit Overtaking Difficulty (+0.65). Titik rentan utama Antonelli ada pada Driver Quali Skill vs Leader (-0.05). Di sisi lawan, Russell tetap menekan lewat Grid x Circuit Overtaking Difficulty (+0.41) serta Starting Grid Position (+0.40), sehingga perubahan kecil pada start atau degradasi stint awal dapat segera memangkas jarak peluang keduanya.
+*Abbreviations: FP: Free Practice (FP1, FP2, or FP3 track sessions); Quali-Sim: Qualifying Simulation (fastest low-fuel single lap during Free Practice); Z-Score: Standardized score relative to the grid mean and standard deviation within the same session; Quali: Qualifying (one-lap shootout setting the starting grid); EWMA: Exponentially Weighted Moving Average (recency-weighted rolling form across recent rounds).*
 
-1. Antonelli (ANT, Mercedes, 55.4%). Pendorong: FP Quali-Sim Pace Gap (%) (+0.91), Grid x Circuit Overtaking Difficulty (+0.65), FP Quali-Sim Pace (Z-Score) (+0.65). Penahan: Driver Quali Skill vs Leader (-0.05), Combined Race Rating (Z-Score) (-0.04).
-2. Russell (RUS, Mercedes, 25.6%). Pendorong: Grid x Circuit Overtaking Difficulty (+0.41), Starting Grid Position (+0.40), Starting Grid Offset from Pole (+0.37). Penahan: FP Quali-Sim Delta vs Teammate (%) (-0.26), Driver Quali Skill vs Leader (-0.09).
-3. Leclerc (LEC, Ferrari, 9.9%). Pendorong: Race Pace Rating vs Leader (+0.52), Recent Quali Form (5-Race EWMA) (+0.38), FP Quali-Sim Pace (Z-Score) (+0.31). Penahan: FP Long-Run Race Pace Gap (%) (-0.10), Straight-Line Speed Trap (Z-Score) (-0.08).
-
-*Keterangan singkatan: FP: Free Practice (sesi latihan bebas FP1, FP2, atau FP3); Quali-Sim: Qualifying Simulation (lap tunggal tercepat saat Free Practice dengan bahan bakar rendah); Z-Score: Skor terstandarisasi relatif terhadap rata-rata dan simpangan baku grid pada sesi yang sama; Quali: Qualifying (sesi kualifikasi penentuan posisi start); EWMA: Exponentially Weighted Moving Average (rata-rata bergerak berbobot yang lebih menekankan seri terbaru).*
-
-Laporan lengkap tersedia pada [report.pdf](report.pdf).
+Full editorial dossier available in [report.pdf](report.pdf).
 
 ![Prediction Card](prediction_card.png)

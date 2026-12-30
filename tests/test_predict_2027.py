@@ -104,11 +104,11 @@ def test_preseason_2027_round1_dry_run_and_export(tmp_path: Path) -> None:
     assert paths.pdf_path.exists() and paths.pdf_path.stat().st_size > 15_000
 
     reader = PdfReader(str(paths.pdf_path))
-    assert len(reader.pages) in (3, 4)
+    assert len(reader.pages) in (3, 4, 5)
     full_pdf_text = "\n".join(page.extract_text() or "" for page in reader.pages)
     assert "\u2014" not in full_pdf_text, "Em dash forbidden inside PDF by antislop R-02"
     assert "Australian Grand Prix" in full_pdf_text
-    assert ("kamus parameter" in full_pdf_text.lower()) or ("keterangan parameter dan singkatan" in full_pdf_text.lower())
+    assert ("parameter glossary" in full_pdf_text.lower()) or ("keterangan parameter" in full_pdf_text.lower())
 
     payload = json.loads(paths.json_path.read_text(encoding="utf-8"))
     assert len(payload["predictions"]) == 22

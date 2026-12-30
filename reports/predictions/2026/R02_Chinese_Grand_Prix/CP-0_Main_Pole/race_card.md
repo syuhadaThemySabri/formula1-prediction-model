@@ -1,21 +1,21 @@
-# Laporan Prediksi F1: 2026 Round 2 (Chinese Grand Prix)
+# F1 Prediction Briefing: 2026 Round 2 (Chinese Grand Prix)
 
-- **Sesi / Target:** `CP-0_main_pole` (CP-0: Main Pole Position)
-- **Model Aktif:** `Causal-Ensemble` (22 mobil pada grid)
-- **Format Akhir Pekan:** `sprint_qualifying` | **Skenario:** `Baseline (Actual/Forecast)`
-- **Verifikasi Jumlah Probabilitas:** `100.00%` | **Total Peluang Top-3:** `71.9%`
+- **Session / Target:** `CP-0_main_pole` (CP-0: Main Pole Position)
+- **Active Model:** `Causal-Ensemble` (22 cars on grid)
+- **Weekend Format:** `sprint_qualifying` | **Scenario:** `Baseline (Actual/Forecast)`
+- **Probability Sum Check:** `100.00%` | **Top-3 Share:** `71.9%`
 
-## Ringkasan Analisis
+## Session Analysis
 
-Sebelum mobil turun ke lintasan di Shanghai, proyeksi awal main pole position mengarah ke Russell (Mercedes) di angka 31.8%. Dua rival terdekatnya, Verstappen (Red Bull Racing, 28.1%) dan Antonelli (Mercedes, 11.9%), membentuk kelompok tiga besar yang menyumbang 71.9% total peluang akhir pekan ini.
+Heading into Shanghai (2026), Russell (Mercedes) opens as the pre-weekend pole benchmark at 31.8%, ahead of Verstappen (Red Bull Racing, 28.1%) and Antonelli (Mercedes, 11.9%). Benchmark pole pace projects around 1:31.671, with the Q3 cut-off near 1:32.795.
 
-Dari sisi taktik pit wall (56 lap, pit loss sekitar 24.5 detik), acuan tercepat adalah 2-Stop: M -> H -> H dengan jendela pit Lap 11-15 & 32-36. Tingginya degradasi membuat 2-stop lebih cepat 2.0 detik daripada memaksakan 1-stop. Dengan peluang Safety Car atau VSC historis 50%, waktu masuk pit akan sangat sensitif terhadap potensi undercut.
+With no on-track practice data logged yet, the front-row picture carries wide prior uncertainty (especially under the 2027 powertrain adjustments). The top three contenders account for 71.9% of total pole probability before FP1 telemetry reshapes the single-lap hierarchy.
 
-Pandangan empat famili model relatif selaras. Variasi terbesar ada pada Verstappen (Red Bull Racing) di kisaran 15.6% hingga 40.5%. Kesepakatan paling rapat tercatat pada Piastri (McLaren) dengan sebaran hanya 2.1% sampai 8.9%.
+Model disagreement peaks on Verstappen (Red Bull Racing), spanning 15.6% to 40.5% (25.0 pp spread). This reflects tension between weekend track position / practice pace and longer-horizon historical race ratings. Tightest consensus sits on Piastri (McLaren) within 2.1% to 8.9%.
 
-## 10 Kandidat Teratas
+## Top 10 Contenders
 
-| Rank | Pembalap | Konstruktor | Grid | Ensemble % | Fair Odds | Heuristic % | Plackett-Luce % | Listwise-LGBM % | SetRanker % |
+| Rank | Driver | Constructor | Grid | Ensemble % | Fair Odds | Heuristic % | Plackett-Luce % | Listwise-LGBM % | SetRanker % |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | 1 | Russell (RUS) | Mercedes | - | 31.8% | 3.14x | 34.8% | 23.0% | 33.6% | 25.1% |
 | 2 | Verstappen (VER) | Red Bull Racing | - | 28.1% | 3.56x | 40.5% | 38.2% | 15.6% | 20.6% |
@@ -28,39 +28,31 @@ Pandangan empat famili model relatif selaras. Variasi terbesar ada pada Verstapp
 | 9 | Lindblad (LIN) | Racing Bulls | - | 0.4% | 239.09x | 0.3% | 0.6% | 0.5% | 0.4% |
 | 10 | Hulkenberg (HUL) | Audi | - | 0.3% | 372.96x | 0.1% | 0.2% | 0.4% | 0.6% |
 
-## Strategi Pit Stop & Proyeksi Race Pace
+## Projected Qualifying Lap Times (Top 10 / Q3 Cut-Off)
 
-Pada suhu aspal 33.0 C, ban Medium terdegradasi sekitar 0.115 detik/lap dan Hard sekitar 0.057 detik/lap. Pola 2-Stop: M -> H -> H (Lap 11-15 & 32-36) menjadi acuan tercepat, dengan Leclerc memiliki profil keawetan ban paling kuat di kelompok depan. Dari data pit stop historis, kru Mercedes mencatat eksekusi paling efisien (-0.11 detik vs median grid), memberi margin penting bila terjadi adu undercut.
-
-- **Jarak Lomba:** 56 lap (5.451 km) | **Pit Loss:** 24.5 dtk (SC: 14.2 dtk) | **Potensi SC/VSC:** 50%
-
-| Peringkat | Strategi | Pit Window | Selisih Waktu | Penghematan SC |
-| :---: | :--- | :--- | :---: | :---: |
-| 1 | 2-Stop: M -> H -> H | Lap 11-15 & 32-36 | Acuan | 8.2 dtk |
-| 2 | 1-Stop: H -> M | Lap 34-37 | +2.0 dtk | 5.7 dtk |
-| 3 | 1-Stop: M -> H | Lap 19-22 | +2.3 dtk | 5.7 dtk |
-| 4 | 1-Stop: S -> H | Lap 17-21 | +2.5 dtk | 5.7 dtk |
-
-## Proyeksi Waktu Lap Kualifikasi (Top-5)
-
-| Pos | Pembalap | Konstruktor | Estimasi Lap | Rentang P10-P90 | Gap |
+| Pos | Driver | Constructor | Projected Lap | P10-P90 Window | Gap |
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 1 | Verstappen (VER) | Red Bull Racing | 1:31.671 | 1:29.930 - 1:33.412 | +0.000s |
 | 2 | Russell (RUS) | Mercedes | 1:31.702 | 1:29.962 - 1:33.441 | +0.031s |
 | 3 | Antonelli (ANT) | Mercedes | 1:31.921 | 1:30.182 - 1:33.660 | +0.250s |
 | 4 | Leclerc (LEC) | Ferrari | 1:32.147 | 1:30.413 - 1:33.881 | +0.476s |
 | 5 | Norris (NOR) | McLaren | 1:32.201 | 1:30.466 - 1:33.935 | +0.530s |
+| 6 | Piastri (PIA) | McLaren | 1:32.269 | 1:30.535 - 1:34.003 | +0.598s |
+| 7 | Hadjar (HAD) | Red Bull Racing | 1:32.292 | 1:30.553 - 1:34.031 | +0.621s |
+| 8 | Hamilton (HAM) | Ferrari | 1:32.354 | 1:30.619 - 1:34.088 | +0.683s |
+| 9 | Lindblad (LIN) | Racing Bulls | 1:32.681 | 1:30.945 - 1:34.417 | +1.010s |
+| 10 | Lawson (LAW) | Racing Bulls | 1:32.795 | 1:31.060 - 1:34.530 | +1.124s |
 
-## Faktor Penentu Kinerja (Top-3 Kandidat)
+## Key Performance Drivers (Top 3 Contenders)
 
-Keunggulan Russell paling banyak dibangun oleh Combined Quali Rating (Z-Score) (+0.65) dan Recent Quali Form (5-Race EWMA) (+0.61). Titik rentan utama Russell ada pada Combined Race Rating (Z-Score) (-0.14). Di sisi lawan, Verstappen tetap menekan lewat Combined Quali Rating (Z-Score) (+0.59) serta Recent Quali Form (5-Race EWMA) (+0.58), sehingga perubahan kecil pada start atau degradasi stint awal dapat segera memangkas jarak peluang keduanya.
+Russell's margin is anchored primarily by Combined Quali Rating (Z-Score) (+0.65) and Recent Quali Form (5-Race EWMA) (+0.61). The main drag on Russell's edge is Combined Race Rating (Z-Score) (-0.14). In response, Verstappen stays competitive through Combined Quali Rating (Z-Score) (+0.59) and Recent Quali Form (5-Race EWMA) (+0.58), meaning any shift in opening-lap position or early tyre drop-off can rapidly compress the gap between the top two.
 
-1. Russell (RUS, Mercedes, 31.8%). Pendorong: Combined Quali Rating (Z-Score) (+0.65), Recent Quali Form (5-Race EWMA) (+0.61), Quali Pace Rating vs Leader (+0.42). Penahan: Combined Race Rating (Z-Score) (-0.14), Driver Race Skill vs Leader (-0.04).
-2. Verstappen (VER, Red Bull Racing, 28.1%). Pendorong: Combined Quali Rating (Z-Score) (+0.59), Recent Quali Form (5-Race EWMA) (+0.58), Quali Pace Rating vs Leader (+0.51). Penahan: Driver Circuit Affinity (EB) (-0.20), Combined Race Rating (Z-Score) (-0.15).
-3. Antonelli (ANT, Mercedes, 11.9%). Pendorong: Combined Quali Rating (Z-Score) (+0.66), Race Pace Rating vs Leader (+0.40), Quali Pace Rating vs Leader (+0.38). Penahan: Combined Race Rating (Z-Score) (-0.09), Recent Quali Form (5-Race EWMA) (-0.07).
+1. Russell (RUS, Mercedes, 31.8%). Positive drivers: Combined Quali Rating (Z-Score) (+0.65), Recent Quali Form (5-Race EWMA) (+0.61), Quali Pace Rating vs Leader (+0.42). Negative drags: Combined Race Rating (Z-Score) (-0.14), Driver Race Skill vs Leader (-0.04).
+2. Verstappen (VER, Red Bull Racing, 28.1%). Positive drivers: Combined Quali Rating (Z-Score) (+0.59), Recent Quali Form (5-Race EWMA) (+0.58), Quali Pace Rating vs Leader (+0.51). Negative drags: Driver Circuit Affinity (EB) (-0.20), Combined Race Rating (Z-Score) (-0.15).
+3. Antonelli (ANT, Mercedes, 11.9%). Positive drivers: Combined Quali Rating (Z-Score) (+0.66), Race Pace Rating vs Leader (+0.40), Quali Pace Rating vs Leader (+0.38). Negative drags: Combined Race Rating (Z-Score) (-0.09), Recent Quali Form (5-Race EWMA) (-0.07).
 
-*Keterangan singkatan: Quali: Qualifying (sesi kualifikasi penentuan posisi start); Z-Score: Skor terstandarisasi relatif terhadap rata-rata dan simpangan baku grid pada sesi yang sama; EWMA: Exponentially Weighted Moving Average (rata-rata bergerak berbobot yang lebih menekankan seri terbaru); EB: Empirical Bayes (estimasi probabilitas yang distabilkan terhadap prior historis).*
+*Abbreviations: Quali: Qualifying (one-lap shootout setting the starting grid); Z-Score: Standardized score relative to the grid mean and standard deviation within the same session; EWMA: Exponentially Weighted Moving Average (recency-weighted rolling form across recent rounds); EB: Empirical Bayes (rate stabilized with hierarchical historical shrinkage).*
 
-Laporan lengkap tersedia pada [report.pdf](report.pdf).
+Full editorial dossier available in [report.pdf](report.pdf).
 
 ![Prediction Card](prediction_card.png)

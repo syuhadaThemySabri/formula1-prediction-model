@@ -60,37 +60,74 @@ def test_format_lap_time_and_lap_curve_physics() -> None:
     assert 60.0 <= float(qdf["pred_quali_time_sec"].min()) <= 130.0
 
 
-def test_5model_strategy_ensemble_and_4page_editorial_pdf_zero_em_dash(tmp_path: Path) -> None:
+def test_5model_strategy_ensemble_and_session_specific_english_pdfs(tmp_path: Path) -> None:
     bundle = load_production_bundle()
+
+    # 1. Main Race Dossier -> 5 pages (includes Pit Strategy + Detailed Lap-by-Lap Pace & Gap Telemetry)
     cp_r = load_round_checkpoint_frame(2026, 2, "CP-R_main_win")
-    fc = predict_checkpoint(cp_r, "CP-R_main_win", bundle)
+    fc_r = predict_checkpoint(cp_r, "CP-R_main_win", bundle)
+    assert fc_r.strategy_forecast is not None
+    assert "prob_strategy_sim" in fc_r.predictions.columns
+    assert "Strategy-MonteCarlo" in fc_r.metadata["ensemble_weights"]
+    assert abs(float(fc_r.predictions["ensemble_prob"].sum()) - 1.0) < 1e-6
 
-    assert fc.strategy_forecast is not None
-    assert fc.quali_summary is not None
-    assert "prob_strategy_sim" in fc.predictions.columns
-    assert "Strategy-MonteCarlo" in fc.metadata["ensemble_weights"]
-    assert abs(float(fc.predictions["ensemble_prob"].sum()) - 1.0) < 1e-6
-
-    out_dir = tmp_path / "2026" / "R02_Chinese_Grand_Prix" / "CP-R_Main_Race_Winner"
-    paths = export_prediction_card(
-        fc.predictions,
-        fc.shap_by_driver,
-        fc.metadata,
-        out_dir,
-        strategy_forecast=fc.strategy_forecast,
-        quali_summary=fc.quali_summary,
+    paths_r = export_prediction_card(
+        fc_r.predictions,
+        fc_r.shap_by_driver,
+        fc_r.metadata,
+        tmp_path / "2026" / "R02_Chinese_Grand_Prix" / "CP-R_Main_Race_Winner",
+        strategy_forecast=fc_r.strategy_forecast,
+        quali_summary=fc_r.quali_summary,
     )
-    assert paths.pdf_path.exists()
-    reader = PdfReader(str(paths.pdf_path))
-    assert len(reader.pages) == 4
-    full_pdf_text = "\n".join((pg.extract_text() or "") for pg in reader.pages)
-    assert "\u2014" not in full_pdf_text, "Em dash found in editorial PDF!"
-    assert "strategi" in full_pdf_text.lower() or "pit window" in full_pdf_text.lower()
-    assert "kamus parameter" in full_pdf_text.lower()
+    reader_r = PdfReader(str(paths_r.pdf_path))
+    assert len(reader_r.pages) == 5
+    txt_r = "\n".join((pg.extract_text() or "") for pg in reader_r.pages)
+    assert "\u2014" not in txt_r
+    assert "lap-by-lap" in txt_r.lower()
+    assert "pit window" in txt_r.lower()
+    assert "parameter glossary" in txt_r.lower()
+    assert "q3 cut-off" not in txt_r.lower(), "Main Race dossier should not contain Qualifying cut-off redundancy"
 
-    md_text = paths.markdown_path.read_text(encoding="utf-8")
-    assert "\u2014" not in md_text, "Em dash found in Markdown briefing!"
-    assert "Strategi Pit Stop" in md_text
+    md_r = paths_r.markdown_path.read_text(encoding="utf-8")
+    assert "\u2014" not in md_r
+    assert "Pit Stop Strategy" in md_r
+
+    # 2. Qualifying Dossier -> 4 pages (Q1/Q2/Q3 Cut-Off Map & Intra-Team Duels, zero Pit-Stop redundancy)
+    cp_q = load_round_checkpoint_frame(2026, 2, "CP-Q_main_pole")
+    fc_q = predict_checkpoint(cp_q, "CP-Q_main_pole", bundle)
+    paths_q = export_prediction_card(
+        fc_q.predictions,
+        fc_q.shap_by_driver,
+        fc_q.metadata,
+        tmp_path / "2026" / "R02_Chinese_Grand_Prix" / "CP-Q_Main_Pole",
+        strategy_forecast=fc_q.strategy_forecast,
+        quali_summary=fc_q.quali_summary,
+    )
+    reader_q = PdfReader(str(paths_q.pdf_path))
+    assert len(reader_q.pages) == 4
+    txt_q = "\n".join((pg.extract_text() or "") for pg in reader_q.pages)
+    assert "\u2014" not in txt_q
+    assert "q3 cut-off" in txt_q.lower()
+    assert "intra-team" in txt_q.lower()
+    assert "fia-legal dry stint timelines" not in txt_q.lower(), "Qualifying dossier should not contain race pit-stop Gantt"
+
+    # 3. Sprint Race Dossier -> 4 pages (100 km Single-Stint Soft vs Medium Crossover, zero 56-lap pit stop)
+    cp_s2 = load_round_checkpoint_frame(2026, 2, "CP-S2_sprint_win")
+    fc_s2 = predict_checkpoint(cp_s2, "CP-S2_sprint_win", bundle)
+    paths_s2 = export_prediction_card(
+        fc_s2.predictions,
+        fc_s2.shap_by_driver,
+        fc_s2.metadata,
+        tmp_path / "2026" / "R02_Chinese_Grand_Prix" / "CP-S2_Sprint_Winner",
+        strategy_forecast=fc_s2.strategy_forecast,
+        quali_summary=fc_s2.quali_summary,
+    )
+    reader_s2 = PdfReader(str(paths_s2.pdf_path))
+    assert len(reader_s2.pages) == 4
+    txt_s2 = "\n".join((pg.extract_text() or "") for pg in reader_s2.pages)
+    assert "\u2014" not in txt_s2
+    assert "single-stint" in txt_s2.lower()
+    assert "mandatory pit stops" in txt_s2.lower()
 
 
 def test_preseason_2027_strategy_works_without_2027_laps() -> None:

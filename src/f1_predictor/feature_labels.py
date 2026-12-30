@@ -2,7 +2,7 @@
 
 Converts internal model column identifiers (e.g. ``total_race_mu__rel_to_best``,
 ``grid_x_overtaking_diff``, ``driver_ewma_quali_5``) into clear, publication-grade
-parameter names and generates targeted explanatory footnotes for any shortened terms.
+parameter names and generates concise English explanatory footnotes for shortened terms.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from typing import Iterable
 
 @dataclass(frozen=True)
 class FeatureDescriptor:
-    """Formal display name, concise definition, and abbreviations used in the label."""
+    """Formal display name, concise English definition, and abbreviations used in the label."""
 
     label: str
     definition: str
@@ -21,16 +21,16 @@ class FeatureDescriptor:
 
 
 ABBREVIATION_GLOSSARY: dict[str, str] = {
-    "EWMA": "Exponentially Weighted Moving Average (rata-rata bergerak berbobot yang lebih menekankan seri terbaru)",
-    "Quali": "Qualifying (sesi kualifikasi penentuan posisi start)",
-    "Quali-Sim": "Qualifying Simulation (lap tunggal tercepat saat Free Practice dengan bahan bakar rendah)",
-    "FP": "Free Practice (sesi latihan bebas FP1, FP2, atau FP3)",
-    "SQ": "Sprint Qualifying (kualifikasi penentuan grid Sprint Race)",
-    "DNF": "Did Not Finish (gagal finis akibat masalah teknis atau insiden)",
-    "SC": "Safety Car (probabilitas intervensi Safety Car pada sirkuit)",
-    "EB": "Empirical Bayes (estimasi probabilitas yang distabilkan terhadap prior historis)",
-    "Z-Score": "Skor terstandarisasi relatif terhadap rata-rata dan simpangan baku grid pada sesi yang sama",
-    "sigma": "Ketidakpastian epistemik prior (semakin besar nilainya, semakin besar ruang pembaruan dari data sesi baru)",
+    "EWMA": "Exponentially Weighted Moving Average (recency-weighted rolling form across recent rounds)",
+    "Quali": "Qualifying (one-lap shootout setting the starting grid)",
+    "Quali-Sim": "Qualifying Simulation (fastest low-fuel single lap during Free Practice)",
+    "FP": "Free Practice (FP1, FP2, or FP3 track sessions)",
+    "SQ": "Sprint Qualifying (grid-setting shootout for the Sprint Race)",
+    "DNF": "Did Not Finish (retirement due to mechanical failure or on-track incident)",
+    "SC": "Safety Car (historical probability of a Safety Car or VSC intervention)",
+    "EB": "Empirical Bayes (rate stabilized with hierarchical historical shrinkage)",
+    "Z-Score": "Standardized score relative to the grid mean and standard deviation within the same session",
+    "sigma": "Bayesian prior epistemic uncertainty (higher values allow faster updating from new telemetry)",
 }
 
 # Authoritative mapping from internal feature columns to formal human-readable labels.
@@ -38,366 +38,366 @@ FEATURE_DESCRIPTORS: dict[str, FeatureDescriptor] = {
     # Dynamic Bayesian State-Space Ratings
     "total_race_mu": FeatureDescriptor(
         "Combined Race Pace Rating",
-        "Gabungan rating kecepatan balapan pembalap dan mobil dari model Bayesian State-Space (% di atas median grid).",
+        "Combined driver and car race-pace rating from the Bayesian State-Space model (% faster than grid median).",
     ),
     "total_race_mu__rel_to_best": FeatureDescriptor(
         "Race Pace Rating vs Leader",
-        "Selisih rating kecepatan balapan pembalap+mobil dibanding kandidat tercepat pada grid akhir pekan tersebut.",
+        "Combined driver and car race-pace rating gap relative to the weekend benchmark car.",
     ),
     "total_race_mu_zscore": FeatureDescriptor(
         "Combined Race Rating (Z-Score)",
-        "Rating kecepatan balapan gabungan yang distandarisasi terhadap seluruh grid.",
+        "Combined driver and car race-pace rating standardized across the active grid.",
         ("Z-Score",),
     ),
     "total_race_sigma": FeatureDescriptor(
         "Combined Race Uncertainty (sigma)",
-        "Tingkat ketidakpastian gabungan pada estimasi kecepatan balapan sebelum sesi dimulai.",
+        "Total pre-session uncertainty around the driver-car race-pace estimate.",
         ("sigma",),
     ),
     "total_quali_mu": FeatureDescriptor(
         "Combined Quali Pace Rating",
-        "Gabungan rating kecepatan kualifikasi pembalap dan mobil dari model Bayesian State-Space.",
+        "Combined driver and car single-lap qualifying pace rating from the Bayesian State-Space model.",
         ("Quali",),
     ),
     "total_quali_mu__rel_to_best": FeatureDescriptor(
         "Quali Pace Rating vs Leader",
-        "Selisih rating kecepatan kualifikasi pembalap+mobil dibanding kandidat tercepat di grid.",
+        "Combined qualifying pace gap relative to the fastest projected qualifier on the grid.",
         ("Quali",),
     ),
     "total_quali_mu_zscore": FeatureDescriptor(
         "Combined Quali Rating (Z-Score)",
-        "Rating kecepatan kualifikasi gabungan yang distandarisasi terhadap seluruh grid.",
+        "Combined single-lap qualifying rating standardized across the grid.",
         ("Quali", "Z-Score"),
     ),
     "total_quali_sigma": FeatureDescriptor(
         "Combined Quali Uncertainty (sigma)",
-        "Tingkat ketidakpastian gabungan pada estimasi kecepatan kualifikasi.",
+        "Total uncertainty around the driver-car single-lap qualifying estimate.",
         ("Quali", "sigma"),
     ),
     "car_race_mu": FeatureDescriptor(
         "Constructor Race Pace Rating",
-        "Estimasi murni kekuatan kecepatan balapan mobil konstruktor, terpisah dari skill pembalap.",
+        "Isolated constructor race-pace capability separated from driver skill.",
     ),
     "car_race_mu__rel_to_best": FeatureDescriptor(
         "Constructor Race Pace vs Leader",
-        "Selisih kecepatan balapan mobil konstruktor dibanding mobil tercepat di grid.",
+        "Constructor race-pace deficit relative to the benchmark chassis on the grid.",
     ),
     "car_race_mu_zscore": FeatureDescriptor(
         "Constructor Race Rating (Z-Score)",
-        "Rating kekuatan balapan mobil konstruktor yang distandarisasi terhadap grid.",
+        "Standardized constructor race-pace strength across the field.",
         ("Z-Score",),
     ),
     "car_race_sigma": FeatureDescriptor(
         "Constructor Race Uncertainty (sigma)",
-        "Ketidakpastian kekuatan mobil konstruktor (meningkat saat perubahan regulasi 2022, 2026, dan 2027).",
+        "Uncertainty in constructor race strength, elevated after 2022, 2026, and 2027 regulation resets.",
         ("sigma",),
     ),
     "car_quali_mu": FeatureDescriptor(
         "Constructor Quali Pace Rating",
-        "Estimasi murni kecepatan kualifikasi satu lap mobil konstruktor.",
+        "Isolated single-lap qualifying speed of the constructor package.",
         ("Quali",),
     ),
     "car_quali_mu__rel_to_best": FeatureDescriptor(
         "Constructor Quali Pace vs Leader",
-        "Selisih kecepatan kualifikasi mobil konstruktor dibanding mobil tercepat di grid.",
+        "Constructor single-lap pace relative to the fastest car on the grid.",
         ("Quali",),
     ),
     "car_quali_mu_zscore": FeatureDescriptor(
         "Constructor Quali Rating (Z-Score)",
-        "Rating kecepatan kualifikasi mobil konstruktor terstandarisasi.",
+        "Standardized constructor single-lap qualifying pace.",
         ("Quali", "Z-Score"),
     ),
     "car_quali_sigma": FeatureDescriptor(
         "Constructor Quali Uncertainty (sigma)",
-        "Ketidakpastian kecepatan kualifikasi mobil konstruktor.",
+        "Uncertainty in the constructor single-lap performance estimate.",
         ("Quali", "sigma"),
     ),
     "driver_race_mu": FeatureDescriptor(
         "Driver Race Skill Rating",
-        "Estimasi murni kemampuan kecepatan balapan pembalap, terpisah dari performa mobil.",
+        "Pure driver race-pace skill isolated from constructor performance.",
     ),
     "driver_race_mu__rel_to_best": FeatureDescriptor(
         "Driver Race Skill vs Leader",
-        "Selisih kemampuan balapan murni pembalap dibanding pembalap terbaik di grid.",
+        "Driver race-pace skill relative to the top-rated driver on the grid.",
     ),
     "driver_race_sigma": FeatureDescriptor(
         "Driver Race Uncertainty (sigma)",
-        "Ketidakpastian estimasi skill balapan pembalap (lebih tinggi untuk rookie).",
+        "Uncertainty in the driver race-skill estimate (highest for rookies).",
         ("sigma",),
     ),
     "driver_quali_mu": FeatureDescriptor(
         "Driver Quali Skill Rating",
-        "Estimasi murni kecepatan satu lap kualifikasi pembalap, terpisah dari mobil.",
+        "Pure driver one-lap qualifying speed isolated from machinery.",
         ("Quali",),
     ),
     "driver_quali_mu__rel_to_best": FeatureDescriptor(
         "Driver Quali Skill vs Leader",
-        "Selisih skill kualifikasi murni pembalap dibanding pembalap terbaik di grid.",
+        "Driver single-lap qualifying skill relative to the top-rated qualifier.",
         ("Quali",),
     ),
     "driver_quali_sigma": FeatureDescriptor(
         "Driver Quali Uncertainty (sigma)",
-        "Ketidakpastian estimasi skill kualifikasi pembalap.",
+        "Uncertainty in the driver one-lap qualifying estimate.",
         ("Quali", "sigma"),
     ),
     # Rolling Recent Form & Career
     "driver_ewma_quali_5": FeatureDescriptor(
         "Recent Quali Form (5-Race EWMA)",
-        "Rata-rata berbobot posisi kualifikasi pembalap dalam 5 seri terakhir.",
+        "Recency-weighted average qualifying position over the last 5 rounds.",
         ("Quali", "EWMA"),
     ),
     "driver_ewma_quali_3": FeatureDescriptor(
         "Recent Quali Form (3-Race EWMA)",
-        "Rata-rata berbobot posisi kualifikasi pembalap dalam 3 seri terakhir.",
+        "Recency-weighted average qualifying position over the last 3 rounds.",
         ("Quali", "EWMA"),
     ),
     "driver_ewma_finish_5": FeatureDescriptor(
         "Recent Race Form (5-Race EWMA)",
-        "Rata-rata berbobot posisi finis balapan pembalap dalam 5 seri terakhir.",
+        "Recency-weighted average race finishing position over the last 5 rounds.",
         ("EWMA",),
     ),
     "driver_ewma_finish_3": FeatureDescriptor(
         "Recent Race Form (3-Race EWMA)",
-        "Rata-rata berbobot posisi finis balapan pembalap dalam 3 seri terakhir.",
+        "Recency-weighted average race finishing position over the last 3 rounds.",
         ("EWMA",),
     ),
     "driver_career_starts": FeatureDescriptor(
         "Driver Experience (Career Starts)",
-        "Jumlah total start Grand Prix historis pembalap sebelum seri berjalan.",
+        "Cumulative historical Grand Prix starts prior to the current weekend.",
     ),
     "driver_circuit_affinity_eb": FeatureDescriptor(
         "Driver Circuit Affinity (EB)",
-        "Kecenderungan performa historis pembalap pada sirkuit spesifik ini dibanding rata-ratanya.",
+        "Historical driver over- or under-performance at this specific circuit vs career baseline.",
         ("EB",),
     ),
     "team_circuit_affinity_eb": FeatureDescriptor(
         "Constructor Circuit Affinity (EB)",
-        "Kecenderungan performa historis konstruktor pada sirkuit spesifik ini.",
+        "Historical constructor performance tendency at this specific venue.",
         ("EB",),
     ),
     "driver_wet_skill_delta": FeatureDescriptor(
         "Driver Wet-Track Skill Delta",
-        "Keunggulan atau penurunan performa historis pembalap pada lintasan basah dibanding kering.",
+        "Historical driver performance delta in wet sessions compared with dry conditions.",
     ),
     # Reliability & Circuit Risk
     "team_mech_dnf_rate_eb": FeatureDescriptor(
         "Constructor Mechanical DNF Rate (EB)",
-        "Probabilitas historis gagal finis akibat masalah mekanis pada mobil tim.",
+        "Historical probability of mechanical retirement for this constructor.",
         ("DNF", "EB"),
     ),
     "driver_incident_dnf_rate_eb": FeatureDescriptor(
         "Driver Incident DNF Rate (EB)",
-        "Probabilitas historis gagal finis akibat insiden atau tabrakan pembalap.",
+        "Historical probability of driver retirement from collisions or on-track incidents.",
         ("DNF", "EB"),
     ),
     "driver_overall_dnf_rate_eb": FeatureDescriptor(
         "Overall DNF Risk Rate (EB)",
-        "Gabungan probabilitas gagal finis (mekanis dan insiden) pembalap+mobil.",
+        "Combined mechanical and incident non-finish probability.",
         ("DNF", "EB"),
     ),
     "circuit_sc_rate_eb": FeatureDescriptor(
         "Circuit Safety Car Rate (EB)",
-        "Tingkat historis kemunculan Safety Car pada sirkuit ini.",
+        "Historical incidence of Safety Car or VSC periods at this circuit.",
         ("SC", "EB"),
     ),
     # Weekend Practice & Telemetry Features
     "best_quali_sim_gap_pct": FeatureDescriptor(
         "FP Quali-Sim Pace Gap (%)",
-        "Jarak waktu lap tunggal tercepat di sesi latihan bebas terhadap pembalap tercepat (%).",
+        "Fastest low-fuel Free Practice lap deficit relative to the session leader (%).",
         ("FP", "Quali-Sim"),
     ),
     "best_quali_sim_gap_pct__rel_to_best": FeatureDescriptor(
         "FP Quali-Sim Gap vs Leader (%)",
-        "Selisih jarak lap Quali-Sim terhadap pembalap tercepat pada akhir pekan berjalan.",
+        "Practice single-lap pace deficit relative to the quickest car of the weekend.",
         ("FP", "Quali-Sim"),
     ),
     "best_quali_sim_zscore": FeatureDescriptor(
         "FP Quali-Sim Pace (Z-Score)",
-        "Kecepatan lap tunggal latihan bebas yang distandarisasi terhadap seluruh grid.",
+        "Standardized single-lap Free Practice speed across the grid.",
         ("FP", "Quali-Sim", "Z-Score"),
     ),
     "best_quali_sim_teammate_delta_pct": FeatureDescriptor(
         "FP Quali-Sim Delta vs Teammate (%)",
-        "Selisih kecepatan lap Quali-Sim pembalap dibanding rekan setimnya di mobil yang sama.",
+        "Single-lap practice pace advantage or deficit against the teammate in identical machinery.",
         ("FP", "Quali-Sim"),
     ),
     "long_run_pace_gap_pct": FeatureDescriptor(
         "FP Long-Run Race Pace Gap (%)",
-        "Jarak kecepatan simulasi balapan (stint panjang terkoreksi bahan bakar) terhadap tercepat (%).",
+        "Fuel-corrected practice long-run pace gap relative to the weekend benchmark (%).",
         ("FP",),
     ),
     "long_run_pace_gap_pct__rel_to_best": FeatureDescriptor(
         "FP Long-Run Pace vs Leader (%)",
-        "Selisih pace simulasi balapan terkoreksi bahan bakar terhadap pemimpin sesi.",
+        "Fuel-corrected race-simulation pace gap relative to the fastest long-run car.",
         ("FP",),
     ),
     "long_run_pace_zscore": FeatureDescriptor(
         "FP Long-Run Pace (Z-Score)",
-        "Kecepatan simulasi balapan sesi latihan bebas yang distandarisasi terhadap grid.",
+        "Standardized fuel-corrected practice long-run pace across the field.",
         ("FP", "Z-Score"),
     ),
     "tyre_deg_slope_s_per_lap": FeatureDescriptor(
         "Tyre Degradation Slope (s/lap)",
-        "Laju penurunan performa ban per putaran pada stint panjang latihan bebas (detik/lap).",
+        "Estimated lap-time drop-off per lap during practice long runs (seconds/lap).",
     ),
     "speed_st_zscore": FeatureDescriptor(
         "Straight-Line Speed Trap (Z-Score)",
-        "Kecepatan puncak lintasan lurus (speed trap) relatif terhadap rata-rata grid.",
+        "Top speed measured at the circuit speed trap relative to the grid average.",
         ("Z-Score",),
     ),
     "straight_to_corner_zscore": FeatureDescriptor(
         "Straight-to-Corner Balance (Z-Score)",
-        "Rasio kecepatan lurus terhadap kecepatan tikungan (profil drag vs downforce mobil).",
+        "Ratio of straight-line velocity to cornering pace (car drag vs downforce setup).",
         ("Z-Score",),
     ),
     "n_practice_laps_completed": FeatureDescriptor(
         "Practice Laps Completed",
-        "Jumlah total putaran latihan bebas yang diselesaikan pembalap pada akhir pekan ini.",
+        "Total Free Practice laps logged by the driver ahead of this checkpoint.",
     ),
     "n_clean_laps_completed": FeatureDescriptor(
         "Clean Representative Laps",
-        "Jumlah putaran bersih (tanpa traffic, pit, atau bendera kuning) yang tercatat.",
+        "Representative green-flag laps recorded without pit traffic or yellow flags.",
     ),
     "driver_missed_fp1_rookie": FeatureDescriptor(
         "Missed FP1 (Rookie Quota)",
-        "Penanda apakah pembalap reguler melewatkan FP1 karena sesi wajib pembalap rookie.",
+        "Indicates whether the regular driver sat out FP1 for a mandatory rookie outing.",
         ("FP",),
     ),
     # Qualifying & Starting Grid Features
     "grid_position": FeatureDescriptor(
         "Starting Grid Position",
-        "Posisi start resmi pada garis awal balapan (termasuk penalti grid jika ada).",
+        "Official starting grid slot including any applied Power Unit or gearbox penalties.",
     ),
     "grid_position__rel_to_best": FeatureDescriptor(
         "Starting Grid Offset from Pole",
-        "Selisih posisi start pembalap terhadap peraih Pole Position (0 berarti start P1).",
+        "Grid slots behind the pole-sitter (0 indicates starting from P1).",
     ),
     "unified_grid_position": FeatureDescriptor(
         "Starting Grid Position",
-        "Posisi start resmi pada garis awal balapan (Main Race maupun Sprint Race).",
+        "Official starting slot for the Main Race or Sprint Race.",
     ),
     "sprint_grid_position": FeatureDescriptor(
         "Sprint Starting Grid Position",
-        "Posisi start resmi pada balapan Sprint.",
+        "Official starting slot for the 100 km Sprint Race.",
     ),
     "sprint_grid_position__rel_to_best": FeatureDescriptor(
         "Sprint Grid Offset from Pole",
-        "Selisih posisi start Sprint terhadap peraih Sprint Pole.",
+        "Grid slots behind the Sprint pole-sitter.",
     ),
     "quali_position": FeatureDescriptor(
         "Qualifying Result Position",
-        "Posisi finis murni sesi kualifikasi sebelum penalti grid diterapkan.",
+        "Raw qualifying classification before grid penalties are applied.",
     ),
     "unified_quali_position": FeatureDescriptor(
         "Qualifying Result Position",
-        "Posisi finis murni sesi kualifikasi (Main Q atau Sprint Qualifying).",
+        "Raw qualifying classification for Main Qualifying or Sprint Qualifying.",
     ),
     "sq_position": FeatureDescriptor(
         "Sprint Qualifying Position",
-        "Posisi finis murni sesi Sprint Qualifying.",
+        "Raw classification from the Sprint Qualifying shootout.",
         ("SQ",),
     ),
     "q_gap_to_pole_pct": FeatureDescriptor(
         "Qualifying Gap to Pole (%)",
-        "Jarak waktu kualifikasi terhadap peraih Pole Position dalam persen (%).",
+        "Percentage lap-time deficit to the pole-position lap.",
     ),
     "q_gap_to_pole_pct__rel_to_best": FeatureDescriptor(
         "Quali Gap to Pole vs Leader (%)",
-        "Selisih jarak waktu kualifikasi terhadap waktu tercepat di sesi.",
+        "Qualifying lap-time deficit relative to the session benchmark.",
         ("Quali",),
     ),
     "unified_quali_gap_pct": FeatureDescriptor(
         "Qualifying Gap to Pole (%)",
-        "Jarak waktu kualifikasi terhadap peraih Pole pada sesi terkait (%).",
+        "Percentage lap-time deficit to pole in the relevant qualifying session.",
     ),
     "sq_gap_to_pole_pct": FeatureDescriptor(
         "Sprint Quali Gap to Pole (%)",
-        "Jarak waktu Sprint Qualifying terhadap peraih Sprint Pole (%).",
+        "Percentage lap-time deficit to Sprint pole.",
         ("Quali",),
     ),
     "q_teammate_delta_pct": FeatureDescriptor(
         "Quali Delta vs Teammate (%)",
-        "Selisih waktu kualifikasi pembalap dibanding rekan setimnya (%).",
+        "Qualifying lap-time margin over or behind the teammate (%).",
         ("Quali",),
     ),
     "reached_q3": FeatureDescriptor(
         "Reached Q3 Final Shootout",
-        "Penanda lolos ke sesi kualifikasi akhir (Q3, 10 besar tercepat).",
+        "Indicator for advancing into the top-10 Q3 pole shootout.",
     ),
     "reached_sq3": FeatureDescriptor(
         "Reached SQ3 Final Shootout",
-        "Penanda lolos ke sesi Sprint Qualifying akhir (SQ3).",
+        "Indicator for advancing into the top-10 SQ3 shootout.",
         ("SQ",),
     ),
     "grid_penalty_places": FeatureDescriptor(
         "Grid Penalty Places Applied",
-        "Jumlah posisi mundur start akibat penalti Power Unit, gearbox, atau steward.",
+        "Grid drop places imposed for Power Unit, gearbox, or sporting infractions.",
     ),
     "grid_x_overtaking_diff": FeatureDescriptor(
         "Grid x Circuit Overtaking Difficulty",
-        "Interaksi posisi start dengan tingkat kesulitan menyalip sirkuit (semakin menentukan di sirkuit sempit).",
+        "Interaction between starting grid slot and track overtaking difficulty (heavier at tight circuits).",
     ),
     "grid_x_overtaking_x_wet": FeatureDescriptor(
         "Grid x Overtaking x Wet Track",
-        "Interaksi posisi start, tingkat kesulitan menyalip, dan kondisi lintasan basah.",
+        "Three-way interaction of starting position, overtaking difficulty, and wet track conditions.",
     ),
     "quali_vs_bayesian_surprise_pct": FeatureDescriptor(
         "Quali vs Prior Rating Surprise (%)",
-        "Perbedaan kecepatan kualifikasi aktual akhir pekan ini dibanding ekspektasi rating Bayesian sebelumnya.",
+        "Difference between actual weekend qualifying pace and prior Bayesian expectation.",
         ("Quali",),
     ),
     "sprint_finish_position": FeatureDescriptor(
         "Sprint Race Finish Position",
-        "Posisi finis pembalap pada Sprint Race (tersedia sebelum Main Qualifying).",
+        "Finishing position in the Sprint Race (observed before Main Qualifying).",
     ),
     "sprint_race_pace_gap_pct": FeatureDescriptor(
         "Sprint Race Pace Gap (%)",
-        "Jarak kecepatan rata-rata balapan Sprint terhadap pemimpin balapan (%).",
+        "Average Sprint race-pace deficit relative to the Sprint winner (%).",
     ),
     # Context & Track
     "overtaking_difficulty_score": FeatureDescriptor(
         "Circuit Overtaking Difficulty",
-        "Skor kesulitan menyalip sirkuit pada skala 1 (mudah) hingga 5 (sangat sulit seperti Monaco).",
+        "Circuit overtaking difficulty rating from 1 (easy) to 5 (very difficult, e.g. Monaco).",
     ),
     "lap_length_km": FeatureDescriptor(
         "Circuit Lap Length (km)",
-        "Panjang satu putaran sirkuit dalam kilometer.",
+        "Single-lap circuit distance in kilometers.",
     ),
     "latest_track_temp": FeatureDescriptor(
         "Track Surface Temperature (C)",
-        "Suhu permukaan aspal lintasan pada sesi terakhir (derajat Celcius).",
+        "Latest recorded asphalt temperature in degrees Celsius.",
     ),
     "latest_air_temp": FeatureDescriptor(
         "Ambient Air Temperature (C)",
-        "Suhu udara ambien lintasan pada sesi terakhir (derajat Celcius).",
+        "Latest recorded ambient air temperature in degrees Celsius.",
     ),
     "any_wet_weekend_session": FeatureDescriptor(
         "Wet Track Condition Flag",
-        "Penanda apakah lintasan mengalami hujan/basah pada sesi akhir pekan berjalan.",
+        "Indicates rain or wet-track running during the current race weekend.",
     ),
     "is_sprint_weekend": FeatureDescriptor(
         "Sprint Weekend Format Flag",
-        "Penanda akhir pekan berformat Sprint (1 sesi latihan bebas + Split Parc Ferme).",
+        "Indicates a Sprint Weekend format (single FP1 and Split Parc Ferme).",
     ),
     "is_sprint_session": FeatureDescriptor(
         "Sprint Session Target Flag",
-        "Penanda target prediksi sesi Sprint pada model transfer gabungan Main+Sprint.",
+        "Distinguishes Sprint from Main sessions inside the pooled transfer model.",
     ),
     "round_of_season": FeatureDescriptor(
         "Season Round Number",
-        "Nomor seri balapan dalam kalender musim berjalan.",
+        "Calendar round index within the championship season.",
     ),
     "n_drivers_in_session": FeatureDescriptor(
         "Grid Size (Cars in Session)",
-        "Jumlah mobil aktif pada grid sesi (20 mobil pada 2018 sampai 2025, 22 mobil pada 2026 sampai 2027).",
+        "Active cars competing in the session (20 cars in 2018-2025, 22 cars in 2026-2027).",
     ),
     "circuit_type": FeatureDescriptor(
         "Circuit Type (Street / Permanent)",
-        "Kategori lintasan apakah sirkuit jalan raya (street) atau permanen.",
+        "Track classification: street circuit or permanent road course.",
     ),
     "power_vs_downforce": FeatureDescriptor(
         "Circuit Aero / Power Profile",
-        "Karakteristik dominan sirkuit (power, balanced, atau high downforce).",
+        "Dominant circuit demand profile (power, balanced, or high downforce).",
     ),
 }
 
@@ -407,7 +407,6 @@ def format_feature_label(raw_name: str) -> str:
     if raw_name in FEATURE_DESCRIPTORS:
         return FEATURE_DESCRIPTORS[raw_name].label
 
-    # Handle dynamic relative suffix for any unmapped column cleanly
     suffix = ""
     base = raw_name
     if base.endswith("__rel_to_best"):
@@ -420,7 +419,6 @@ def format_feature_label(raw_name: str) -> str:
     if base in FEATURE_DESCRIPTORS:
         return f"{FEATURE_DESCRIPTORS[base].label}{suffix}"
 
-    # Fallback: readable title case with clean units
     tokens = base.replace("_pct", " (%)").replace("_sec", " (s)").replace("_eb", " (EB)").split("_")
     upper_keep = {"ewma", "dnf", "sc", "fp1", "fp2", "fp3", "q1", "q2", "q3", "sq", "sq3", "pu", "eb"}
     pretty = " ".join(t.upper() if t.lower() in upper_keep else t.capitalize() for t in tokens if t)
@@ -428,14 +426,14 @@ def format_feature_label(raw_name: str) -> str:
 
 
 def get_feature_definition(raw_name: str) -> str:
-    """Return plain-language definition for a feature column."""
+    """Return plain-English definition for a feature column."""
     if raw_name in FEATURE_DESCRIPTORS:
         return FEATURE_DESCRIPTORS[raw_name].definition
     base = raw_name.replace("__rel_to_best", "").replace("__session_z", "")
     if base in FEATURE_DESCRIPTORS:
-        extra = " (diukur relatif terhadap pemimpin sesi)" if "__rel_to_best" in raw_name else ""
+        extra = " (measured relative to the session leader)" if "__rel_to_best" in raw_name else ""
         return f"{FEATURE_DESCRIPTORS[base].definition.rstrip('.')}{extra}."
-    return f"Parameter model: {format_feature_label(raw_name)}."
+    return f"Model parameter: {format_feature_label(raw_name)}."
 
 
 def collect_abbreviations(raw_names: Iterable[str]) -> list[tuple[str, str]]:
@@ -456,9 +454,9 @@ def collect_abbreviations(raw_names: Iterable[str]) -> list[tuple[str, str]]:
 
 
 def build_glossary_footnote(raw_names: Iterable[str], max_items: int = 5) -> str:
-    """Build a compact single/two-line footnote explaining shortened terms in a chart."""
+    """Build a compact English footnote explaining shortened terms shown in a chart."""
     items = collect_abbreviations(raw_names)[:max_items]
     if not items:
         return ""
     parts = [f"{abbr}: {defn}" for abbr, defn in items]
-    return "Keterangan singkatan: " + "; ".join(parts) + "."
+    return "Abbreviations: " + "; ".join(parts) + "."
