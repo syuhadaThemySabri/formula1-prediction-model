@@ -1,0 +1,7 @@
+driver,1. Baseline (Actual),2. RUS +5 Grid Penalty,3. RUS +10 Grid Penalty,4. RUS +10 + Wet Race,delta_plus10_wet_vs_base
+RUS,67.66,27.42,15.62,15.35,-52.31
+PIA,7.11,19.03,22.01,21.97,14.86
+LEC,6.96,16.75,19.38,19.42,12.46
+NOR,6.01,13.12,15.18,15.26,9.25
+ANT,5.71,11.6,13.42,13.87,8.16
+VER,2.88,4.87,5.64,5.25,2.37

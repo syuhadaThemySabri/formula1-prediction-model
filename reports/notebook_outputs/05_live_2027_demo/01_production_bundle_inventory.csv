@@ -1,0 +1,7 @@
+task,promoted_model,decision,ensemble_ll,gain_vs_best_single,ens_temperature,weights
+CP-0_main_pole,Causal-Ensemble,PROMOTE_ENSEMBLE,1.7569,0.0135,0.9759,"Heuristic=0.22, Plackett-Luce=0.23, Listwise-LGBM=0.29, Neural-SetRanker=0.25"
+CP-Q_main_pole,Causal-Ensemble,PROMOTE_ENSEMBLE,1.6387,0.0402,0.9994,"Heuristic=0.30, Plackett-Luce=0.23, Listwise-LGBM=0.33, Neural-SetRanker=0.14"
+CP-0_main_win,Causal-Ensemble,PROMOTE_ENSEMBLE,1.5211,0.0084,1.0526,"Heuristic=0.40, Plackett-Luce=0.20, Listwise-LGBM=0.17, Neural-SetRanker=0.23"
+CP-R_main_win,Causal-Ensemble,PROMOTE_ENSEMBLE,1.214,0.0016,0.9166,"Heuristic=0.18, Plackett-Luce=0.38, Listwise-LGBM=0.44, Neural-SetRanker=0.00"
+CP-S1_sprint_pole,Causal-Ensemble,PROMOTE_ENSEMBLE,1.884,0.0032,0.846,"Heuristic=0.47, Pooled-PlackettLuce=0.31, Pooled-ListwiseLGBM=0.22, Pooled-SetRanker=0.00"
+CP-S2_sprint_win,Causal-Ensemble,PROMOTE_ENSEMBLE,0.9894,0.0038,0.7586,"Heuristic=0.45, Pooled-PlackettLuce=0.15, Pooled-ListwiseLGBM=0.15, Pooled-SetRanker=0.25"
