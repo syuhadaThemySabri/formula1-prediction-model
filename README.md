@@ -1,7 +1,7 @@
 # F1 Race & Pole Position Predictor (2027 Live System)
 
 [![Python 3.15](https://img.shields.io/badge/Python-3.15-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/pytest-56%2F56%20passing-16A34A)]()
+[![Tests](https://img.shields.io/badge/pytest-57%2F57%20passing-16A34A)]()
 [![Zero Leakage](https://img.shields.io/badge/Validation-Strict%20Causal%20Expanding%20Window-2563EB)]()
 [![Grid Support](https://img.shields.io/badge/2027%20Grid-22%20Cars%20%2F%2011%20Teams-DC2626)]()
 
@@ -24,7 +24,7 @@ Sistem prediksi probabilistik **end-to-end** untuk Formula 1 musim **2027** berb
                                                         │
 [Layer 4: Listwise ML]   Heuristic + Plackett-Luce + Listwise-LGBM + Neural Set-Ranker (+ Pooled Main+Sprint Transfer) -> Causal Log-Opinion Pool
                                                         │
-[Layer 5: Live 2027 CLI] `python -m f1_predictor.predict_2027` -> What-If Penalties/Wet -> Calibrated Probabilities + Exact TreeSHAP Cards
+[Layer 5: Live 2027 CLI] .\f1 pre / live / retrain / replay -> What-If Penalties/Wet -> Calibrated Probabilities + Exact TreeSHAP Cards
 ```
 
 ### Kesiapan Regulasi FIA 2027 (`docs/2027_regulations_impact.md`)
@@ -34,7 +34,51 @@ Sistem prediksi probabilistik **end-to-end** untuk Formula 1 musim **2027** berb
 
 ---
 
-## 2. Ringkasan Hasil Benchmark (`2022–2026`, Strict Causal Expanding Window)
+## 2. Rutinitas Operasional Mingguan Musim 2027 (Command CLI `.\f1`)
+
+### Setup Environment (Sekali Saja — Windows PowerShell)
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install --no-deps -e .
+```
+
+### Alur Rutinitas Mingguan (Dari Seri ke Seri)
+
+| Waktu | Tujuan | Command |
+| :--- | :--- | :--- |
+| **Kamis (Sebelum FP1 Seri ke-`r`)** | Prediksi awal *Pre-Weekend* (`CP-0` Pole & Win; update lineup jika ada di `data/external/lineup_2027.csv`) | `.\f1 pre 1` *(atau mis. `.\f1 pre 6 monaco`)* |
+| **Jumat (Setelah FP1 / FP2)** | Tarik telemetri FP terbaru → update fitur checkpoint → prediksi *Sprint Pole* (`CP-S1`) / *Main Pole* (`CP-Q`) | `.\f1 live 1` |
+| **Sabtu (Setelah SQ / FP3 / Quali)** | Tarik sesi kualifikasi terbaru → prediksi *Sprint Win* (`CP-S2`) atau *Main Race Winner* (`CP-R`) | `.\f1 live 1` |
+| **Senin (Setelah Race Selesai)** | **Tarik hasil Race terakhir + Update Bayesian Ratings + Fast Retrain seluruh model (~25 detik)** | `.\f1 retrain 2027` |
+| **Jumat / Sabtu Seri Berikutnya (`r+1`)** | Tarik sesi terbaru seri berikutnya & prediksi memakai model terbaru | `.\f1 live 2` |
+
+*(Tips: Jika lupa menjalankan `.\f1 retrain 2027` di hari Senin, cukup tambahkan flag `-r` saat prediksi seri berikutnya: **`.\f1 live 2 -r`** — otomatis menarik sesi selesai sebelumnya, retrain kausal, lalu memprediksi seri ke-2.)*
+
+### Command Tambahan (Replay, What-If, & Daftar Sirkuit)
+```powershell
+# Replay 1 balapan historis atau seluruh 6 checkpoint Sprint Weekend
+.\f1 replay 2026 2
+.\f1 replay 2026 2 all
+
+# Simulasi What-If: Penalti Grid Power Unit (-p) + Prakiraan Hujan (-w)
+.\f1 replay 2026 1 -p RUS:+10 -w
+.\f1 live 1 -p VER:+5 -w
+
+# Lihat daftar kode sirkuit singkat yang tersedia untuk `.\f1 pre`
+.\f1 circuits
+```
+*(Catatan: `.\f1 ...` langsung berjalan otomatis memakai `.venv` tanpa perlu aktivasi. Jika `.venv` sedang aktif di terminal, cukup ketik `f1 pre 1`, `f1 live 1`, `f1 retrain 2027`, dst.)*
+
+Setiap eksekusi prediksi otomatis mengekspor paket lengkap ke `reports/predictions/<season>_R<round>_<task>/`:
+- `prediction_card.png` (Top-10 Contenders + Konsensus 4 Model + Local Exact TreeSHAP Waterfall)
+- `race_card.md` (ringkasan briefing balapan siap baca)
+- `predictions.csv` & `predictions.json` (seluruh 22 mobil + *implied fair odds*)
+
+---
+
+## 3. Ringkasan Hasil Benchmark (`2022–2026`, Strict Causal Expanding Window)
 
 Seluruh metrik dihitung ketat secara *out-of-fold* tanpa kebocoran masa depan (`115` balapan utama `2022–2026`, `18` sprint `2024–2026`). Uniform random baseline: `LL = 2.9957` (20 mobil) / `3.0910` (22 mobil).
 
@@ -53,49 +97,11 @@ Seluruh metrik dihitung ketat secara *out-of-fold* tanpa kebocoran masa depan (`
 - **`CP-R` Main Win (2026, `N=23`):** `Causal-Ensemble` mencapai **Top-1 = 69.6% (`16/23`)**, **Top-3 = 95.7% (`22/23`)**, **Brier = `0.5204`**, **MRR = `0.8315`** (`Listwise-LGBM` tunggal mencapai `LL = 1.0510` dan `LL = 0.8664` pada `2026 R1–R5` dengan `Top-3 = 100%`).
 - **Formal Ablation Study (`CP-Q`):** Menghapus *FP Telemetry* memperburuk `2026 R1–R5` sebesar `+0.4790`, menghapus *2-Tier Regime-Reset Inflation* memperburuk `+0.1850` (`2026 R1–5`) & `+0.3324` (`2022 R1–5`), dan menghapus *Bayesian State-Space Ratings* memperburuk `+1.1101` (`2022 R1–5`).
 
-![Sprint 4 Master Benchmark & Promotion Guardrail](reports/notebook_outputs/04_neural_ensemble_ablation/03_full_model_family_benchmark.png)
+![Master Benchmark & Promotion Guardrail](reports/notebook_outputs/04_neural_ensemble_ablation/03_full_model_family_benchmark.png)
 
 ---
 
-## 3. Quickstart Live 2027 Prediction CLI & What-If Simulator
-
-### Setup Environment (Windows PowerShell)
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip install --no-deps -e .
-```
-
-### Menjalankan Prediksi Live 2027 & Skenario What-If (Short CLI `.\f1`)
-```powershell
-# 1. Pre-Season / Round 1 2027 Forecast (22 mobil, Moderate Powertrain Reset; edit lineup di data/external/lineup_2027.csv)
-.\f1 pre 1
-.\f1 pre 6 monaco
-
-# 2. Operasional Mingguan Live 2027 (auto-ingest sesi terbaru -> update Bayesian -> auto-detect checkpoint -> ekspor PNG/MD/CSV/JSON)
-.\f1 live 1
-
-# 3. Replay Balapan / Seluruh 6 Checkpoint Sprint Weekend 2026 R02 (Chinese GP)
-.\f1 replay 2026 2
-.\f1 replay 2026 2 all
-
-# 4. Simulasi What-If: Penalti Grid Power Unit (-p) + Prakiraan Hujan (-w)
-.\f1 replay 2026 1 -p RUS:+10 -w
-
-# 5. Lihat daftar kode sirkuit singkat yang tersedia
-.\f1 circuits
-```
-*(Jika `.venv` sudah aktif, cukup ketik `f1 pre 1`, `f1 live 1`, dst. — atau versi panjang `python -m f1_predictor.predict_2027 ...` tetap didukung penuh.)*
-
-Setiap pemanggilan mengekspor paket lengkap ke `reports/predictions/<season>_R<round>_<task>/`:
-- `prediction_card.png` (Top-10 Contenders + Konsensus 4 Model + Local Exact TreeSHAP Waterfall)
-- `race_card.md` (ringkasan briefing balapan siap baca)
-- `predictions.csv` & `predictions.json` (seluruh 22 mobil + *implied fair odds*)
-
----
-
-## 4. Reproducibility & Executed Notebooks
+## 4. Executed Notebooks & Reproducibility
 
 Seluruh **5 notebook eksplorasi, validasi, eksperimen, & demo live** sudah **dieksekusi penuh (0 error)** dengan seluruh grafik (`.png`) & tabel (`.csv`) diekspor rapi ke **`reports/notebook_outputs/`**:
 
@@ -109,17 +115,17 @@ Seluruh **5 notebook eksplorasi, validasi, eksperimen, & demo live** sudah **die
 
 ### Menjalankan Pipeline Penuh & Automated Test Suite
 ```powershell
-# Re-ingest historis / update data baru
+# Re-ingest historis / update data baru secara manual
 .\.venv\Scripts\python.exe -m f1_predictor.data.ingest --seasons 2026 --rounds 1 2
 
 # Bangun ulang Bayesian Ratings & Gold Checkpoint Feature Store
 .\.venv\Scripts\python.exe -m f1_predictor.features.build_dataset --start-season 2018 --end-season 2026
 
-# Jalankan ulang Backtesting Sprint 3 & Ensemble/Ablation Sprint 4
+# Jalankan ulang Full Backtesting, Ensemble, & Ablation Study
 .\.venv\Scripts\python.exe scripts/run_sprint3_backtest.py
 .\.venv\Scripts\python.exe -u scripts/run_sprint4_experiments.py
 
-# Jalankan seluruh 56 unit, anti-leakage, gradient-check, & integration tests
+# Jalankan seluruh 57 unit, anti-leakage, gradient-check, & CLI tests
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
@@ -127,6 +133,7 @@ Seluruh **5 notebook eksplorasi, validasi, eksperimen, & demo live** sudah **die
 
 ## 5. Struktur Proyek
 ```text
+├── f1.cmd                    # Wrapper CLI singkat (.\f1 pre / live / retrain / replay / circuits)
 ├── configs/                  # Konfigurasi musim, target, regime-reset, & regulasi FIA 2027
 ├── data/
 │   ├── cache/                # Cache lokal Fast-F1 & OpenF1 (diabaikan git)
@@ -134,21 +141,13 @@ Seluruh **5 notebook eksplorasi, validasi, eksperimen, & demo live** sudah **die
 │   ├── raw/                  # Silver Parquet per musim 2018–2026 (diabaikan git)
 │   └── processed/            # Gold Feature Store & OOF predictions (diabaikan git)
 ├── docs/                     # Studi dampak regulasi FIA 2027 (2027_regulations_impact.md)
-├── models/                   # sprint4_production_bundle.pkl & bayesian_state_2026.pkl (diabaikan git)
-├── notebooks/                # 5 notebook DS tereksekusi penuh (01–05)
+├── models/                   # Bundle produksi terlatih & Bayesian state cache (diabaikan git)
+├── notebooks/                # 5 notebook analisis & eksperimen tereksekusi penuh (01–05)
 ├── reports/
 │   ├── notebook_outputs/     # Seluruh grafik PNG & tabel CSV terorganisir per notebook
 │   ├── predictions/          # Output race prediction cards (PNG, MD, CSV, JSON)
-│   └── 01..05_*_report.md    # Laporan teknis lengkap setiap sprint
-├── scripts/                  # Backfill, runner eksperimen Sprint 3/4, & notebook executor
-├── src/f1_predictor/         # Kode produksi modular (data, features, models, evaluation, predict_2027, reporting)
-└── tests/                    # 56 automated unit, anti-leakage, gradient-check, & CLI tests
+│   └── 01..05_*.md           # Laporan teknis lengkap
+├── scripts/                  # Backfill, runner evaluasi/ablation, & notebook executor
+├── src/f1_predictor/         # Kode produksi modular (data, features, models, evaluation, cli, predict_2027, reporting)
+└── tests/                    # 57 automated unit, anti-leakage, gradient-check, & CLI tests
 ```
-
-## Status Roadmap
-- [x] **Phase 0:** Setup struktur proyek & virtual environment terisolasi
-- [x] **Phase 1 (Sprint 1):** Studi Regulasi FIA 2027, Pipeline Ingestion Fast-F1/OpenF1, Metadata Sirkuit, & Audit Data Musim 2026
-- [x] **Phase 2 (Sprint 2):** Dynamic Bayesian State-Space Ratings (2-Tier Regime Reset) & Anti-Leakage Checkpoint Feature Store (`CP-0`, `CP-S1`, `CP-S2`, `CP-Q`, `CP-R`)
-- [x] **Phase 3 (Sprint 3):** Strong Baselines (Heuristic + Plackett-Luce), Listwise LightGBM + Temperature Scaling + DNF Post-Processing, Expanding-Window Backtesting (`2022` & `2026` Stress Tests), & Exact TreeSHAP
-- [x] **Phase 4 (Sprint 4):** Permutation-Equivariant Neural Set-Ranker (PyTorch/NumPy dual-backend), Pooled Main+Sprint Transfer Learning, Strictly Causal OOF Log-Opinion Pool Ensembles (`6/6 PROMOTE_ENSEMBLE`), & Formal Ablation Study
-- [x] **Phase 5 (Sprint 5):** Live 2027 Inference CLI, What-If Grid Penalty & Wet Simulator, Automated Visual Prediction Cards + TreeSHAP Briefings, & Final Portfolio Presentation

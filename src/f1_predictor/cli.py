@@ -4,6 +4,7 @@ Examples:
     .\\f1 pre 1                      # 2027 R01 Australian GP (Pre-Weekend Pole + Win)
     .\\f1 pre 6 monaco               # 2027 R06 Monaco GP (fuzzy circuit/city match)
     .\\f1 live 1                     # Live 2027 R01 (auto-ingest + latest checkpoint)
+    .\\f1 retrain 2027               # Pull completed 2027 races + update Bayesian + fast retrain
     .\\f1 replay 2026 2              # Replay 2026 R02 Chinese GP (latest checkpoint)
     .\\f1 replay 2026 2 all          # Replay all 6 checkpoints of a Sprint Weekend
     .\\f1 replay 2026 1 -p RUS:+10 -w  # What-If: +10 PU grid penalty + Wet Race
@@ -102,9 +103,16 @@ def _build_parser() -> argparse.ArgumentParser:
     p_live.add_argument("-t", "--task", type=str, default="auto", help="Task alias (auto, all, pole, win, sp, sw)")
     p_live.add_argument("-p", "--penalty", nargs="*", default=None, help="Grid penalties, e.g. VER:+5 RUS:+10")
     p_live.add_argument("-w", "--wet", action="store_true", help="Simulate wet weather")
+    p_live.add_argument("-r", "--retrain", action="store_true", help="Also run fast causal retrain on prior rounds")
     p_live.add_argument("-o", "--out", type=Path, default=None, help="Custom output directory")
 
-    # 3. replay <season> <round> [task]
+    # 3. retrain [season]
+    p_ret = sub.add_parser("retrain", help="Post-race weekly ingest + Bayesian update + fast model retrain")
+    p_ret.add_argument("season", type=int, nargs="?", default=2027, help="Season year to ingest & retrain through (default: 2027)")
+    p_ret.add_argument("--skip-ingest", action="store_true", help="Refit models using existing local Gold data without network calls")
+    p_ret.add_argument("-b", "--bundle", type=Path, default=None, help="Custom bundle output path")
+
+    # 4. replay <season> <round> [task]
     p_rep = sub.add_parser("replay", help="Replay any ingested race weekend + What-If scenarios")
     p_rep.add_argument("season", type=int, help="Season year (e.g. 2026)")
     p_rep.add_argument("round", type=int, help="Round number (e.g. 1 or 2)")
@@ -156,8 +164,20 @@ def main(argv: Sequence[str] | None = None) -> int:
             forward.extend(["--grid-penalty", *args.penalty])
         if args.wet:
             forward.append("--force-wet")
+        if args.retrain:
+            forward.append("--retrain")
         if args.out is not None:
             forward.extend(["--output-dir", str(args.out)])
+
+    elif args.cmd == "retrain":
+        forward = [
+            "--mode", "retrain",
+            "--season", str(args.season),
+        ]
+        if args.skip_ingest:
+            forward.append("--skip-ingest")
+        if args.bundle is not None:
+            forward.extend(["--bundle", str(args.bundle)])
 
     elif args.cmd == "replay":
         forward = [

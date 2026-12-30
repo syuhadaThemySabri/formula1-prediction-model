@@ -46,7 +46,19 @@ from f1_predictor.features.build_dataset import (
     load_silver_bundle,
 )
 from f1_predictor.features.session_pace import extract_session_pace_features
-from f1_predictor.models.baselines import group_softmax, make_group_ids
+from f1_predictor.models.baselines import (
+    HeuristicListwiseBaseline,
+    PlackettLuceConfig,
+    PlackettLuceModel,
+    group_softmax,
+    make_group_ids,
+)
+from f1_predictor.models.listwise_gbdt import ListwiseGBDTConfig, ListwiseLightGBMModel
+from f1_predictor.models.pooled_sprint import (
+    build_pooled_sprint_pole_dataset,
+    build_pooled_sprint_win_dataset,
+)
+from f1_predictor.models.set_ranker import NeuralSetRankerModel, SetRankerConfig
 from f1_predictor.reporting import PredictionExportPaths, export_prediction_card
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -550,15 +562,154 @@ def print_forecast_summary(forecast: CheckpointForecast, top_n: int = 10) -> Non
     print(view.to_string(index=False))
 
 
+def fast_retrain_production_bundle(
+    *,
+    end_season: int = 2027,
+    start_season: int = 2018,
+    skip_ingest: bool = False,
+    strict_before: tuple[int, int] | None = None,
+    bundle_path: Path = DEFAULT_BUNDLE_PATH,
+    raw_dir: Path = RAW_DIR,
+    ext_dir: Path = EXT_DIR,
+    proc_dir: Path = PROC_DIR,
+) -> Path:
+    """Fast weekly retrain: ingest completed sessions -> rebuild Gold store -> refit base models.
+
+    Refits all 4 base model families across all 6 task-checkpoints on 100% of completed
+    labeled historical rounds (including newly completed rounds of ``end_season``), while
+    preserving the validated OOF calibrators (TemperatureScaler, DNFProbabilityAdjuster)
+    and promoted ``CausalLogOpinionEnsemble`` weights from the existing bundle.
+    """
+    import shutil
+    import time
+
+    t0 = time.perf_counter()
+    if not skip_ingest:
+        from f1_predictor.data.ingest import ingest_seasons
+
+        print(f"[RETRAIN] Pulling latest completed sessions for season {end_season}...")
+        ingest_seasons([end_season])
+
+        print(f"[RETRAIN] Updating Bayesian State-Space & Gold Feature Store ({start_season}–{end_season})...")
+        build_and_save_feature_store(
+            start_season=start_season,
+            end_season=end_season,
+            raw_dir=raw_dir,
+            ext_dir=ext_dir,
+            out_dir=proc_dir,
+        )
+        # Refresh cached Bayesian Kalman state for instant pre-weekend projections
+        silver = load_silver_bundle(raw_dir, ext_dir)
+        roster = build_weekend_roster(silver.session_results)
+        pace = extract_session_pace_features(silver.session_results, silver.laps, silver.weather)
+        _, q_model, r_model = compute_bayesian_ratings(pace, roster, config=RegimeResetConfig())
+        state_cache = MODELS_DIR / "bayesian_state_2026.pkl"
+        state_cache.parent.mkdir(parents=True, exist_ok=True)
+        with state_cache.open("wb") as fh:
+            pickle.dump((q_model, r_model), fh)
+
+    # Load existing bundle to retain OOF calibrators, ensemble weights, & promotion metadata
+    existing_bundle = load_production_bundle(DEFAULT_BUNDLE_PATH)
+
+    cp0 = pd.read_parquet(proc_dir / CHECKPOINT_OUTPUT_FILES["CP-0"])
+    cp_q = pd.read_parquet(proc_dir / CHECKPOINT_OUTPUT_FILES["CP-Q"])
+    cp_r = pd.read_parquet(proc_dir / CHECKPOINT_OUTPUT_FILES["CP-R"])
+    cp_s1 = pd.read_parquet(proc_dir / CHECKPOINT_OUTPUT_FILES["CP-S1"])
+    cp_s2 = pd.read_parquet(proc_dir / CHECKPOINT_OUTPUT_FILES["CP-S2"])
+
+    def _causal_filter(df: pd.DataFrame) -> pd.DataFrame:
+        if strict_before is None:
+            return df
+        s_lim, r_lim = strict_before
+        return df.loc[(df["season"] < s_lim) | ((df["season"] == s_lim) & (df["round"] < r_lim))].copy()
+
+    cp0, cp_q, cp_r, cp_s1, cp_s2 = (
+        _causal_filter(cp0),
+        _causal_filter(cp_q),
+        _causal_filter(cp_r),
+        _causal_filter(cp_s1),
+        _causal_filter(cp_s2),
+    )
+
+    sr_cfg = SetRankerConfig(
+        d_model=24,
+        learning_rate=0.012,
+        weight_decay=0.08,
+        skip_l2=0.60,
+        dropout=0.15,
+        epochs=95,
+        patience=16,
+        random_state=42,
+    )
+
+    updated_bundle: dict[str, dict] = {}
+    main_specs = [
+        ("CP-0_main_pole", cp0, "target_main_pole"),
+        ("CP-Q_main_pole", cp_q, "target_main_pole"),
+        ("CP-0_main_win", cp0, "target_main_win"),
+        ("CP-R_main_win", cp_r, "target_main_win"),
+    ]
+    for task_name, df, tcol in main_specs:
+        labeled = df.loc[df[tcol].notna()].copy()
+        n_rnds = int(labeled[["season", "round"]].drop_duplicates().shape[0])
+        print(f"  [REFIT] {task_name:18s} on {n_rnds} labeled rounds (max season={int(labeled['season'].max())})...")
+        prev = existing_bundle[task_name]
+        updated_bundle[task_name] = {
+            **prev,
+            "heuristic": HeuristicListwiseBaseline(target_col=tcol).fit(labeled, tcol),
+            "plackett_luce": PlackettLuceModel(PlackettLuceConfig(l2_penalty=1.5)).fit(labeled, tcol),
+            "listwise_lgbm": ListwiseLightGBMModel(ListwiseGBDTConfig()).fit(labeled, tcol),
+            "set_ranker": NeuralSetRankerModel(sr_cfg).fit(labeled, tcol),
+        }
+
+    pooled_s1, _ = build_pooled_sprint_pole_dataset(cp_q, cp_s1, sprint_weight=2.0, main_weight=1.0)
+    pooled_s2, _ = build_pooled_sprint_win_dataset(cp_r, cp_s2, sprint_weight=2.0, main_weight=1.0)
+    sprint_specs = [
+        ("CP-S1_sprint_pole", pooled_s1, cp_s1, "target_pooled_pole", "target_sprint_pole"),
+        ("CP-S2_sprint_win", pooled_s2, cp_s2, "target_pooled_win", "target_sprint_win"),
+    ]
+    for task_name, p_df, s_raw, p_tcol, orig_tcol in sprint_specs:
+        s_labeled = s_raw.loc[s_raw[orig_tcol].notna()].copy()
+        tr_full = p_df.copy()
+        tr_full["round"] = tr_full["_pool_round"].astype(np.int64)
+        tr_full = tr_full.drop(columns=["_orig_round", "_is_target_eval", "_pool_round"])
+        n_pool = int(tr_full[["season", "round"]].drop_duplicates().shape[0])
+        print(f"  [REFIT] {task_name:18s} on {n_pool} pooled Main+Sprint sessions...")
+        prev = existing_bundle[task_name]
+        updated_bundle[task_name] = {
+            **prev,
+            "heuristic": HeuristicListwiseBaseline(target_col=orig_tcol).fit(s_labeled, orig_tcol),
+            "pooled_plackett_luce": PlackettLuceModel(PlackettLuceConfig(l2_penalty=1.5)).fit(
+                tr_full.drop(columns=["sample_weight"], errors="ignore"), p_tcol
+            ),
+            "pooled_listwise_lgbm": ListwiseLightGBMModel(ListwiseGBDTConfig()).fit(
+                tr_full, p_tcol, sample_weight_col="sample_weight"
+            ),
+            "pooled_set_ranker": NeuralSetRankerModel(sr_cfg).fit(
+                tr_full, p_tcol, sample_weight_col="sample_weight"
+            ),
+        }
+
+    bundle_path.parent.mkdir(parents=True, exist_ok=True)
+    if bundle_path.exists():
+        backup_path = bundle_path.with_suffix(".pkl.bak")
+        shutil.copy2(bundle_path, backup_path)
+    with bundle_path.open("wb") as fh:
+        pickle.dump(updated_bundle, fh)
+
+    print(f"[RETRAIN] Completed in {time.perf_counter()-t0:.1f}s -> saved {bundle_path}")
+    return bundle_path
+
+
 def main(argv: Sequence[str] | None = None) -> list[PredictionExportPaths]:
     parser = argparse.ArgumentParser(
         description="Live 2027 F1 Probabilistic Race & Pole Position Predictor CLI"
     )
     parser.add_argument(
         "--mode",
-        choices=["pre-season-2027", "replay", "live"],
+        choices=["pre-season-2027", "replay", "live", "retrain"],
         default="pre-season-2027",
-        help="Execution mode: pre-season-2027 forecast, historical replay, or live weekly ingest+predict.",
+        help="Execution mode: pre-season-2027 forecast, historical replay, live weekly ingest+predict, or fast retrain.",
     )
     parser.add_argument("--season", type=int, default=2027, help="Target season year.")
     parser.add_argument("--round", type=int, default=1, help="Target round number.")
@@ -576,23 +727,41 @@ def main(argv: Sequence[str] | None = None) -> list[PredictionExportPaths]:
     )
     parser.add_argument("--sprint", action="store_true", help="Flag event as Sprint Weekend in pre-season-2027 mode.")
     parser.add_argument("--lineup", type=Path, default=DEFAULT_LINEUP_2027, help="Path to 2027 lineup CSV.")
-    parser.add_argument("--bundle", type=Path, default=DEFAULT_BUNDLE_PATH, help="Path to Sprint 4 production bundle.")
+    parser.add_argument("--bundle", type=Path, default=DEFAULT_BUNDLE_PATH, help="Path to production model bundle.")
     parser.add_argument("--grid-penalty", nargs="*", default=None, help="What-If grid penalties, e.g. VER:+5 RUS:+10.")
     parser.add_argument("--force-wet", action="store_true", help="What-If wet-weather override.")
+    parser.add_argument("--retrain", action="store_true", help="Also run fast causal retrain before predicting in live mode.")
+    parser.add_argument("--skip-ingest", action="store_true", help="Skip Fast-F1/OpenF1 ingest during retrain (refit on existing local data).")
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_PREDICTIONS_DIR, help="Root output directory for prediction cards.")
     args = parser.parse_args(argv)
 
-    bundle = load_production_bundle(args.bundle)
-    penalties = parse_grid_penalties(args.grid_penalty)
-    exported: list[PredictionExportPaths] = []
+    if args.mode == "retrain":
+        fast_retrain_production_bundle(
+            end_season=args.season,
+            skip_ingest=args.skip_ingest,
+            bundle_path=args.bundle,
+        )
+        return []
 
     if args.mode == "live":
         from f1_predictor.data.ingest import ingest_seasons
 
-        print(f"[LIVE] Ingesting latest sessions for {args.season} Round {args.round}...")
-        ingest_seasons([args.season], rounds=[args.round])
+        print(f"[LIVE] Ingesting latest sessions for {args.season} (up to Round {args.round})...")
+        rounds_to_pull = list(range(1, args.round + 1)) if args.retrain else [args.round]
+        ingest_seasons([args.season], rounds=rounds_to_pull)
         print(f"[LIVE] Rebuilding Gold Feature Store through {args.season}...")
         build_and_save_feature_store(start_season=2018, end_season=args.season)
+        if args.retrain:
+            fast_retrain_production_bundle(
+                end_season=args.season,
+                skip_ingest=True,
+                strict_before=(args.season, args.round),
+                bundle_path=args.bundle,
+            )
+
+    bundle = load_production_bundle(args.bundle)
+    penalties = parse_grid_penalties(args.grid_penalty)
+    exported: list[PredictionExportPaths] = []
 
     if args.mode == "pre-season-2027":
         cp0_2027 = build_preseason_2027_cp0_frame(

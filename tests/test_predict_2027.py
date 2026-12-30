@@ -134,3 +134,25 @@ def test_short_cli_fuzzy_circuits_aliases_and_execution(tmp_path: Path) -> None:
     rc = short_cli_main(["replay", "2026", "1", "win", "-p", "RUS:+5", "-o", str(tmp_path)])
     assert rc == 0
     assert (tmp_path / "2026_R01_CP-R_main_win_whatif" / "prediction_card.png").exists()
+
+
+def test_fast_retrain_offline_and_short_cli(tmp_path: Path) -> None:
+    """Verify `f1 retrain --skip-ingest` refits all 6 tasks cleanly into a custom bundle."""
+    _require_bundle()
+    out_bundle = tmp_path / "retrained_bundle.pkl"
+    rc = short_cli_main(["retrain", "2026", "--skip-ingest", "-b", str(out_bundle)])
+    assert rc == 0
+    assert out_bundle.exists() and out_bundle.stat().st_size > 100_000
+
+    reloaded = load_production_bundle(out_bundle)
+    assert set(reloaded.keys()) == {
+        "CP-0_main_pole",
+        "CP-0_main_win",
+        "CP-Q_main_pole",
+        "CP-R_main_win",
+        "CP-S1_sprint_pole",
+        "CP-S2_sprint_win",
+    }
+    frame = load_round_checkpoint_frame(2026, 2, "CP-R_main_win")
+    fc = predict_checkpoint(frame, "CP-R_main_win", reloaded)
+    assert np.isclose(fc.predictions["ensemble_prob"].sum(), 1.0, atol=1e-9)
