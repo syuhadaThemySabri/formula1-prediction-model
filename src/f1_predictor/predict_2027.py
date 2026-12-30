@@ -59,7 +59,11 @@ from f1_predictor.models.pooled_sprint import (
     build_pooled_sprint_win_dataset,
 )
 from f1_predictor.models.set_ranker import NeuralSetRankerModel, SetRankerConfig
-from f1_predictor.reporting import PredictionExportPaths, export_prediction_card
+from f1_predictor.reporting import (
+    PredictionExportPaths,
+    build_prediction_output_dir,
+    export_prediction_card,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
@@ -780,9 +784,16 @@ def main(argv: Sequence[str] | None = None) -> list[PredictionExportPaths]:
                 cp0_2027, tname, bundle, grid_penalties=penalties, force_wet=args.force_wet
             )
             print_forecast_summary(fc)
-            sub_dir = args.output_dir / f"2027_R{args.round:02d}_{tname}"
+            sub_dir = build_prediction_output_dir(
+                args.output_dir,
+                season=2027,
+                round_number=args.round,
+                event_name=str(fc.metadata["event_name"]),
+                task_name=tname,
+                is_what_if=bool(penalties or args.force_wet),
+            )
             paths = export_prediction_card(fc.predictions, fc.shap_by_driver, fc.metadata, sub_dir)
-            print(f"[EXPORTED] {paths.output_dir}")
+            print(f"[EXPORTED] {paths.output_dir} (PDF: {paths.pdf_path.name})")
             exported.append(paths)
         return exported
 
@@ -804,10 +815,16 @@ def main(argv: Sequence[str] | None = None) -> list[PredictionExportPaths]:
             frame, tname, bundle, grid_penalties=penalties, force_wet=args.force_wet
         )
         print_forecast_summary(fc)
-        suffix = "_whatif" if (penalties or args.force_wet) else ""
-        sub_dir = args.output_dir / f"{args.season}_R{args.round:02d}_{tname}{suffix}"
+        sub_dir = build_prediction_output_dir(
+            args.output_dir,
+            season=args.season,
+            round_number=args.round,
+            event_name=str(fc.metadata["event_name"]),
+            task_name=tname,
+            is_what_if=bool(penalties or args.force_wet),
+        )
         paths = export_prediction_card(fc.predictions, fc.shap_by_driver, fc.metadata, sub_dir)
-        print(f"[EXPORTED] {paths.output_dir}")
+        print(f"[EXPORTED] {paths.output_dir} (PDF: {paths.pdf_path.name})")
         exported.append(paths)
 
     return exported

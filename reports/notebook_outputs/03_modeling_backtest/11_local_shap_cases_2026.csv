@@ -1,31 +1,31 @@
-case,round,driver,feature,shap_value
-A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,total_race_mu,-0.1896
-A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,total_quali_mu_zscore,0.2386
-A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,driver_ewma_quali_5,0.3654
-A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,quali_position,0.3664
-A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,total_race_mu__rel_to_best,-0.4418
-A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,grid_position,0.4491
-A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,grid_x_overtaking_diff,0.4753
-A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,grid_position__rel_to_best,0.4845
-A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,best_quali_sim_gap_pct,0.6919
-A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,best_quali_sim_zscore,0.8384
-B. Strongest 2026 Hit (R03 Winner),3,ANT,driver_ewma_finish_3,0.2839
-B. Strongest 2026 Hit (R03 Winner),3,ANT,total_race_mu,0.3222
-B. Strongest 2026 Hit (R03 Winner),3,ANT,quali_position,0.3291
-B. Strongest 2026 Hit (R03 Winner),3,ANT,total_race_mu__rel_to_best,0.3387
-B. Strongest 2026 Hit (R03 Winner),3,ANT,driver_ewma_quali_5,0.34
-B. Strongest 2026 Hit (R03 Winner),3,ANT,grid_position,0.4566
-B. Strongest 2026 Hit (R03 Winner),3,ANT,grid_position__rel_to_best,0.479
-B. Strongest 2026 Hit (R03 Winner),3,ANT,grid_x_overtaking_diff,0.5219
-B. Strongest 2026 Hit (R03 Winner),3,ANT,best_quali_sim_zscore,0.679
-B. Strongest 2026 Hit (R03 Winner),3,ANT,best_quali_sim_gap_pct,0.865
-C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,q_gap_to_pole_pct,0.1573
-C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,car_quali_mu,0.1908
-C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,total_quali_mu_zscore,0.2205
-C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,driver_ewma_finish_3,0.2208
-C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,driver_incident_dnf_rate_eb,0.2702
-C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,long_run_pace_zscore,0.3007
-C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,total_race_mu,0.3213
-C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,driver_ewma_quali_5,0.396
-C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,total_race_mu__rel_to_best,0.6191
-C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,best_quali_sim_gap_pct,0.9986
+case,round,driver,feature,raw_feature,shap_value
+A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,Combined Race Pace Rating,total_race_mu,-0.1896
+A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,Combined Quali Rating (Z-Score),total_quali_mu_zscore,0.2386
+A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,Recent Quali Form (5-Race EWMA),driver_ewma_quali_5,0.3654
+A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,Qualifying Result Position,quali_position,0.3664
+A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,Race Pace Rating vs Leader,total_race_mu__rel_to_best,-0.4418
+A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,Starting Grid Position,grid_position,0.4491
+A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,Grid x Circuit Overtaking Difficulty,grid_x_overtaking_diff,0.4753
+A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,Starting Grid Offset from Pole,grid_position__rel_to_best,0.4845
+A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,FP Quali-Sim Pace Gap (%),best_quali_sim_gap_pct,0.6919
+A. 2026 R01 Melbourne Winner (Regime-Reset Override),1,RUS,FP Quali-Sim Pace (Z-Score),best_quali_sim_zscore,0.8384
+B. Strongest 2026 Hit (R03 Winner),3,ANT,Recent Race Form (3-Race EWMA),driver_ewma_finish_3,0.2839
+B. Strongest 2026 Hit (R03 Winner),3,ANT,Combined Race Pace Rating,total_race_mu,0.3222
+B. Strongest 2026 Hit (R03 Winner),3,ANT,Qualifying Result Position,quali_position,0.3291
+B. Strongest 2026 Hit (R03 Winner),3,ANT,Race Pace Rating vs Leader,total_race_mu__rel_to_best,0.3387
+B. Strongest 2026 Hit (R03 Winner),3,ANT,Recent Quali Form (5-Race EWMA),driver_ewma_quali_5,0.34
+B. Strongest 2026 Hit (R03 Winner),3,ANT,Starting Grid Position,grid_position,0.4566
+B. Strongest 2026 Hit (R03 Winner),3,ANT,Starting Grid Offset from Pole,grid_position__rel_to_best,0.479
+B. Strongest 2026 Hit (R03 Winner),3,ANT,Grid x Circuit Overtaking Difficulty,grid_x_overtaking_diff,0.5219
+B. Strongest 2026 Hit (R03 Winner),3,ANT,FP Quali-Sim Pace (Z-Score),best_quali_sim_zscore,0.679
+B. Strongest 2026 Hit (R03 Winner),3,ANT,FP Quali-Sim Pace Gap (%),best_quali_sim_gap_pct,0.865
+C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,Qualifying Gap to Pole (%),q_gap_to_pole_pct,0.1573
+C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,Constructor Quali Pace Rating,car_quali_mu,0.1908
+C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,Combined Quali Rating (Z-Score),total_quali_mu_zscore,0.2205
+C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,Recent Race Form (3-Race EWMA),driver_ewma_finish_3,0.2208
+C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,Driver Incident DNF Rate (EB),driver_incident_dnf_rate_eb,0.2702
+C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,FP Long-Run Pace (Z-Score),long_run_pace_zscore,0.3007
+C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,Combined Race Pace Rating,total_race_mu,0.3213
+C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,Recent Quali Form (5-Race EWMA),driver_ewma_quali_5,0.396
+C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,Race Pace Rating vs Leader,total_race_mu__rel_to_best,0.6191
+C. Hardest 2026 Upset (R13 Actual Winner),13,ANT,FP Quali-Sim Pace Gap (%),best_quali_sim_gap_pct,0.9986

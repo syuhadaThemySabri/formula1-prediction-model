@@ -396,34 +396,34 @@
   ],
   "top3_shap": {
     "ANT": {
-      "best_quali_sim_gap_pct": 0.9071,
-      "grid_x_overtaking_diff": 0.6541,
-      "best_quali_sim_zscore": 0.6454,
-      "grid_position__rel_to_best": 0.471,
-      "grid_position": 0.4573,
-      "quali_position": 0.3793,
-      "total_race_mu": 0.2447,
-      "long_run_pace_zscore": 0.2094
+      "FP Quali-Sim Pace Gap (%)": 0.9071,
+      "Grid x Circuit Overtaking Difficulty": 0.6541,
+      "FP Quali-Sim Pace (Z-Score)": 0.6454,
+      "Starting Grid Offset from Pole": 0.471,
+      "Starting Grid Position": 0.4573,
+      "Qualifying Result Position": 0.3793,
+      "Combined Race Pace Rating": 0.2447,
+      "FP Long-Run Pace (Z-Score)": 0.2094
     },
     "LEC": {
-      "total_race_mu__rel_to_best": 0.5175,
-      "driver_ewma_quali_5": 0.3759,
-      "best_quali_sim_zscore": 0.309,
-      "grid_x_overtaking_diff": 0.2967,
-      "long_run_pace_zscore": 0.2798,
-      "total_race_mu": 0.2607,
-      "driver_ewma_finish_3": 0.2584,
-      "best_quali_sim_gap_pct": 0.2459
+      "Race Pace Rating vs Leader": 0.5175,
+      "Recent Quali Form (5-Race EWMA)": 0.3759,
+      "FP Quali-Sim Pace (Z-Score)": 0.309,
+      "Grid x Circuit Overtaking Difficulty": 0.2967,
+      "FP Long-Run Pace (Z-Score)": 0.2798,
+      "Combined Race Pace Rating": 0.2607,
+      "Recent Race Form (3-Race EWMA)": 0.2584,
+      "FP Quali-Sim Pace Gap (%)": 0.2459
     },
     "RUS": {
-      "grid_x_overtaking_diff": 0.4113,
-      "grid_position": 0.4031,
-      "grid_position__rel_to_best": 0.372,
-      "best_quali_sim_gap_pct": 0.3713,
-      "long_run_pace_zscore": 0.3356,
-      "total_race_mu__rel_to_best": 0.3217,
-      "driver_ewma_quali_5": 0.2848,
-      "best_quali_sim_teammate_delta_pct": -0.2609
+      "Grid x Circuit Overtaking Difficulty": 0.4113,
+      "Starting Grid Position": 0.4031,
+      "Starting Grid Offset from Pole": 0.372,
+      "FP Quali-Sim Pace Gap (%)": 0.3713,
+      "FP Long-Run Pace (Z-Score)": 0.3356,
+      "Race Pace Rating vs Leader": 0.3217,
+      "Recent Quali Form (5-Race EWMA)": 0.2848,
+      "FP Quali-Sim Delta vs Teammate (%)": -0.2609
     }
   }
 }

@@ -71,8 +71,9 @@ python -m venv .venv
 ```
 *(Catatan: `.\f1 ...` langsung berjalan otomatis memakai `.venv` tanpa perlu aktivasi. Jika `.venv` sedang aktif di terminal, cukup ketik `f1 pre 1`, `f1 live 1`, `f1 retrain 2027`, dst.)*
 
-Setiap eksekusi prediksi otomatis mengekspor paket lengkap ke `reports/predictions/<season>_R<round>_<task>/`:
-- `prediction_card.png` (Top-10 Contenders + Konsensus 4 Model + Local Exact TreeSHAP Waterfall)
+Setiap eksekusi prediksi otomatis dikelompokkan rapi per **Musim → Ronde → Sesi** di `reports/predictions/<season>/R<round>_<Event>/<Session>/` (mis. `reports/predictions/2027/R01_Australian_Grand_Prix/CP-0_Main_Race_Winner/`):
+- `report.pdf` (laporan lengkap 3 halaman A4: ringkasan eksekutif, grafik Top-10, tabel penuh 22 mobil, analisis konsensus 4 model, Exact TreeSHAP Favorit #1 vs #2 dengan nama formal parameter, dan glosarium istilah)
+- `prediction_card.png` (Top-10 Contenders + Konsensus 4 Model + Local Exact TreeSHAP dengan nama formal & keterangan singkatan)
 - `race_card.md` (ringkasan briefing balapan siap baca)
 - `predictions.csv` & `predictions.json` (seluruh 22 mobil + *implied fair odds*)
 
@@ -145,9 +146,9 @@ Seluruh **5 notebook eksplorasi, validasi, eksperimen, & demo live** sudah **die
 ├── notebooks/                # 5 notebook analisis & eksperimen tereksekusi penuh (01–05)
 ├── reports/
 │   ├── notebook_outputs/     # Seluruh grafik PNG & tabel CSV terorganisir per notebook
-│   ├── predictions/          # Output race prediction cards (PNG, MD, CSV, JSON)
+│   ├── predictions/          # Output prediksi terstruktur <musim>/R<ronde>_<Event>/<sesi>/ (PDF, PNG, MD, CSV, JSON)
 │   └── 01..05_*.md           # Laporan teknis lengkap
 ├── scripts/                  # Backfill, runner evaluasi/ablation, & notebook executor
-├── src/f1_predictor/         # Kode produksi modular (data, features, models, evaluation, cli, predict_2027, reporting)
+├── src/f1_predictor/         # Kode produksi modular (data, features, models, evaluation, cli, predict_2027, feature_labels, reporting)
 └── tests/                    # 57 automated unit, anti-leakage, gradient-check, & CLI tests
 ```

@@ -352,34 +352,34 @@
   ],
   "top3_shap": {
     "VER": {
-      "total_quali_mu__rel_to_best": 0.583,
-      "driver_ewma_quali_5": 0.5612,
-      "total_race_mu__rel_to_best": 0.4122,
-      "total_race_mu": 0.29,
-      "driver_ewma_quali_3": 0.2258,
-      "total_quali_mu_zscore": -0.1706,
-      "driver_career_starts": 0.1554,
-      "driver_race_mu": 0.1448
+      "Quali Pace Rating vs Leader": 0.583,
+      "Recent Quali Form (5-Race EWMA)": 0.5612,
+      "Race Pace Rating vs Leader": 0.4122,
+      "Combined Race Pace Rating": 0.29,
+      "Recent Quali Form (3-Race EWMA)": 0.2258,
+      "Combined Quali Rating (Z-Score)": -0.1706,
+      "Driver Experience (Career Starts)": 0.1554,
+      "Driver Race Skill Rating": 0.1448
     },
     "ANT": {
-      "driver_ewma_quali_5": 0.6096,
-      "total_quali_mu__rel_to_best": 0.4553,
-      "total_race_mu__rel_to_best": 0.3549,
-      "driver_ewma_quali_3": 0.2609,
-      "total_race_mu": 0.2509,
-      "total_quali_mu_zscore": -0.1728,
-      "team_circuit_affinity_eb": 0.1474,
-      "team_mech_dnf_rate_eb": 0.1419
+      "Recent Quali Form (5-Race EWMA)": 0.6096,
+      "Quali Pace Rating vs Leader": 0.4553,
+      "Race Pace Rating vs Leader": 0.3549,
+      "Recent Quali Form (3-Race EWMA)": 0.2609,
+      "Combined Race Pace Rating": 0.2509,
+      "Combined Quali Rating (Z-Score)": -0.1728,
+      "Constructor Circuit Affinity (EB)": 0.1474,
+      "Constructor Mechanical DNF Rate (EB)": 0.1419
     },
     "RUS": {
-      "driver_ewma_quali_5": 0.6154,
-      "total_quali_mu__rel_to_best": 0.4761,
-      "driver_ewma_quali_3": 0.3008,
-      "total_race_mu": 0.269,
-      "total_quali_mu_zscore": -0.1669,
-      "team_circuit_affinity_eb": 0.1633,
-      "team_mech_dnf_rate_eb": 0.1289,
-      "total_race_mu__rel_to_best": 0.1116
+      "Recent Quali Form (5-Race EWMA)": 0.6154,
+      "Quali Pace Rating vs Leader": 0.4761,
+      "Recent Quali Form (3-Race EWMA)": 0.3008,
+      "Combined Race Pace Rating": 0.269,
+      "Combined Quali Rating (Z-Score)": -0.1669,
+      "Constructor Circuit Affinity (EB)": 0.1633,
+      "Constructor Mechanical DNF Rate (EB)": 0.1289,
+      "Race Pace Rating vs Leader": 0.1116
     }
   }
 }

@@ -352,34 +352,34 @@
   ],
   "top3_shap": {
     "VER": {
-      "total_race_mu__rel_to_best": 1.4166,
-      "driver_ewma_quali_5": 0.4836,
-      "total_quali_mu__rel_to_best": 0.2655,
-      "driver_quali_mu__rel_to_best": 0.1913,
-      "total_quali_mu_zscore": -0.1686,
-      "driver_ewma_finish_3": 0.1537,
-      "driver_ewma_finish_5": 0.1475,
-      "total_race_mu_zscore": -0.1125
+      "Race Pace Rating vs Leader": 1.4166,
+      "Recent Quali Form (5-Race EWMA)": 0.4836,
+      "Quali Pace Rating vs Leader": 0.2655,
+      "Driver Quali Skill vs Leader": 0.1913,
+      "Combined Quali Rating (Z-Score)": -0.1686,
+      "Recent Race Form (3-Race EWMA)": 0.1537,
+      "Recent Race Form (5-Race EWMA)": 0.1475,
+      "Combined Race Rating (Z-Score)": -0.1125
     },
     "ANT": {
-      "total_race_mu__rel_to_best": 1.07,
-      "driver_ewma_quali_5": 0.5575,
-      "total_quali_mu__rel_to_best": 0.1886,
-      "driver_ewma_finish_5": 0.1684,
-      "total_race_mu": 0.1538,
-      "total_quali_mu_zscore": -0.1282,
-      "car_race_sigma": 0.1261,
-      "driver_ewma_quali_3": 0.1256
+      "Race Pace Rating vs Leader": 1.07,
+      "Recent Quali Form (5-Race EWMA)": 0.5575,
+      "Quali Pace Rating vs Leader": 0.1886,
+      "Recent Race Form (5-Race EWMA)": 0.1684,
+      "Combined Race Pace Rating": 0.1538,
+      "Combined Quali Rating (Z-Score)": -0.1282,
+      "Constructor Race Uncertainty (sigma)": 0.1261,
+      "Recent Quali Form (3-Race EWMA)": 0.1256
     },
     "RUS": {
-      "driver_ewma_quali_5": 0.6392,
-      "total_quali_mu__rel_to_best": 0.2223,
-      "total_race_mu__rel_to_best": 0.1842,
-      "total_quali_mu_zscore": -0.1755,
-      "total_race_mu": 0.1633,
-      "car_race_sigma": 0.1261,
-      "car_race_mu__rel_to_best": 0.1161,
-      "driver_ewma_quali_3": 0.0928
+      "Recent Quali Form (5-Race EWMA)": 0.6392,
+      "Quali Pace Rating vs Leader": 0.2223,
+      "Race Pace Rating vs Leader": 0.1842,
+      "Combined Quali Rating (Z-Score)": -0.1755,
+      "Combined Race Pace Rating": 0.1633,
+      "Constructor Race Uncertainty (sigma)": 0.1261,
+      "Constructor Race Pace vs Leader": 0.1161,
+      "Recent Quali Form (3-Race EWMA)": 0.0928
     }
   }
 }

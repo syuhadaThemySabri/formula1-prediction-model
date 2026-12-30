@@ -8,7 +8,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from pypdf import PdfReader
+
 from f1_predictor.cli import main as short_cli_main, resolve_circuit_name, resolve_task_alias
+from f1_predictor.feature_labels import build_glossary_footnote, format_feature_label
 from f1_predictor.predict_2027 import (
     DEFAULT_BUNDLE_PATH,
     apply_what_if_overrides,
@@ -94,8 +97,18 @@ def test_preseason_2027_round1_dry_run_and_export(tmp_path: Path) -> None:
     )
     assert paths.csv_path.exists() and paths.csv_path.stat().st_size > 500
     assert paths.json_path.exists()
-    assert paths.markdown_path.exists() and "2027 Round 1" in paths.markdown_path.read_text(encoding="utf-8")
+    md_text = paths.markdown_path.read_text(encoding="utf-8")
+    assert paths.markdown_path.exists() and "2027 Round 1" in md_text
+    assert "\u2014" not in md_text, "Em dash forbidden by antislop R-02"
     assert paths.figure_path.exists() and paths.figure_path.stat().st_size > 20_000
+    assert paths.pdf_path.exists() and paths.pdf_path.stat().st_size > 15_000
+
+    reader = PdfReader(str(paths.pdf_path))
+    assert len(reader.pages) == 3
+    full_pdf_text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    assert "\u2014" not in full_pdf_text, "Em dash forbidden inside PDF by antislop R-02"
+    assert "Australian Grand Prix" in full_pdf_text
+    assert "Keterangan Parameter dan Singkatan" in full_pdf_text
 
     payload = json.loads(paths.json_path.read_text(encoding="utf-8"))
     assert len(payload["predictions"]) == 22
@@ -133,7 +146,15 @@ def test_short_cli_fuzzy_circuits_aliases_and_execution(tmp_path: Path) -> None:
 
     rc = short_cli_main(["replay", "2026", "1", "win", "-p", "RUS:+5", "-o", str(tmp_path)])
     assert rc == 0
-    assert (tmp_path / "2026_R01_CP-R_main_win_whatif" / "prediction_card.png").exists()
+    expected_dir = tmp_path / "2026" / "R01_Australian_Grand_Prix" / "CP-R_Main_Race_Winner_WhatIf"
+    assert (expected_dir / "prediction_card.png").exists()
+    assert (expected_dir / "report.pdf").exists()
+
+    # Verify formal parameter names and abbreviation glossary helper
+    assert format_feature_label("total_race_mu__rel_to_best") == "Race Pace Rating vs Leader"
+    assert format_feature_label("grid_x_overtaking_diff") == "Grid x Circuit Overtaking Difficulty"
+    note = build_glossary_footnote(["driver_ewma_quali_5", "best_quali_sim_gap_pct", "car_race_sigma"])
+    assert "EWMA" in note and "Quali-Sim" in note and "sigma" in note
 
 
 def test_fast_retrain_offline_and_short_cli(tmp_path: Path) -> None:
