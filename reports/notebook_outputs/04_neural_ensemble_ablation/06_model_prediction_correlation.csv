@@ -1,0 +1,5 @@
+model,Heuristic,Plackett-Luce,Listwise-LGBM,Neural-SetRanker
+Heuristic,1.0,0.7817,0.8423,0.8037
+Plackett-Luce,0.7817,1.0,0.8899,0.8891
+Listwise-LGBM,0.8423,0.8899,1.0,0.868
+Neural-SetRanker,0.8037,0.8891,0.868,1.0

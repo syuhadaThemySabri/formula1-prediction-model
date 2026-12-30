@@ -1,0 +1,7 @@
+task,best_single_model,best_single_ll,ensemble_ll,ensemble_gain_ll,promoted_model,decision
+CP-0_main_pole,Plackett-Luce,1.7705,1.7569,0.0135,Causal-Ensemble,PROMOTE_ENSEMBLE
+CP-Q_main_pole,Listwise-LGBM,1.679,1.6387,0.0402,Causal-Ensemble,PROMOTE_ENSEMBLE
+CP-0_main_win,Heuristic,1.5295,1.5211,0.0084,Causal-Ensemble,PROMOTE_ENSEMBLE
+CP-R_main_win,Listwise-LGBM,1.2157,1.214,0.0016,Causal-Ensemble,PROMOTE_ENSEMBLE
+CP-S1_sprint_pole,Heuristic,1.8871,1.884,0.0032,Causal-Ensemble,PROMOTE_ENSEMBLE
+CP-S2_sprint_win,Heuristic,0.9932,0.9894,0.0038,Causal-Ensemble,PROMOTE_ENSEMBLE

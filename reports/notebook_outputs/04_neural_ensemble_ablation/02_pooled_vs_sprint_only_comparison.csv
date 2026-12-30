@@ -1,0 +1,15 @@
+task,model,n_sessions,raw_log_loss,log_loss,brier_score,ece,top1_acc,top3_acc,mrr
+CP-S1_sprint_pole,Causal-Ensemble,18,1.9006,1.884,0.8002,0.0129,0.2778,0.7222,0.5357
+CP-S1_sprint_pole,Heuristic,18,1.8871,1.8871,0.7937,0.0146,0.2222,0.6667,0.4993
+CP-S1_sprint_pole,Pooled-PlackettLuce,18,1.8982,1.9232,0.7878,0.0194,0.4444,0.6111,0.6057
+CP-S1_sprint_pole,Pooled-ListwiseLGBM,18,2.0088,2.0141,0.8712,0.0194,0.2222,0.7222,0.5005
+CP-S1_sprint_pole,Plackett-Luce,18,2.0231,2.0201,0.8313,0.0159,0.1667,0.7222,0.4787
+CP-S1_sprint_pole,Pooled-SetRanker,18,2.447,2.1847,0.8675,0.023,0.2222,0.6667,0.4669
+CP-S1_sprint_pole,Listwise-LGBM,18,2.4222,2.2715,0.9257,0.022,0.3333,0.7222,0.5644
+CP-S2_sprint_win,Causal-Ensemble,18,0.9771,0.9894,0.4923,0.0189,0.7222,0.9444,0.8194
+CP-S2_sprint_win,Heuristic,18,0.9932,0.9932,0.5068,0.016,0.6667,0.9444,0.8009
+CP-S2_sprint_win,Pooled-ListwiseLGBM,18,1.074,1.0814,0.4962,0.0184,0.6667,0.8889,0.7824
+CP-S2_sprint_win,Pooled-SetRanker,18,1.3371,1.3079,0.6539,0.0153,0.5556,0.8333,0.7176
+CP-S2_sprint_win,Listwise-LGBM,18,1.7508,1.3118,0.5806,0.0227,0.6111,0.8889,0.75
+CP-S2_sprint_win,Pooled-PlackettLuce,18,1.4407,1.3936,0.6333,0.0195,0.6111,0.8889,0.7407
+CP-S2_sprint_win,Plackett-Luce,18,1.5094,1.4735,0.6981,0.0138,0.3889,0.8333,0.6204

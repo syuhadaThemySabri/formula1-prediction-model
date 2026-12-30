@@ -31,6 +31,9 @@ NON_FEATURE_COLUMNS: frozenset[str] = frozenset(
         "target_main_win",
         "target_sprint_pole",
         "target_sprint_win",
+        "target_pooled_pole",
+        "target_pooled_win",
+        "sample_weight",
     }
 )
 

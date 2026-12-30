@@ -63,7 +63,12 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts/run_sprint3_backtest.py
 
 # Menjalankan ulang seluruh notebook secara end-to-end (ekspor grafik PNG + tabel CSV ke reports/notebook_outputs/)
-.\.venv\Scripts\python.exe scripts/execute_notebook.py notebooks/01_eda_data_audit.ipynb notebooks/02_bayesian_ratings_validation.ipynb notebooks/03_modeling_backtest_shap.ipynb
+.\.venv\Scripts\python.exe scripts/execute_notebook.py notebooks/01_eda_data_audit.ipynb notebooks/02_bayesian_ratings_validation.ipynb notebooks/03_modeling_backtest_shap.ipynb notebooks/04_neural_set_ranker_ensemble_ablation.ipynb
+```
+
+## Menjalankan Neural Set-Ranker, Pooled Sprint Transfer, Ensemble & Ablations (Sprint 4)
+```powershell
+.\.venv\Scripts\python.exe -u scripts/run_sprint4_experiments.py
 ```
 
 ## Menjalankan Unit & Integration Tests
@@ -76,5 +81,5 @@ python -m venv .venv
 - [x] **Phase 1 (Sprint 1):** Studi Regulasi FIA 2027, Pipeline Ingestion Fast-F1/OpenF1, Metadata Sirkuit, & Audit Data Musim 2026
 - [x] **Phase 2 (Sprint 2):** Dynamic Bayesian State-Space Ratings (2-Tier Regime Reset) & Anti-Leakage Checkpoint Feature Store (`CP-0`, `CP-S1`, `CP-S2`, `CP-Q`, `CP-R`)
 - [x] **Phase 3 (Sprint 3):** Strong Baselines (Heuristic + Plackett-Luce), Listwise LightGBM + Temperature Scaling + DNF Post-Processing, Expanding-Window Backtesting (`2022` & `2026` Stress Tests), & Exact TreeSHAP
-- [ ] **Phase 4 (Sprint 4):** Neural Set-Ranker (PyTorch) & Ensembling
+- [x] **Phase 4 (Sprint 4):** Permutation-Equivariant Neural Set-Ranker (PyTorch/NumPy dual-backend), Pooled Main+Sprint Transfer Learning, Strictly Causal OOF Log-Opinion Pool Ensembles (`6/6 PROMOTE_ENSEMBLE`), & Formal Ablation Study
 - [ ] **Phase 5 (Sprint 5):** Live 2027 Inference CLI & Portfolio Presentation

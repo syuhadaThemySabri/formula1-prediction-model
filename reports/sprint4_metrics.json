@@ -1,0 +1,6039 @@
+{
+  "backend": "numpy",
+  "summary": [
+    {
+      "task": "CP-0_main_pole",
+      "target": "target_main_pole",
+      "model": "Heuristic",
+      "raw_log_loss": 1.788059883584295,
+      "cal_log_loss": 1.788059883584295,
+      "n_sessions": 115,
+      "log_loss": 1.788059883584295,
+      "brier_score": 0.7664502036431378,
+      "ece": 0.01082266541969563,
+      "top1_acc": 0.3826086956521739,
+      "top3_acc": 0.7478260869565218,
+      "mrr": 0.5931305565704542
+    },
+    {
+      "task": "CP-0_main_pole",
+      "target": "target_main_pole",
+      "model": "Plackett-Luce",
+      "raw_log_loss": 1.8340152462186514,
+      "cal_log_loss": 1.7704611264914751,
+      "n_sessions": 115,
+      "log_loss": 1.7704611264914751,
+      "brier_score": 0.7732795633856993,
+      "ece": 0.0061281994773969,
+      "top1_acc": 0.3565217391304348,
+      "top3_acc": 0.7652173913043478,
+      "mrr": 0.5762180814354727
+    },
+    {
+      "task": "CP-0_main_pole",
+      "target": "target_main_pole",
+      "model": "Listwise-LGBM",
+      "raw_log_loss": 1.7618226308994567,
+      "cal_log_loss": 1.7903171756344443,
+      "n_sessions": 115,
+      "log_loss": 1.7903171756344443,
+      "brier_score": 0.7763571031364275,
+      "ece": 0.009467293713660584,
+      "top1_acc": 0.3826086956521739,
+      "top3_acc": 0.7739130434782608,
+      "mrr": 0.5968633540372671
+    },
+    {
+      "task": "CP-Q_main_pole",
+      "target": "target_main_pole",
+      "model": "Heuristic",
+      "raw_log_loss": 1.6962751787393897,
+      "cal_log_loss": 1.6962751787393897,
+      "n_sessions": 115,
+      "log_loss": 1.6962751787393897,
+      "brier_score": 0.717513217986492,
+      "ece": 0.006077335267689121,
+      "top1_acc": 0.48695652173913045,
+      "top3_acc": 0.7565217391304347,
+      "mrr": 0.6516441605686456
+    },
+    {
+      "task": "CP-Q_main_pole",
+      "target": "target_main_pole",
+      "model": "Plackett-Luce",
+      "raw_log_loss": 1.7423974372652709,
+      "cal_log_loss": 1.6813868149015614,
+      "n_sessions": 115,
+      "log_loss": 1.6813868149015614,
+      "brier_score": 0.7381021984717208,
+      "ece": 0.007243185200566107,
+      "top1_acc": 0.3826086956521739,
+      "top3_acc": 0.7652173913043478,
+      "mrr": 0.5948920720774267
+    },
+    {
+      "task": "CP-Q_main_pole",
+      "target": "target_main_pole",
+      "model": "Listwise-LGBM",
+      "raw_log_loss": 1.6521620343133019,
+      "cal_log_loss": 1.6789651225790554,
+      "n_sessions": 115,
+      "log_loss": 1.6789651225790554,
+      "brier_score": 0.7233071351448559,
+      "ece": 0.01089854850760806,
+      "top1_acc": 0.4608695652173913,
+      "top3_acc": 0.8,
+      "mrr": 0.6501927773397689
+    },
+    {
+      "task": "CP-0_main_win",
+      "target": "target_main_win",
+      "model": "Heuristic",
+      "raw_log_loss": 1.5294655464874902,
+      "cal_log_loss": 1.5294655464874902,
+      "n_sessions": 115,
+      "log_loss": 1.5294655464874902,
+      "brier_score": 0.6951927648811657,
+      "ece": 0.012743405082299583,
+      "top1_acc": 0.4782608695652174,
+      "top3_acc": 0.8,
+      "mrr": 0.6595238095238095
+    },
+    {
+      "task": "CP-0_main_win",
+      "target": "target_main_win",
+      "model": "Plackett-Luce",
+      "raw_log_loss": 1.6869395100259645,
+      "cal_log_loss": 1.570479666898931,
+      "n_sessions": 115,
+      "log_loss": 1.5715656811501149,
+      "brier_score": 0.711166365314938,
+      "ece": 0.007506737967018526,
+      "top1_acc": 0.4260869565217391,
+      "top3_acc": 0.808695652173913,
+      "mrr": 0.6301449275362319
+    },
+    {
+      "task": "CP-0_main_win",
+      "target": "target_main_win",
+      "model": "Listwise-LGBM",
+      "raw_log_loss": 1.6072920172661151,
+      "cal_log_loss": 1.6353813285895076,
+      "n_sessions": 115,
+      "log_loss": 1.625549078070862,
+      "brier_score": 0.7157915327432146,
+      "ece": 0.01223224773485414,
+      "top1_acc": 0.4260869565217391,
+      "top3_acc": 0.7478260869565218,
+      "mrr": 0.6233540372670807
+    },
+    {
+      "task": "CP-R_main_win",
+      "target": "target_main_win",
+      "model": "Heuristic",
+      "raw_log_loss": 1.4572735556656826,
+      "cal_log_loss": 1.4572735556656826,
+      "n_sessions": 115,
+      "log_loss": 1.4572735556656826,
+      "brier_score": 0.6017607136808599,
+      "ece": 0.011470933454945905,
+      "top1_acc": 0.5739130434782609,
+      "top3_acc": 0.8782608695652174,
+      "mrr": 0.7296618357487923
+    },
+    {
+      "task": "CP-R_main_win",
+      "target": "target_main_win",
+      "model": "Plackett-Luce",
+      "raw_log_loss": 1.4631680444961068,
+      "cal_log_loss": 1.2792940178678929,
+      "n_sessions": 115,
+      "log_loss": 1.2792940178678929,
+      "brier_score": 0.6086566882333411,
+      "ece": 0.009671971121052936,
+      "top1_acc": 0.5565217391304348,
+      "top3_acc": 0.8608695652173913,
+      "mrr": 0.7209523809523809
+    },
+    {
+      "task": "CP-R_main_win",
+      "target": "target_main_win",
+      "model": "Listwise-LGBM",
+      "raw_log_loss": 1.2108761654129663,
+      "cal_log_loss": 1.222698399216498,
+      "n_sessions": 115,
+      "log_loss": 1.2156770878122543,
+      "brier_score": 0.5944730066875451,
+      "ece": 0.007542034274013003,
+      "top1_acc": 0.5478260869565217,
+      "top3_acc": 0.9391304347826087,
+      "mrr": 0.7339130434782609
+    },
+    {
+      "task": "CP-S1_sprint_pole",
+      "target": "target_sprint_pole",
+      "model": "Heuristic",
+      "raw_log_loss": 1.887147321311034,
+      "cal_log_loss": 1.887147321311034,
+      "n_sessions": 18,
+      "log_loss": 1.887147321311034,
+      "brier_score": 0.793719273633252,
+      "ece": 0.014638084002495135,
+      "top1_acc": 0.2222222222222222,
+      "top3_acc": 0.6666666666666666,
+      "mrr": 0.49929453262786594
+    },
+    {
+      "task": "CP-S1_sprint_pole",
+      "target": "target_sprint_pole",
+      "model": "Plackett-Luce",
+      "raw_log_loss": 2.023070582082955,
+      "cal_log_loss": 2.0201114907375723,
+      "n_sessions": 18,
+      "log_loss": 2.0201114907375723,
+      "brier_score": 0.831313852603149,
+      "ece": 0.0158694683357421,
+      "top1_acc": 0.16666666666666666,
+      "top3_acc": 0.7222222222222222,
+      "mrr": 0.47870370370370374
+    },
+    {
+      "task": "CP-S1_sprint_pole",
+      "target": "target_sprint_pole",
+      "model": "Listwise-LGBM",
+      "raw_log_loss": 2.422190522203025,
+      "cal_log_loss": 2.2714914080657564,
+      "n_sessions": 18,
+      "log_loss": 2.2714914080657564,
+      "brier_score": 0.9256721502089176,
+      "ece": 0.021974630752895616,
+      "top1_acc": 0.3333333333333333,
+      "top3_acc": 0.7222222222222222,
+      "mrr": 0.5643518518518519
+    },
+    {
+      "task": "CP-S2_sprint_win",
+      "target": "target_sprint_win",
+      "model": "Heuristic",
+      "raw_log_loss": 0.9931502158281612,
+      "cal_log_loss": 0.9931502158281612,
+      "n_sessions": 18,
+      "log_loss": 0.9931502158281612,
+      "brier_score": 0.5067955798968947,
+      "ece": 0.016033966612473603,
+      "top1_acc": 0.6666666666666666,
+      "top3_acc": 0.9444444444444444,
+      "mrr": 0.8009259259259259
+    },
+    {
+      "task": "CP-S2_sprint_win",
+      "target": "target_sprint_win",
+      "model": "Plackett-Luce",
+      "raw_log_loss": 1.5093661549612705,
+      "cal_log_loss": 1.4753581691514313,
+      "n_sessions": 18,
+      "log_loss": 1.47349962877838,
+      "brier_score": 0.6981337554668117,
+      "ece": 0.013819258963501274,
+      "top1_acc": 0.3888888888888889,
+      "top3_acc": 0.8333333333333334,
+      "mrr": 0.6203703703703703
+    },
+    {
+      "task": "CP-S2_sprint_win",
+      "target": "target_sprint_win",
+      "model": "Listwise-LGBM",
+      "raw_log_loss": 1.7507539259684632,
+      "cal_log_loss": 1.3147939626972016,
+      "n_sessions": 18,
+      "log_loss": 1.3118217543443633,
+      "brier_score": 0.5805870546592419,
+      "ece": 0.02272752553968614,
+      "top1_acc": 0.6111111111111112,
+      "top3_acc": 0.8888888888888888,
+      "mrr": 0.75
+    },
+    {
+      "task": "CP-0_main_pole",
+      "target": "target_main_pole",
+      "model": "Neural-SetRanker",
+      "raw_log_loss": 1.9114123351727312,
+      "cal_log_loss": 1.8036859726895433,
+      "n_sessions": 115,
+      "log_loss": 1.8036859726895433,
+      "brier_score": 0.7926609269700822,
+      "ece": 0.013534074335996977,
+      "top1_acc": 0.28695652173913044,
+      "top3_acc": 0.7913043478260869,
+      "mrr": 0.5536702262903636
+    },
+    {
+      "task": "CP-Q_main_pole",
+      "target": "target_main_pole",
+      "model": "Neural-SetRanker",
+      "raw_log_loss": 1.9935243552188766,
+      "cal_log_loss": 1.816756719032924,
+      "n_sessions": 115,
+      "log_loss": 1.816756719032924,
+      "brier_score": 0.7700316834642236,
+      "ece": 0.005778144116858609,
+      "top1_acc": 0.4,
+      "top3_acc": 0.7565217391304347,
+      "mrr": 0.5900103519668737
+    },
+    {
+      "task": "CP-0_main_win",
+      "target": "target_main_win",
+      "model": "Neural-SetRanker",
+      "raw_log_loss": 1.7301828246366493,
+      "cal_log_loss": 1.6495115271363727,
+      "n_sessions": 115,
+      "log_loss": 1.6514024638866691,
+      "brier_score": 0.7340422369395754,
+      "ece": 0.014121931653852567,
+      "top1_acc": 0.3391304347826087,
+      "top3_acc": 0.782608695652174,
+      "mrr": 0.5821118012422359
+    },
+    {
+      "task": "CP-R_main_win",
+      "target": "target_main_win",
+      "model": "Neural-SetRanker",
+      "raw_log_loss": 1.5968823586670227,
+      "cal_log_loss": 1.4526976866341894,
+      "n_sessions": 115,
+      "log_loss": 1.45271621281913,
+      "brier_score": 0.668845194838776,
+      "ece": 0.00717112044097006,
+      "top1_acc": 0.5043478260869565,
+      "top3_acc": 0.8173913043478261,
+      "mrr": 0.675879917184265
+    },
+    {
+      "task": "CP-S1_sprint_pole",
+      "target": "target_sprint_pole",
+      "model": "Pooled-PlackettLuce",
+      "raw_log_loss": 1.8981751006881116,
+      "cal_log_loss": 1.9231779481409197,
+      "n_sessions": 18,
+      "log_loss": 1.9231779481409197,
+      "brier_score": 0.7878091753637073,
+      "ece": 0.019403237346188283,
+      "top1_acc": 0.4444444444444444,
+      "top3_acc": 0.6111111111111112,
+      "mrr": 0.6056878306878306
+    },
+    {
+      "task": "CP-S1_sprint_pole",
+      "target": "target_sprint_pole",
+      "model": "Pooled-ListwiseLGBM",
+      "raw_log_loss": 2.0087538582762487,
+      "cal_log_loss": 2.014127667403763,
+      "n_sessions": 18,
+      "log_loss": 2.014127667403763,
+      "brier_score": 0.8712425392140865,
+      "ece": 0.01942511824826549,
+      "top1_acc": 0.2222222222222222,
+      "top3_acc": 0.7222222222222222,
+      "mrr": 0.5005291005291005
+    },
+    {
+      "task": "CP-S1_sprint_pole",
+      "target": "target_sprint_pole",
+      "model": "Pooled-SetRanker",
+      "raw_log_loss": 2.447049032531321,
+      "cal_log_loss": 2.184658614432613,
+      "n_sessions": 18,
+      "log_loss": 2.184658614432613,
+      "brier_score": 0.8674819281053152,
+      "ece": 0.023017693368807803,
+      "top1_acc": 0.2222222222222222,
+      "top3_acc": 0.6666666666666666,
+      "mrr": 0.466931216931217
+    },
+    {
+      "task": "CP-S2_sprint_win",
+      "target": "target_sprint_win",
+      "model": "Pooled-PlackettLuce",
+      "raw_log_loss": 1.4407360129914126,
+      "cal_log_loss": 1.3905020025167452,
+      "n_sessions": 18,
+      "log_loss": 1.3935507232751299,
+      "brier_score": 0.6332757067046342,
+      "ece": 0.01951018523393467,
+      "top1_acc": 0.6111111111111112,
+      "top3_acc": 0.8888888888888888,
+      "mrr": 0.7407407407407407
+    },
+    {
+      "task": "CP-S2_sprint_win",
+      "target": "target_sprint_win",
+      "model": "Pooled-ListwiseLGBM",
+      "raw_log_loss": 1.074044244463141,
+      "cal_log_loss": 1.073003078762849,
+      "n_sessions": 18,
+      "log_loss": 1.0813947604086995,
+      "brier_score": 0.49624458480773104,
+      "ece": 0.018405394642509853,
+      "top1_acc": 0.6666666666666666,
+      "top3_acc": 0.8888888888888888,
+      "mrr": 0.7824074074074073
+    },
+    {
+      "task": "CP-S2_sprint_win",
+      "target": "target_sprint_win",
+      "model": "Pooled-SetRanker",
+      "raw_log_loss": 1.3370711836052167,
+      "cal_log_loss": 1.3052614204733741,
+      "n_sessions": 18,
+      "log_loss": 1.3078881073184494,
+      "brier_score": 0.6539234189263129,
+      "ece": 0.015254615364163289,
+      "top1_acc": 0.5555555555555556,
+      "top3_acc": 0.8333333333333334,
+      "mrr": 0.7175925925925926
+    },
+    {
+      "task": "CP-0_main_pole",
+      "target": "target_main_pole",
+      "model": "Causal-Ensemble",
+      "raw_log_loss": 1.7182643275319247,
+      "cal_log_loss": 1.7569459509975942,
+      "n_sessions": 115,
+      "log_loss": 1.7569459509975942,
+      "brier_score": 0.7642253391652706,
+      "ece": 0.00623481185597692,
+      "top1_acc": 0.3565217391304348,
+      "top3_acc": 0.7913043478260869,
+      "mrr": 0.5882608695652174
+    },
+    {
+      "task": "CP-Q_main_pole",
+      "target": "target_main_pole",
+      "model": "Causal-Ensemble",
+      "raw_log_loss": 1.6088694007198452,
+      "cal_log_loss": 1.6387388895031125,
+      "n_sessions": 115,
+      "log_loss": 1.6387388895031125,
+      "brier_score": 0.7154251793844154,
+      "ece": 0.003346499858140937,
+      "top1_acc": 0.43478260869565216,
+      "top3_acc": 0.782608695652174,
+      "mrr": 0.6300332352620682
+    },
+    {
+      "task": "CP-0_main_win",
+      "target": "target_main_win",
+      "model": "Causal-Ensemble",
+      "raw_log_loss": 1.5083378470357196,
+      "cal_log_loss": 1.5210725318958387,
+      "n_sessions": 115,
+      "log_loss": 1.5210725318958387,
+      "brier_score": 0.6928236955151509,
+      "ece": 0.006674818722001739,
+      "top1_acc": 0.4608695652173913,
+      "top3_acc": 0.808695652173913,
+      "mrr": 0.657184265010352
+    },
+    {
+      "task": "CP-R_main_win",
+      "target": "target_main_win",
+      "model": "Causal-Ensemble",
+      "raw_log_loss": 1.2114531783385911,
+      "cal_log_loss": 1.2140376061623361,
+      "n_sessions": 115,
+      "log_loss": 1.2140376061623361,
+      "brier_score": 0.5703818084718291,
+      "ece": 0.005263725549515379,
+      "top1_acc": 0.5652173913043478,
+      "top3_acc": 0.9217391304347826,
+      "mrr": 0.7343719806763286
+    },
+    {
+      "task": "CP-S1_sprint_pole",
+      "target": "target_sprint_pole",
+      "model": "Causal-Ensemble",
+      "raw_log_loss": 1.9006076450898344,
+      "cal_log_loss": 1.8839516873586095,
+      "n_sessions": 18,
+      "log_loss": 1.8839516873586095,
+      "brier_score": 0.8001609092084707,
+      "ece": 0.012921296152380744,
+      "top1_acc": 0.2777777777777778,
+      "top3_acc": 0.7222222222222222,
+      "mrr": 0.5357142857142858
+    },
+    {
+      "task": "CP-S2_sprint_win",
+      "target": "target_sprint_win",
+      "model": "Causal-Ensemble",
+      "raw_log_loss": 0.9771387159978651,
+      "cal_log_loss": 0.9893843951629552,
+      "n_sessions": 18,
+      "log_loss": 0.9893843951629552,
+      "brier_score": 0.4922690854496139,
+      "ece": 0.018876078507702634,
+      "top1_acc": 0.7222222222222222,
+      "top3_acc": 0.9444444444444444,
+      "mrr": 0.8194444444444444
+    }
+  ],
+  "promotion_decisions": [
+    {
+      "task": "CP-0_main_pole",
+      "best_single_model": "Plackett-Luce",
+      "best_single_ll": 1.7705,
+      "ensemble_ll": 1.7569,
+      "ensemble_gain_ll": 0.0135,
+      "promoted_model": "Causal-Ensemble",
+      "decision": "PROMOTE_ENSEMBLE"
+    },
+    {
+      "task": "CP-Q_main_pole",
+      "best_single_model": "Listwise-LGBM",
+      "best_single_ll": 1.679,
+      "ensemble_ll": 1.6387,
+      "ensemble_gain_ll": 0.0402,
+      "promoted_model": "Causal-Ensemble",
+      "decision": "PROMOTE_ENSEMBLE"
+    },
+    {
+      "task": "CP-0_main_win",
+      "best_single_model": "Heuristic",
+      "best_single_ll": 1.5295,
+      "ensemble_ll": 1.5211,
+      "ensemble_gain_ll": 0.0084,
+      "promoted_model": "Causal-Ensemble",
+      "decision": "PROMOTE_ENSEMBLE"
+    },
+    {
+      "task": "CP-R_main_win",
+      "best_single_model": "Listwise-LGBM",
+      "best_single_ll": 1.2157,
+      "ensemble_ll": 1.214,
+      "ensemble_gain_ll": 0.0016,
+      "promoted_model": "Causal-Ensemble",
+      "decision": "PROMOTE_ENSEMBLE"
+    },
+    {
+      "task": "CP-S1_sprint_pole",
+      "best_single_model": "Heuristic",
+      "best_single_ll": 1.8871,
+      "ensemble_ll": 1.884,
+      "ensemble_gain_ll": 0.0032,
+      "promoted_model": "Causal-Ensemble",
+      "decision": "PROMOTE_ENSEMBLE"
+    },
+    {
+      "task": "CP-S2_sprint_win",
+      "best_single_model": "Heuristic",
+      "best_single_ll": 0.9932,
+      "ensemble_ll": 0.9894,
+      "ensemble_gain_ll": 0.0038,
+      "promoted_model": "Causal-Ensemble",
+      "decision": "PROMOTE_ENSEMBLE"
+    }
+  ],
+  "ensemble_weights_final": {
+    "CP-0_main_pole": {
+      "weights": {
+        "Heuristic": 0.2225,
+        "Plackett-Luce": 0.233,
+        "Listwise-LGBM": 0.2914,
+        "Neural-SetRanker": 0.2531
+      },
+      "temperature": 0.9759
+    },
+    "CP-Q_main_pole": {
+      "weights": {
+        "Heuristic": 0.301,
+        "Plackett-Luce": 0.2321,
+        "Listwise-LGBM": 0.3276,
+        "Neural-SetRanker": 0.1393
+      },
+      "temperature": 0.9994
+    },
+    "CP-0_main_win": {
+      "weights": {
+        "Heuristic": 0.4004,
+        "Plackett-Luce": 0.1996,
+        "Listwise-LGBM": 0.1701,
+        "Neural-SetRanker": 0.2299
+      },
+      "temperature": 1.0526
+    },
+    "CP-R_main_win": {
+      "weights": {
+        "Heuristic": 0.1777,
+        "Plackett-Luce": 0.3766,
+        "Listwise-LGBM": 0.443,
+        "Neural-SetRanker": 0.0027
+      },
+      "temperature": 0.9166
+    },
+    "CP-S1_sprint_pole": {
+      "weights": {
+        "Heuristic": 0.4705,
+        "Pooled-PlackettLuce": 0.3051,
+        "Pooled-ListwiseLGBM": 0.2244,
+        "Pooled-SetRanker": 0.0
+      },
+      "temperature": 0.846
+    },
+    "CP-S2_sprint_win": {
+      "weights": {
+        "Heuristic": 0.4473,
+        "Pooled-PlackettLuce": 0.1525,
+        "Pooled-ListwiseLGBM": 0.1527,
+        "Pooled-SetRanker": 0.2475
+      },
+      "temperature": 0.7586
+    }
+  },
+  "ensemble_weight_histories": {
+    "CP-0_main_pole": [
+      {
+        "season": 2022,
+        "round": 1,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 2,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 3,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 4,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 5,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 6,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 7,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 8,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 9,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 10,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 11,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 12,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 13,
+        "temperature": 0.8854,
+        "w_Heuristic": 0.7071,
+        "w_Plackett-Luce": 0.0,
+        "w_Listwise-LGBM": 0.2444,
+        "w_Neural-SetRanker": 0.0485
+      },
+      {
+        "season": 2022,
+        "round": 14,
+        "temperature": 1.115,
+        "w_Heuristic": 0.5086,
+        "w_Plackett-Luce": 0.2538,
+        "w_Listwise-LGBM": 0.1096,
+        "w_Neural-SetRanker": 0.128
+      },
+      {
+        "season": 2022,
+        "round": 15,
+        "temperature": 1.0606,
+        "w_Heuristic": 0.5481,
+        "w_Plackett-Luce": 0.3094,
+        "w_Listwise-LGBM": 0.0211,
+        "w_Neural-SetRanker": 0.1214
+      },
+      {
+        "season": 2022,
+        "round": 16,
+        "temperature": 1.0051,
+        "w_Heuristic": 0.5436,
+        "w_Plackett-Luce": 0.329,
+        "w_Listwise-LGBM": 0.0002,
+        "w_Neural-SetRanker": 0.1272
+      },
+      {
+        "season": 2022,
+        "round": 17,
+        "temperature": 0.9926,
+        "w_Heuristic": 0.6504,
+        "w_Plackett-Luce": 0.3049,
+        "w_Listwise-LGBM": 0.0,
+        "w_Neural-SetRanker": 0.0448
+      },
+      {
+        "season": 2022,
+        "round": 18,
+        "temperature": 0.9615,
+        "w_Heuristic": 0.6799,
+        "w_Plackett-Luce": 0.2837,
+        "w_Listwise-LGBM": 0.0,
+        "w_Neural-SetRanker": 0.0364
+      },
+      {
+        "season": 2022,
+        "round": 19,
+        "temperature": 0.9567,
+        "w_Heuristic": 0.6436,
+        "w_Plackett-Luce": 0.2894,
+        "w_Listwise-LGBM": 0.0,
+        "w_Neural-SetRanker": 0.067
+      },
+      {
+        "season": 2022,
+        "round": 20,
+        "temperature": 0.9637,
+        "w_Heuristic": 0.6887,
+        "w_Plackett-Luce": 0.2514,
+        "w_Listwise-LGBM": 0.0,
+        "w_Neural-SetRanker": 0.0599
+      },
+      {
+        "season": 2022,
+        "round": 21,
+        "temperature": 0.9642,
+        "w_Heuristic": 0.6445,
+        "w_Plackett-Luce": 0.2773,
+        "w_Listwise-LGBM": 0.0323,
+        "w_Neural-SetRanker": 0.0459
+      },
+      {
+        "season": 2022,
+        "round": 22,
+        "temperature": 1.2964,
+        "w_Heuristic": 0.3449,
+        "w_Plackett-Luce": 0.1336,
+        "w_Listwise-LGBM": 0.3593,
+        "w_Neural-SetRanker": 0.1621
+      },
+      {
+        "season": 2023,
+        "round": 1,
+        "temperature": 1.2637,
+        "w_Heuristic": 0.3781,
+        "w_Plackett-Luce": 0.147,
+        "w_Listwise-LGBM": 0.355,
+        "w_Neural-SetRanker": 0.12
+      },
+      {
+        "season": 2023,
+        "round": 2,
+        "temperature": 1.2265,
+        "w_Heuristic": 0.3947,
+        "w_Plackett-Luce": 0.1336,
+        "w_Listwise-LGBM": 0.3709,
+        "w_Neural-SetRanker": 0.1008
+      },
+      {
+        "season": 2023,
+        "round": 3,
+        "temperature": 1.245,
+        "w_Heuristic": 0.4295,
+        "w_Plackett-Luce": 0.1749,
+        "w_Listwise-LGBM": 0.3402,
+        "w_Neural-SetRanker": 0.0554
+      },
+      {
+        "season": 2023,
+        "round": 4,
+        "temperature": 1.2171,
+        "w_Heuristic": 0.414,
+        "w_Plackett-Luce": 0.1551,
+        "w_Listwise-LGBM": 0.4004,
+        "w_Neural-SetRanker": 0.0306
+      },
+      {
+        "season": 2023,
+        "round": 5,
+        "temperature": 1.2101,
+        "w_Heuristic": 0.4602,
+        "w_Plackett-Luce": 0.1829,
+        "w_Listwise-LGBM": 0.2851,
+        "w_Neural-SetRanker": 0.0718
+      },
+      {
+        "season": 2023,
+        "round": 6,
+        "temperature": 1.178,
+        "w_Heuristic": 0.4405,
+        "w_Plackett-Luce": 0.1952,
+        "w_Listwise-LGBM": 0.2571,
+        "w_Neural-SetRanker": 0.1071
+      },
+      {
+        "season": 2023,
+        "round": 7,
+        "temperature": 1.1454,
+        "w_Heuristic": 0.4375,
+        "w_Plackett-Luce": 0.1987,
+        "w_Listwise-LGBM": 0.2576,
+        "w_Neural-SetRanker": 0.1062
+      },
+      {
+        "season": 2023,
+        "round": 8,
+        "temperature": 1.1273,
+        "w_Heuristic": 0.4224,
+        "w_Plackett-Luce": 0.2216,
+        "w_Listwise-LGBM": 0.2815,
+        "w_Neural-SetRanker": 0.0745
+      },
+      {
+        "season": 2023,
+        "round": 9,
+        "temperature": 1.1009,
+        "w_Heuristic": 0.3983,
+        "w_Plackett-Luce": 0.2384,
+        "w_Listwise-LGBM": 0.2983,
+        "w_Neural-SetRanker": 0.0651
+      },
+      {
+        "season": 2023,
+        "round": 10,
+        "temperature": 1.0737,
+        "w_Heuristic": 0.376,
+        "w_Plackett-Luce": 0.245,
+        "w_Listwise-LGBM": 0.3139,
+        "w_Neural-SetRanker": 0.0651
+      },
+      {
+        "season": 2023,
+        "round": 11,
+        "temperature": 1.0498,
+        "w_Heuristic": 0.3518,
+        "w_Plackett-Luce": 0.2534,
+        "w_Listwise-LGBM": 0.3253,
+        "w_Neural-SetRanker": 0.0695
+      },
+      {
+        "season": 2023,
+        "round": 12,
+        "temperature": 1.0923,
+        "w_Heuristic": 0.3236,
+        "w_Plackett-Luce": 0.2893,
+        "w_Listwise-LGBM": 0.3115,
+        "w_Neural-SetRanker": 0.0756
+      },
+      {
+        "season": 2023,
+        "round": 13,
+        "temperature": 1.063,
+        "w_Heuristic": 0.3016,
+        "w_Plackett-Luce": 0.2917,
+        "w_Listwise-LGBM": 0.3151,
+        "w_Neural-SetRanker": 0.0917
+      },
+      {
+        "season": 2023,
+        "round": 14,
+        "temperature": 1.0347,
+        "w_Heuristic": 0.2866,
+        "w_Plackett-Luce": 0.3018,
+        "w_Listwise-LGBM": 0.3081,
+        "w_Neural-SetRanker": 0.1036
+      },
+      {
+        "season": 2023,
+        "round": 15,
+        "temperature": 1.071,
+        "w_Heuristic": 0.3161,
+        "w_Plackett-Luce": 0.2868,
+        "w_Listwise-LGBM": 0.2953,
+        "w_Neural-SetRanker": 0.1018
+      },
+      {
+        "season": 2023,
+        "round": 16,
+        "temperature": 1.0931,
+        "w_Heuristic": 0.3038,
+        "w_Plackett-Luce": 0.2833,
+        "w_Listwise-LGBM": 0.3206,
+        "w_Neural-SetRanker": 0.0923
+      },
+      {
+        "season": 2023,
+        "round": 17,
+        "temperature": 1.0794,
+        "w_Heuristic": 0.2916,
+        "w_Plackett-Luce": 0.2942,
+        "w_Listwise-LGBM": 0.3135,
+        "w_Neural-SetRanker": 0.1008
+      },
+      {
+        "season": 2023,
+        "round": 18,
+        "temperature": 1.0648,
+        "w_Heuristic": 0.2817,
+        "w_Plackett-Luce": 0.284,
+        "w_Listwise-LGBM": 0.3377,
+        "w_Neural-SetRanker": 0.0965
+      },
+      {
+        "season": 2023,
+        "round": 19,
+        "temperature": 1.0757,
+        "w_Heuristic": 0.2991,
+        "w_Plackett-Luce": 0.2882,
+        "w_Listwise-LGBM": 0.3257,
+        "w_Neural-SetRanker": 0.087
+      },
+      {
+        "season": 2023,
+        "round": 20,
+        "temperature": 1.0742,
+        "w_Heuristic": 0.3096,
+        "w_Plackett-Luce": 0.2782,
+        "w_Listwise-LGBM": 0.3242,
+        "w_Neural-SetRanker": 0.088
+      },
+      {
+        "season": 2023,
+        "round": 21,
+        "temperature": 1.0544,
+        "w_Heuristic": 0.2925,
+        "w_Plackett-Luce": 0.2801,
+        "w_Listwise-LGBM": 0.3258,
+        "w_Neural-SetRanker": 0.1016
+      },
+      {
+        "season": 2023,
+        "round": 22,
+        "temperature": 1.049,
+        "w_Heuristic": 0.2993,
+        "w_Plackett-Luce": 0.2689,
+        "w_Listwise-LGBM": 0.3092,
+        "w_Neural-SetRanker": 0.1226
+      },
+      {
+        "season": 2024,
+        "round": 1,
+        "temperature": 1.0321,
+        "w_Heuristic": 0.2669,
+        "w_Plackett-Luce": 0.2814,
+        "w_Listwise-LGBM": 0.3153,
+        "w_Neural-SetRanker": 0.1364
+      },
+      {
+        "season": 2024,
+        "round": 2,
+        "temperature": 1.017,
+        "w_Heuristic": 0.2419,
+        "w_Plackett-Luce": 0.2829,
+        "w_Listwise-LGBM": 0.3295,
+        "w_Neural-SetRanker": 0.1457
+      },
+      {
+        "season": 2024,
+        "round": 3,
+        "temperature": 1.004,
+        "w_Heuristic": 0.2222,
+        "w_Plackett-Luce": 0.2987,
+        "w_Listwise-LGBM": 0.3285,
+        "w_Neural-SetRanker": 0.1506
+      },
+      {
+        "season": 2024,
+        "round": 4,
+        "temperature": 0.9883,
+        "w_Heuristic": 0.212,
+        "w_Plackett-Luce": 0.3026,
+        "w_Listwise-LGBM": 0.3262,
+        "w_Neural-SetRanker": 0.1591
+      },
+      {
+        "season": 2024,
+        "round": 5,
+        "temperature": 0.9758,
+        "w_Heuristic": 0.2176,
+        "w_Plackett-Luce": 0.3095,
+        "w_Listwise-LGBM": 0.3184,
+        "w_Neural-SetRanker": 0.1545
+      },
+      {
+        "season": 2024,
+        "round": 6,
+        "temperature": 0.9641,
+        "w_Heuristic": 0.2172,
+        "w_Plackett-Luce": 0.3101,
+        "w_Listwise-LGBM": 0.3194,
+        "w_Neural-SetRanker": 0.1533
+      },
+      {
+        "season": 2024,
+        "round": 7,
+        "temperature": 0.9529,
+        "w_Heuristic": 0.2103,
+        "w_Plackett-Luce": 0.3121,
+        "w_Listwise-LGBM": 0.3179,
+        "w_Neural-SetRanker": 0.1598
+      },
+      {
+        "season": 2024,
+        "round": 8,
+        "temperature": 0.9409,
+        "w_Heuristic": 0.1999,
+        "w_Plackett-Luce": 0.311,
+        "w_Listwise-LGBM": 0.3168,
+        "w_Neural-SetRanker": 0.1724
+      },
+      {
+        "season": 2024,
+        "round": 9,
+        "temperature": 0.9421,
+        "w_Heuristic": 0.197,
+        "w_Plackett-Luce": 0.2998,
+        "w_Listwise-LGBM": 0.3146,
+        "w_Neural-SetRanker": 0.1886
+      },
+      {
+        "season": 2024,
+        "round": 10,
+        "temperature": 0.9506,
+        "w_Heuristic": 0.1985,
+        "w_Plackett-Luce": 0.2891,
+        "w_Listwise-LGBM": 0.2954,
+        "w_Neural-SetRanker": 0.217
+      },
+      {
+        "season": 2024,
+        "round": 11,
+        "temperature": 0.9395,
+        "w_Heuristic": 0.2064,
+        "w_Plackett-Luce": 0.2766,
+        "w_Listwise-LGBM": 0.2874,
+        "w_Neural-SetRanker": 0.2296
+      },
+      {
+        "season": 2024,
+        "round": 12,
+        "temperature": 0.9281,
+        "w_Heuristic": 0.2015,
+        "w_Plackett-Luce": 0.2896,
+        "w_Listwise-LGBM": 0.2691,
+        "w_Neural-SetRanker": 0.2398
+      },
+      {
+        "season": 2024,
+        "round": 13,
+        "temperature": 0.9303,
+        "w_Heuristic": 0.1946,
+        "w_Plackett-Luce": 0.2847,
+        "w_Listwise-LGBM": 0.2655,
+        "w_Neural-SetRanker": 0.2552
+      },
+      {
+        "season": 2024,
+        "round": 14,
+        "temperature": 0.9229,
+        "w_Heuristic": 0.1946,
+        "w_Plackett-Luce": 0.2701,
+        "w_Listwise-LGBM": 0.267,
+        "w_Neural-SetRanker": 0.2684
+      },
+      {
+        "season": 2024,
+        "round": 15,
+        "temperature": 0.9136,
+        "w_Heuristic": 0.2025,
+        "w_Plackett-Luce": 0.2829,
+        "w_Listwise-LGBM": 0.2468,
+        "w_Neural-SetRanker": 0.2678
+      },
+      {
+        "season": 2024,
+        "round": 16,
+        "temperature": 0.9125,
+        "w_Heuristic": 0.1972,
+        "w_Plackett-Luce": 0.2722,
+        "w_Listwise-LGBM": 0.2617,
+        "w_Neural-SetRanker": 0.2689
+      },
+      {
+        "season": 2024,
+        "round": 17,
+        "temperature": 0.9063,
+        "w_Heuristic": 0.21,
+        "w_Plackett-Luce": 0.2581,
+        "w_Listwise-LGBM": 0.2674,
+        "w_Neural-SetRanker": 0.2644
+      },
+      {
+        "season": 2024,
+        "round": 18,
+        "temperature": 0.914,
+        "w_Heuristic": 0.1887,
+        "w_Plackett-Luce": 0.2689,
+        "w_Listwise-LGBM": 0.2623,
+        "w_Neural-SetRanker": 0.2802
+      },
+      {
+        "season": 2024,
+        "round": 19,
+        "temperature": 0.9064,
+        "w_Heuristic": 0.1988,
+        "w_Plackett-Luce": 0.2653,
+        "w_Listwise-LGBM": 0.255,
+        "w_Neural-SetRanker": 0.2808
+      },
+      {
+        "season": 2024,
+        "round": 20,
+        "temperature": 0.9055,
+        "w_Heuristic": 0.1983,
+        "w_Plackett-Luce": 0.2607,
+        "w_Listwise-LGBM": 0.2769,
+        "w_Neural-SetRanker": 0.2642
+      },
+      {
+        "season": 2024,
+        "round": 21,
+        "temperature": 0.9111,
+        "w_Heuristic": 0.1996,
+        "w_Plackett-Luce": 0.2518,
+        "w_Listwise-LGBM": 0.2797,
+        "w_Neural-SetRanker": 0.2689
+      },
+      {
+        "season": 2024,
+        "round": 22,
+        "temperature": 0.9079,
+        "w_Heuristic": 0.1978,
+        "w_Plackett-Luce": 0.2555,
+        "w_Listwise-LGBM": 0.2736,
+        "w_Neural-SetRanker": 0.2732
+      },
+      {
+        "season": 2024,
+        "round": 23,
+        "temperature": 0.9161,
+        "w_Heuristic": 0.202,
+        "w_Plackett-Luce": 0.251,
+        "w_Listwise-LGBM": 0.2774,
+        "w_Neural-SetRanker": 0.2695
+      },
+      {
+        "season": 2024,
+        "round": 24,
+        "temperature": 0.9082,
+        "w_Heuristic": 0.1879,
+        "w_Plackett-Luce": 0.268,
+        "w_Listwise-LGBM": 0.2466,
+        "w_Neural-SetRanker": 0.2975
+      },
+      {
+        "season": 2025,
+        "round": 1,
+        "temperature": 0.8993,
+        "w_Heuristic": 0.1868,
+        "w_Plackett-Luce": 0.2537,
+        "w_Listwise-LGBM": 0.2495,
+        "w_Neural-SetRanker": 0.3099
+      },
+      {
+        "season": 2025,
+        "round": 2,
+        "temperature": 0.8973,
+        "w_Heuristic": 0.182,
+        "w_Plackett-Luce": 0.2508,
+        "w_Listwise-LGBM": 0.2662,
+        "w_Neural-SetRanker": 0.3011
+      },
+      {
+        "season": 2025,
+        "round": 3,
+        "temperature": 0.925,
+        "w_Heuristic": 0.2174,
+        "w_Plackett-Luce": 0.2543,
+        "w_Listwise-LGBM": 0.2873,
+        "w_Neural-SetRanker": 0.241
+      },
+      {
+        "season": 2025,
+        "round": 4,
+        "temperature": 0.9333,
+        "w_Heuristic": 0.2072,
+        "w_Plackett-Luce": 0.2835,
+        "w_Listwise-LGBM": 0.2779,
+        "w_Neural-SetRanker": 0.2315
+      },
+      {
+        "season": 2025,
+        "round": 5,
+        "temperature": 0.9403,
+        "w_Heuristic": 0.2218,
+        "w_Plackett-Luce": 0.2777,
+        "w_Listwise-LGBM": 0.2915,
+        "w_Neural-SetRanker": 0.2089
+      },
+      {
+        "season": 2025,
+        "round": 6,
+        "temperature": 0.9506,
+        "w_Heuristic": 0.2055,
+        "w_Plackett-Luce": 0.2953,
+        "w_Listwise-LGBM": 0.3067,
+        "w_Neural-SetRanker": 0.1925
+      },
+      {
+        "season": 2025,
+        "round": 7,
+        "temperature": 0.9474,
+        "w_Heuristic": 0.1853,
+        "w_Plackett-Luce": 0.3086,
+        "w_Listwise-LGBM": 0.3084,
+        "w_Neural-SetRanker": 0.1978
+      },
+      {
+        "season": 2025,
+        "round": 8,
+        "temperature": 0.9456,
+        "w_Heuristic": 0.1875,
+        "w_Plackett-Luce": 0.3012,
+        "w_Listwise-LGBM": 0.3157,
+        "w_Neural-SetRanker": 0.1956
+      },
+      {
+        "season": 2025,
+        "round": 9,
+        "temperature": 0.9418,
+        "w_Heuristic": 0.1909,
+        "w_Plackett-Luce": 0.2978,
+        "w_Listwise-LGBM": 0.3142,
+        "w_Neural-SetRanker": 0.1971
+      },
+      {
+        "season": 2025,
+        "round": 10,
+        "temperature": 0.9418,
+        "w_Heuristic": 0.2033,
+        "w_Plackett-Luce": 0.2917,
+        "w_Listwise-LGBM": 0.3165,
+        "w_Neural-SetRanker": 0.1885
+      },
+      {
+        "season": 2025,
+        "round": 11,
+        "temperature": 0.949,
+        "w_Heuristic": 0.2,
+        "w_Plackett-Luce": 0.2769,
+        "w_Listwise-LGBM": 0.3094,
+        "w_Neural-SetRanker": 0.2137
+      },
+      {
+        "season": 2025,
+        "round": 12,
+        "temperature": 0.947,
+        "w_Heuristic": 0.2038,
+        "w_Plackett-Luce": 0.267,
+        "w_Listwise-LGBM": 0.3162,
+        "w_Neural-SetRanker": 0.213
+      },
+      {
+        "season": 2025,
+        "round": 13,
+        "temperature": 0.9541,
+        "w_Heuristic": 0.1847,
+        "w_Plackett-Luce": 0.2874,
+        "w_Listwise-LGBM": 0.312,
+        "w_Neural-SetRanker": 0.2159
+      },
+      {
+        "season": 2025,
+        "round": 14,
+        "temperature": 0.9492,
+        "w_Heuristic": 0.1877,
+        "w_Plackett-Luce": 0.2853,
+        "w_Listwise-LGBM": 0.3123,
+        "w_Neural-SetRanker": 0.2147
+      },
+      {
+        "season": 2025,
+        "round": 15,
+        "temperature": 0.965,
+        "w_Heuristic": 0.19,
+        "w_Plackett-Luce": 0.2898,
+        "w_Listwise-LGBM": 0.3192,
+        "w_Neural-SetRanker": 0.201
+      },
+      {
+        "season": 2025,
+        "round": 16,
+        "temperature": 0.9603,
+        "w_Heuristic": 0.1966,
+        "w_Plackett-Luce": 0.2917,
+        "w_Listwise-LGBM": 0.3127,
+        "w_Neural-SetRanker": 0.1989
+      },
+      {
+        "season": 2025,
+        "round": 17,
+        "temperature": 0.9645,
+        "w_Heuristic": 0.1884,
+        "w_Plackett-Luce": 0.3018,
+        "w_Listwise-LGBM": 0.3015,
+        "w_Neural-SetRanker": 0.2084
+      },
+      {
+        "season": 2025,
+        "round": 18,
+        "temperature": 0.9631,
+        "w_Heuristic": 0.1805,
+        "w_Plackett-Luce": 0.3048,
+        "w_Listwise-LGBM": 0.3038,
+        "w_Neural-SetRanker": 0.2109
+      },
+      {
+        "season": 2025,
+        "round": 19,
+        "temperature": 0.9702,
+        "w_Heuristic": 0.181,
+        "w_Plackett-Luce": 0.2934,
+        "w_Listwise-LGBM": 0.3079,
+        "w_Neural-SetRanker": 0.2178
+      },
+      {
+        "season": 2025,
+        "round": 20,
+        "temperature": 0.9635,
+        "w_Heuristic": 0.1714,
+        "w_Plackett-Luce": 0.3033,
+        "w_Listwise-LGBM": 0.3002,
+        "w_Neural-SetRanker": 0.2252
+      },
+      {
+        "season": 2025,
+        "round": 21,
+        "temperature": 0.961,
+        "w_Heuristic": 0.1762,
+        "w_Plackett-Luce": 0.2941,
+        "w_Listwise-LGBM": 0.3007,
+        "w_Neural-SetRanker": 0.229
+      },
+      {
+        "season": 2025,
+        "round": 22,
+        "temperature": 0.9583,
+        "w_Heuristic": 0.1888,
+        "w_Plackett-Luce": 0.2886,
+        "w_Listwise-LGBM": 0.2974,
+        "w_Neural-SetRanker": 0.2252
+      },
+      {
+        "season": 2025,
+        "round": 23,
+        "temperature": 0.9508,
+        "w_Heuristic": 0.1896,
+        "w_Plackett-Luce": 0.2874,
+        "w_Listwise-LGBM": 0.2951,
+        "w_Neural-SetRanker": 0.228
+      },
+      {
+        "season": 2025,
+        "round": 24,
+        "temperature": 0.955,
+        "w_Heuristic": 0.2036,
+        "w_Plackett-Luce": 0.286,
+        "w_Listwise-LGBM": 0.2965,
+        "w_Neural-SetRanker": 0.2139
+      },
+      {
+        "season": 2026,
+        "round": 1,
+        "temperature": 0.9549,
+        "w_Heuristic": 0.1787,
+        "w_Plackett-Luce": 0.302,
+        "w_Listwise-LGBM": 0.2957,
+        "w_Neural-SetRanker": 0.2237
+      },
+      {
+        "season": 2026,
+        "round": 2,
+        "temperature": 0.9595,
+        "w_Heuristic": 0.1901,
+        "w_Plackett-Luce": 0.2891,
+        "w_Listwise-LGBM": 0.278,
+        "w_Neural-SetRanker": 0.2428
+      },
+      {
+        "season": 2026,
+        "round": 3,
+        "temperature": 0.972,
+        "w_Heuristic": 0.2147,
+        "w_Plackett-Luce": 0.2837,
+        "w_Listwise-LGBM": 0.2846,
+        "w_Neural-SetRanker": 0.217
+      },
+      {
+        "season": 2026,
+        "round": 4,
+        "temperature": 0.9723,
+        "w_Heuristic": 0.2224,
+        "w_Plackett-Luce": 0.2751,
+        "w_Listwise-LGBM": 0.2913,
+        "w_Neural-SetRanker": 0.2112
+      },
+      {
+        "season": 2026,
+        "round": 5,
+        "temperature": 0.9714,
+        "w_Heuristic": 0.2276,
+        "w_Plackett-Luce": 0.2669,
+        "w_Listwise-LGBM": 0.3021,
+        "w_Neural-SetRanker": 0.2034
+      },
+      {
+        "season": 2026,
+        "round": 6,
+        "temperature": 0.9649,
+        "w_Heuristic": 0.2382,
+        "w_Plackett-Luce": 0.2635,
+        "w_Listwise-LGBM": 0.2967,
+        "w_Neural-SetRanker": 0.2016
+      },
+      {
+        "season": 2026,
+        "round": 7,
+        "temperature": 0.9598,
+        "w_Heuristic": 0.2424,
+        "w_Plackett-Luce": 0.2556,
+        "w_Listwise-LGBM": 0.2981,
+        "w_Neural-SetRanker": 0.2039
+      },
+      {
+        "season": 2026,
+        "round": 8,
+        "temperature": 0.9561,
+        "w_Heuristic": 0.2592,
+        "w_Plackett-Luce": 0.2435,
+        "w_Listwise-LGBM": 0.299,
+        "w_Neural-SetRanker": 0.1983
+      },
+      {
+        "season": 2026,
+        "round": 9,
+        "temperature": 0.9498,
+        "w_Heuristic": 0.2648,
+        "w_Plackett-Luce": 0.2333,
+        "w_Listwise-LGBM": 0.3,
+        "w_Neural-SetRanker": 0.2018
+      },
+      {
+        "season": 2026,
+        "round": 10,
+        "temperature": 0.9446,
+        "w_Heuristic": 0.2631,
+        "w_Plackett-Luce": 0.2212,
+        "w_Listwise-LGBM": 0.3043,
+        "w_Neural-SetRanker": 0.2114
+      },
+      {
+        "season": 2026,
+        "round": 11,
+        "temperature": 0.9382,
+        "w_Heuristic": 0.2635,
+        "w_Plackett-Luce": 0.2064,
+        "w_Listwise-LGBM": 0.307,
+        "w_Neural-SetRanker": 0.2231
+      },
+      {
+        "season": 2026,
+        "round": 12,
+        "temperature": 0.9482,
+        "w_Heuristic": 0.2636,
+        "w_Plackett-Luce": 0.2244,
+        "w_Listwise-LGBM": 0.3011,
+        "w_Neural-SetRanker": 0.2109
+      },
+      {
+        "season": 2026,
+        "round": 13,
+        "temperature": 0.9489,
+        "w_Heuristic": 0.2571,
+        "w_Plackett-Luce": 0.2269,
+        "w_Listwise-LGBM": 0.3039,
+        "w_Neural-SetRanker": 0.212
+      },
+      {
+        "season": 2026,
+        "round": 14,
+        "temperature": 0.9879,
+        "w_Heuristic": 0.2086,
+        "w_Plackett-Luce": 0.2464,
+        "w_Listwise-LGBM": 0.3261,
+        "w_Neural-SetRanker": 0.219
+      },
+      {
+        "season": 2026,
+        "round": 15,
+        "temperature": 0.9871,
+        "w_Heuristic": 0.2115,
+        "w_Plackett-Luce": 0.2447,
+        "w_Listwise-LGBM": 0.3253,
+        "w_Neural-SetRanker": 0.2186
+      },
+      {
+        "season": 2026,
+        "round": 16,
+        "temperature": 0.9845,
+        "w_Heuristic": 0.2144,
+        "w_Plackett-Luce": 0.2418,
+        "w_Listwise-LGBM": 0.3218,
+        "w_Neural-SetRanker": 0.222
+      },
+      {
+        "season": 2026,
+        "round": 17,
+        "temperature": 0.9819,
+        "w_Heuristic": 0.2061,
+        "w_Plackett-Luce": 0.2484,
+        "w_Listwise-LGBM": 0.3191,
+        "w_Neural-SetRanker": 0.2264
+      },
+      {
+        "season": 2026,
+        "round": 18,
+        "temperature": 0.9773,
+        "w_Heuristic": 0.2033,
+        "w_Plackett-Luce": 0.2579,
+        "w_Listwise-LGBM": 0.3149,
+        "w_Neural-SetRanker": 0.2238
+      },
+      {
+        "season": 2026,
+        "round": 19,
+        "temperature": 0.9726,
+        "w_Heuristic": 0.1983,
+        "w_Plackett-Luce": 0.2486,
+        "w_Listwise-LGBM": 0.3125,
+        "w_Neural-SetRanker": 0.2406
+      },
+      {
+        "season": 2026,
+        "round": 20,
+        "temperature": 0.9761,
+        "w_Heuristic": 0.2144,
+        "w_Plackett-Luce": 0.2551,
+        "w_Listwise-LGBM": 0.2992,
+        "w_Neural-SetRanker": 0.2313
+      },
+      {
+        "season": 2026,
+        "round": 21,
+        "temperature": 0.9777,
+        "w_Heuristic": 0.2084,
+        "w_Plackett-Luce": 0.2537,
+        "w_Listwise-LGBM": 0.2953,
+        "w_Neural-SetRanker": 0.2427
+      },
+      {
+        "season": 2026,
+        "round": 22,
+        "temperature": 0.9752,
+        "w_Heuristic": 0.2068,
+        "w_Plackett-Luce": 0.2501,
+        "w_Listwise-LGBM": 0.2993,
+        "w_Neural-SetRanker": 0.2438
+      },
+      {
+        "season": 2026,
+        "round": 23,
+        "temperature": 0.9753,
+        "w_Heuristic": 0.2259,
+        "w_Plackett-Luce": 0.2405,
+        "w_Listwise-LGBM": 0.3016,
+        "w_Neural-SetRanker": 0.232
+      }
+    ],
+    "CP-Q_main_pole": [
+      {
+        "season": 2022,
+        "round": 1,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 2,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 3,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 4,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 5,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 6,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 7,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 8,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 9,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 10,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 11,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 12,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 13,
+        "temperature": 1.2595,
+        "w_Heuristic": 0.4192,
+        "w_Plackett-Luce": 0.072,
+        "w_Listwise-LGBM": 0.5088,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2022,
+        "round": 14,
+        "temperature": 1.4861,
+        "w_Heuristic": 0.4206,
+        "w_Plackett-Luce": 0.3009,
+        "w_Listwise-LGBM": 0.2784,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2022,
+        "round": 15,
+        "temperature": 1.3684,
+        "w_Heuristic": 0.434,
+        "w_Plackett-Luce": 0.3574,
+        "w_Listwise-LGBM": 0.145,
+        "w_Neural-SetRanker": 0.0636
+      },
+      {
+        "season": 2022,
+        "round": 16,
+        "temperature": 1.3203,
+        "w_Heuristic": 0.4215,
+        "w_Plackett-Luce": 0.3593,
+        "w_Listwise-LGBM": 0.1565,
+        "w_Neural-SetRanker": 0.0626
+      },
+      {
+        "season": 2022,
+        "round": 17,
+        "temperature": 1.3573,
+        "w_Heuristic": 0.4871,
+        "w_Plackett-Luce": 0.3422,
+        "w_Listwise-LGBM": 0.1708,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2022,
+        "round": 18,
+        "temperature": 1.3261,
+        "w_Heuristic": 0.5189,
+        "w_Plackett-Luce": 0.3086,
+        "w_Listwise-LGBM": 0.1724,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2022,
+        "round": 19,
+        "temperature": 1.2738,
+        "w_Heuristic": 0.5233,
+        "w_Plackett-Luce": 0.3029,
+        "w_Listwise-LGBM": 0.1274,
+        "w_Neural-SetRanker": 0.0465
+      },
+      {
+        "season": 2022,
+        "round": 20,
+        "temperature": 1.2532,
+        "w_Heuristic": 0.5024,
+        "w_Plackett-Luce": 0.2341,
+        "w_Listwise-LGBM": 0.1431,
+        "w_Neural-SetRanker": 0.1204
+      },
+      {
+        "season": 2022,
+        "round": 21,
+        "temperature": 1.1865,
+        "w_Heuristic": 0.4548,
+        "w_Plackett-Luce": 0.2437,
+        "w_Listwise-LGBM": 0.1404,
+        "w_Neural-SetRanker": 0.1611
+      },
+      {
+        "season": 2022,
+        "round": 22,
+        "temperature": 1.3456,
+        "w_Heuristic": 0.3386,
+        "w_Plackett-Luce": 0.059,
+        "w_Listwise-LGBM": 0.3338,
+        "w_Neural-SetRanker": 0.2686
+      },
+      {
+        "season": 2023,
+        "round": 1,
+        "temperature": 1.3528,
+        "w_Heuristic": 0.3709,
+        "w_Plackett-Luce": 0.0854,
+        "w_Listwise-LGBM": 0.3553,
+        "w_Neural-SetRanker": 0.1885
+      },
+      {
+        "season": 2023,
+        "round": 2,
+        "temperature": 1.3188,
+        "w_Heuristic": 0.3707,
+        "w_Plackett-Luce": 0.0763,
+        "w_Listwise-LGBM": 0.3982,
+        "w_Neural-SetRanker": 0.1548
+      },
+      {
+        "season": 2023,
+        "round": 3,
+        "temperature": 1.3454,
+        "w_Heuristic": 0.3863,
+        "w_Plackett-Luce": 0.1252,
+        "w_Listwise-LGBM": 0.3527,
+        "w_Neural-SetRanker": 0.1357
+      },
+      {
+        "season": 2023,
+        "round": 4,
+        "temperature": 1.2882,
+        "w_Heuristic": 0.3643,
+        "w_Plackett-Luce": 0.1017,
+        "w_Listwise-LGBM": 0.3915,
+        "w_Neural-SetRanker": 0.1425
+      },
+      {
+        "season": 2023,
+        "round": 5,
+        "temperature": 1.2917,
+        "w_Heuristic": 0.4253,
+        "w_Plackett-Luce": 0.1045,
+        "w_Listwise-LGBM": 0.2932,
+        "w_Neural-SetRanker": 0.177
+      },
+      {
+        "season": 2023,
+        "round": 6,
+        "temperature": 1.2882,
+        "w_Heuristic": 0.4128,
+        "w_Plackett-Luce": 0.1324,
+        "w_Listwise-LGBM": 0.2898,
+        "w_Neural-SetRanker": 0.165
+      },
+      {
+        "season": 2023,
+        "round": 7,
+        "temperature": 1.2555,
+        "w_Heuristic": 0.4089,
+        "w_Plackett-Luce": 0.1403,
+        "w_Listwise-LGBM": 0.2968,
+        "w_Neural-SetRanker": 0.154
+      },
+      {
+        "season": 2023,
+        "round": 8,
+        "temperature": 1.23,
+        "w_Heuristic": 0.399,
+        "w_Plackett-Luce": 0.1471,
+        "w_Listwise-LGBM": 0.3248,
+        "w_Neural-SetRanker": 0.1291
+      },
+      {
+        "season": 2023,
+        "round": 9,
+        "temperature": 1.2009,
+        "w_Heuristic": 0.3957,
+        "w_Plackett-Luce": 0.1528,
+        "w_Listwise-LGBM": 0.3273,
+        "w_Neural-SetRanker": 0.1242
+      },
+      {
+        "season": 2023,
+        "round": 10,
+        "temperature": 1.1768,
+        "w_Heuristic": 0.3934,
+        "w_Plackett-Luce": 0.1621,
+        "w_Listwise-LGBM": 0.3346,
+        "w_Neural-SetRanker": 0.1099
+      },
+      {
+        "season": 2023,
+        "round": 11,
+        "temperature": 1.128,
+        "w_Heuristic": 0.3215,
+        "w_Plackett-Luce": 0.1887,
+        "w_Listwise-LGBM": 0.3574,
+        "w_Neural-SetRanker": 0.1324
+      },
+      {
+        "season": 2023,
+        "round": 12,
+        "temperature": 1.1465,
+        "w_Heuristic": 0.3407,
+        "w_Plackett-Luce": 0.2077,
+        "w_Listwise-LGBM": 0.3239,
+        "w_Neural-SetRanker": 0.1277
+      },
+      {
+        "season": 2023,
+        "round": 13,
+        "temperature": 1.1215,
+        "w_Heuristic": 0.3228,
+        "w_Plackett-Luce": 0.215,
+        "w_Listwise-LGBM": 0.3371,
+        "w_Neural-SetRanker": 0.125
+      },
+      {
+        "season": 2023,
+        "round": 14,
+        "temperature": 1.0961,
+        "w_Heuristic": 0.3203,
+        "w_Plackett-Luce": 0.2151,
+        "w_Listwise-LGBM": 0.3324,
+        "w_Neural-SetRanker": 0.1322
+      },
+      {
+        "season": 2023,
+        "round": 15,
+        "temperature": 1.1193,
+        "w_Heuristic": 0.3626,
+        "w_Plackett-Luce": 0.1936,
+        "w_Listwise-LGBM": 0.3098,
+        "w_Neural-SetRanker": 0.134
+      },
+      {
+        "season": 2023,
+        "round": 16,
+        "temperature": 1.1391,
+        "w_Heuristic": 0.3697,
+        "w_Plackett-Luce": 0.2104,
+        "w_Listwise-LGBM": 0.2993,
+        "w_Neural-SetRanker": 0.1206
+      },
+      {
+        "season": 2023,
+        "round": 17,
+        "temperature": 1.1176,
+        "w_Heuristic": 0.3716,
+        "w_Plackett-Luce": 0.1986,
+        "w_Listwise-LGBM": 0.3025,
+        "w_Neural-SetRanker": 0.1273
+      },
+      {
+        "season": 2023,
+        "round": 18,
+        "temperature": 1.0945,
+        "w_Heuristic": 0.3545,
+        "w_Plackett-Luce": 0.2088,
+        "w_Listwise-LGBM": 0.3089,
+        "w_Neural-SetRanker": 0.1278
+      },
+      {
+        "season": 2023,
+        "round": 19,
+        "temperature": 1.0931,
+        "w_Heuristic": 0.3622,
+        "w_Plackett-Luce": 0.1971,
+        "w_Listwise-LGBM": 0.299,
+        "w_Neural-SetRanker": 0.1418
+      },
+      {
+        "season": 2023,
+        "round": 20,
+        "temperature": 1.1029,
+        "w_Heuristic": 0.3243,
+        "w_Plackett-Luce": 0.219,
+        "w_Listwise-LGBM": 0.3153,
+        "w_Neural-SetRanker": 0.1414
+      },
+      {
+        "season": 2023,
+        "round": 21,
+        "temperature": 1.0853,
+        "w_Heuristic": 0.3099,
+        "w_Plackett-Luce": 0.2415,
+        "w_Listwise-LGBM": 0.3132,
+        "w_Neural-SetRanker": 0.1354
+      },
+      {
+        "season": 2023,
+        "round": 22,
+        "temperature": 1.1236,
+        "w_Heuristic": 0.287,
+        "w_Plackett-Luce": 0.2848,
+        "w_Listwise-LGBM": 0.3457,
+        "w_Neural-SetRanker": 0.0824
+      },
+      {
+        "season": 2024,
+        "round": 1,
+        "temperature": 1.0938,
+        "w_Heuristic": 0.2442,
+        "w_Plackett-Luce": 0.3012,
+        "w_Listwise-LGBM": 0.3513,
+        "w_Neural-SetRanker": 0.1032
+      },
+      {
+        "season": 2024,
+        "round": 2,
+        "temperature": 1.0682,
+        "w_Heuristic": 0.2143,
+        "w_Plackett-Luce": 0.2984,
+        "w_Listwise-LGBM": 0.3716,
+        "w_Neural-SetRanker": 0.1157
+      },
+      {
+        "season": 2024,
+        "round": 3,
+        "temperature": 1.0514,
+        "w_Heuristic": 0.1993,
+        "w_Plackett-Luce": 0.3027,
+        "w_Listwise-LGBM": 0.3748,
+        "w_Neural-SetRanker": 0.1232
+      },
+      {
+        "season": 2024,
+        "round": 4,
+        "temperature": 1.032,
+        "w_Heuristic": 0.1835,
+        "w_Plackett-Luce": 0.2959,
+        "w_Listwise-LGBM": 0.3819,
+        "w_Neural-SetRanker": 0.1387
+      },
+      {
+        "season": 2024,
+        "round": 5,
+        "temperature": 1.0173,
+        "w_Heuristic": 0.1859,
+        "w_Plackett-Luce": 0.2904,
+        "w_Listwise-LGBM": 0.38,
+        "w_Neural-SetRanker": 0.1438
+      },
+      {
+        "season": 2024,
+        "round": 6,
+        "temperature": 0.9998,
+        "w_Heuristic": 0.1755,
+        "w_Plackett-Luce": 0.2901,
+        "w_Listwise-LGBM": 0.3713,
+        "w_Neural-SetRanker": 0.1631
+      },
+      {
+        "season": 2024,
+        "round": 7,
+        "temperature": 0.9864,
+        "w_Heuristic": 0.165,
+        "w_Plackett-Luce": 0.294,
+        "w_Listwise-LGBM": 0.3684,
+        "w_Neural-SetRanker": 0.1727
+      },
+      {
+        "season": 2024,
+        "round": 8,
+        "temperature": 0.97,
+        "w_Heuristic": 0.1444,
+        "w_Plackett-Luce": 0.2946,
+        "w_Listwise-LGBM": 0.3752,
+        "w_Neural-SetRanker": 0.1858
+      },
+      {
+        "season": 2024,
+        "round": 9,
+        "temperature": 0.9614,
+        "w_Heuristic": 0.1383,
+        "w_Plackett-Luce": 0.2791,
+        "w_Listwise-LGBM": 0.3852,
+        "w_Neural-SetRanker": 0.1974
+      },
+      {
+        "season": 2024,
+        "round": 10,
+        "temperature": 0.964,
+        "w_Heuristic": 0.166,
+        "w_Plackett-Luce": 0.2655,
+        "w_Listwise-LGBM": 0.3425,
+        "w_Neural-SetRanker": 0.2261
+      },
+      {
+        "season": 2024,
+        "round": 11,
+        "temperature": 0.9783,
+        "w_Heuristic": 0.1936,
+        "w_Plackett-Luce": 0.2936,
+        "w_Listwise-LGBM": 0.324,
+        "w_Neural-SetRanker": 0.1889
+      },
+      {
+        "season": 2024,
+        "round": 12,
+        "temperature": 0.9672,
+        "w_Heuristic": 0.1937,
+        "w_Plackett-Luce": 0.2979,
+        "w_Listwise-LGBM": 0.3142,
+        "w_Neural-SetRanker": 0.1942
+      },
+      {
+        "season": 2024,
+        "round": 13,
+        "temperature": 0.9723,
+        "w_Heuristic": 0.2125,
+        "w_Plackett-Luce": 0.2881,
+        "w_Listwise-LGBM": 0.3076,
+        "w_Neural-SetRanker": 0.1917
+      },
+      {
+        "season": 2024,
+        "round": 14,
+        "temperature": 0.9693,
+        "w_Heuristic": 0.2246,
+        "w_Plackett-Luce": 0.2773,
+        "w_Listwise-LGBM": 0.3127,
+        "w_Neural-SetRanker": 0.1854
+      },
+      {
+        "season": 2024,
+        "round": 15,
+        "temperature": 0.955,
+        "w_Heuristic": 0.2363,
+        "w_Plackett-Luce": 0.2674,
+        "w_Listwise-LGBM": 0.304,
+        "w_Neural-SetRanker": 0.1924
+      },
+      {
+        "season": 2024,
+        "round": 16,
+        "temperature": 0.9425,
+        "w_Heuristic": 0.2495,
+        "w_Plackett-Luce": 0.2595,
+        "w_Listwise-LGBM": 0.2972,
+        "w_Neural-SetRanker": 0.1937
+      },
+      {
+        "season": 2024,
+        "round": 17,
+        "temperature": 0.943,
+        "w_Heuristic": 0.2548,
+        "w_Plackett-Luce": 0.2555,
+        "w_Listwise-LGBM": 0.3152,
+        "w_Neural-SetRanker": 0.1745
+      },
+      {
+        "season": 2024,
+        "round": 18,
+        "temperature": 0.971,
+        "w_Heuristic": 0.1848,
+        "w_Plackett-Luce": 0.295,
+        "w_Listwise-LGBM": 0.3447,
+        "w_Neural-SetRanker": 0.1754
+      },
+      {
+        "season": 2024,
+        "round": 19,
+        "temperature": 0.9613,
+        "w_Heuristic": 0.1962,
+        "w_Plackett-Luce": 0.2818,
+        "w_Listwise-LGBM": 0.3442,
+        "w_Neural-SetRanker": 0.1778
+      },
+      {
+        "season": 2024,
+        "round": 20,
+        "temperature": 0.9544,
+        "w_Heuristic": 0.1904,
+        "w_Plackett-Luce": 0.2903,
+        "w_Listwise-LGBM": 0.3404,
+        "w_Neural-SetRanker": 0.179
+      },
+      {
+        "season": 2024,
+        "round": 21,
+        "temperature": 0.9334,
+        "w_Heuristic": 0.1806,
+        "w_Plackett-Luce": 0.2599,
+        "w_Listwise-LGBM": 0.3254,
+        "w_Neural-SetRanker": 0.2341
+      },
+      {
+        "season": 2024,
+        "round": 22,
+        "temperature": 0.9314,
+        "w_Heuristic": 0.1815,
+        "w_Plackett-Luce": 0.2511,
+        "w_Listwise-LGBM": 0.34,
+        "w_Neural-SetRanker": 0.2274
+      },
+      {
+        "season": 2024,
+        "round": 23,
+        "temperature": 0.9395,
+        "w_Heuristic": 0.1976,
+        "w_Plackett-Luce": 0.2445,
+        "w_Listwise-LGBM": 0.3491,
+        "w_Neural-SetRanker": 0.2089
+      },
+      {
+        "season": 2024,
+        "round": 24,
+        "temperature": 0.9277,
+        "w_Heuristic": 0.1858,
+        "w_Plackett-Luce": 0.2484,
+        "w_Listwise-LGBM": 0.3249,
+        "w_Neural-SetRanker": 0.2408
+      },
+      {
+        "season": 2025,
+        "round": 1,
+        "temperature": 0.9267,
+        "w_Heuristic": 0.1987,
+        "w_Plackett-Luce": 0.2394,
+        "w_Listwise-LGBM": 0.3263,
+        "w_Neural-SetRanker": 0.2356
+      },
+      {
+        "season": 2025,
+        "round": 2,
+        "temperature": 0.9309,
+        "w_Heuristic": 0.1841,
+        "w_Plackett-Luce": 0.2569,
+        "w_Listwise-LGBM": 0.3371,
+        "w_Neural-SetRanker": 0.222
+      },
+      {
+        "season": 2025,
+        "round": 3,
+        "temperature": 0.9376,
+        "w_Heuristic": 0.1921,
+        "w_Plackett-Luce": 0.2492,
+        "w_Listwise-LGBM": 0.3547,
+        "w_Neural-SetRanker": 0.204
+      },
+      {
+        "season": 2025,
+        "round": 4,
+        "temperature": 0.9736,
+        "w_Heuristic": 0.2196,
+        "w_Plackett-Luce": 0.3134,
+        "w_Listwise-LGBM": 0.3092,
+        "w_Neural-SetRanker": 0.1577
+      },
+      {
+        "season": 2025,
+        "round": 5,
+        "temperature": 0.9665,
+        "w_Heuristic": 0.2294,
+        "w_Plackett-Luce": 0.2942,
+        "w_Listwise-LGBM": 0.3142,
+        "w_Neural-SetRanker": 0.1622
+      },
+      {
+        "season": 2025,
+        "round": 6,
+        "temperature": 0.9675,
+        "w_Heuristic": 0.214,
+        "w_Plackett-Luce": 0.2975,
+        "w_Listwise-LGBM": 0.3088,
+        "w_Neural-SetRanker": 0.1797
+      },
+      {
+        "season": 2025,
+        "round": 7,
+        "temperature": 0.9706,
+        "w_Heuristic": 0.2059,
+        "w_Plackett-Luce": 0.3167,
+        "w_Listwise-LGBM": 0.3147,
+        "w_Neural-SetRanker": 0.1627
+      },
+      {
+        "season": 2025,
+        "round": 8,
+        "temperature": 0.964,
+        "w_Heuristic": 0.2042,
+        "w_Plackett-Luce": 0.3022,
+        "w_Listwise-LGBM": 0.3186,
+        "w_Neural-SetRanker": 0.175
+      },
+      {
+        "season": 2025,
+        "round": 9,
+        "temperature": 0.9611,
+        "w_Heuristic": 0.2052,
+        "w_Plackett-Luce": 0.3028,
+        "w_Listwise-LGBM": 0.3194,
+        "w_Neural-SetRanker": 0.1726
+      },
+      {
+        "season": 2025,
+        "round": 10,
+        "temperature": 0.9555,
+        "w_Heuristic": 0.2133,
+        "w_Plackett-Luce": 0.2926,
+        "w_Listwise-LGBM": 0.3185,
+        "w_Neural-SetRanker": 0.1755
+      },
+      {
+        "season": 2025,
+        "round": 11,
+        "temperature": 0.9575,
+        "w_Heuristic": 0.2173,
+        "w_Plackett-Luce": 0.2688,
+        "w_Listwise-LGBM": 0.3113,
+        "w_Neural-SetRanker": 0.2026
+      },
+      {
+        "season": 2025,
+        "round": 12,
+        "temperature": 0.9624,
+        "w_Heuristic": 0.2305,
+        "w_Plackett-Luce": 0.2657,
+        "w_Listwise-LGBM": 0.3184,
+        "w_Neural-SetRanker": 0.1855
+      },
+      {
+        "season": 2025,
+        "round": 13,
+        "temperature": 0.9629,
+        "w_Heuristic": 0.2277,
+        "w_Plackett-Luce": 0.2728,
+        "w_Listwise-LGBM": 0.3084,
+        "w_Neural-SetRanker": 0.191
+      },
+      {
+        "season": 2025,
+        "round": 14,
+        "temperature": 0.9655,
+        "w_Heuristic": 0.2288,
+        "w_Plackett-Luce": 0.2851,
+        "w_Listwise-LGBM": 0.3043,
+        "w_Neural-SetRanker": 0.1818
+      },
+      {
+        "season": 2025,
+        "round": 15,
+        "temperature": 0.985,
+        "w_Heuristic": 0.2055,
+        "w_Plackett-Luce": 0.2993,
+        "w_Listwise-LGBM": 0.319,
+        "w_Neural-SetRanker": 0.1762
+      },
+      {
+        "season": 2025,
+        "round": 16,
+        "temperature": 0.9829,
+        "w_Heuristic": 0.2103,
+        "w_Plackett-Luce": 0.3041,
+        "w_Listwise-LGBM": 0.3111,
+        "w_Neural-SetRanker": 0.1746
+      },
+      {
+        "season": 2025,
+        "round": 17,
+        "temperature": 0.9857,
+        "w_Heuristic": 0.2064,
+        "w_Plackett-Luce": 0.3196,
+        "w_Listwise-LGBM": 0.3031,
+        "w_Neural-SetRanker": 0.1709
+      },
+      {
+        "season": 2025,
+        "round": 18,
+        "temperature": 0.9877,
+        "w_Heuristic": 0.2144,
+        "w_Plackett-Luce": 0.3264,
+        "w_Listwise-LGBM": 0.3023,
+        "w_Neural-SetRanker": 0.1568
+      },
+      {
+        "season": 2025,
+        "round": 19,
+        "temperature": 0.9976,
+        "w_Heuristic": 0.2302,
+        "w_Plackett-Luce": 0.3169,
+        "w_Listwise-LGBM": 0.3059,
+        "w_Neural-SetRanker": 0.147
+      },
+      {
+        "season": 2025,
+        "round": 20,
+        "temperature": 0.9882,
+        "w_Heuristic": 0.2261,
+        "w_Plackett-Luce": 0.3255,
+        "w_Listwise-LGBM": 0.2968,
+        "w_Neural-SetRanker": 0.1515
+      },
+      {
+        "season": 2025,
+        "round": 21,
+        "temperature": 0.9868,
+        "w_Heuristic": 0.2359,
+        "w_Plackett-Luce": 0.3238,
+        "w_Listwise-LGBM": 0.3015,
+        "w_Neural-SetRanker": 0.1388
+      },
+      {
+        "season": 2025,
+        "round": 22,
+        "temperature": 0.9814,
+        "w_Heuristic": 0.2389,
+        "w_Plackett-Luce": 0.3183,
+        "w_Listwise-LGBM": 0.3028,
+        "w_Neural-SetRanker": 0.14
+      },
+      {
+        "season": 2025,
+        "round": 23,
+        "temperature": 0.9968,
+        "w_Heuristic": 0.2009,
+        "w_Plackett-Luce": 0.3367,
+        "w_Listwise-LGBM": 0.3421,
+        "w_Neural-SetRanker": 0.1203
+      },
+      {
+        "season": 2025,
+        "round": 24,
+        "temperature": 0.9947,
+        "w_Heuristic": 0.2019,
+        "w_Plackett-Luce": 0.3248,
+        "w_Listwise-LGBM": 0.3518,
+        "w_Neural-SetRanker": 0.1215
+      },
+      {
+        "season": 2026,
+        "round": 1,
+        "temperature": 0.9866,
+        "w_Heuristic": 0.1883,
+        "w_Plackett-Luce": 0.3224,
+        "w_Listwise-LGBM": 0.3514,
+        "w_Neural-SetRanker": 0.1379
+      },
+      {
+        "season": 2026,
+        "round": 2,
+        "temperature": 0.9927,
+        "w_Heuristic": 0.2223,
+        "w_Plackett-Luce": 0.3147,
+        "w_Listwise-LGBM": 0.3427,
+        "w_Neural-SetRanker": 0.1203
+      },
+      {
+        "season": 2026,
+        "round": 3,
+        "temperature": 1.0001,
+        "w_Heuristic": 0.2361,
+        "w_Plackett-Luce": 0.3119,
+        "w_Listwise-LGBM": 0.3336,
+        "w_Neural-SetRanker": 0.1183
+      },
+      {
+        "season": 2026,
+        "round": 4,
+        "temperature": 0.9976,
+        "w_Heuristic": 0.2417,
+        "w_Plackett-Luce": 0.3026,
+        "w_Listwise-LGBM": 0.3371,
+        "w_Neural-SetRanker": 0.1186
+      },
+      {
+        "season": 2026,
+        "round": 5,
+        "temperature": 0.9942,
+        "w_Heuristic": 0.243,
+        "w_Plackett-Luce": 0.294,
+        "w_Listwise-LGBM": 0.3452,
+        "w_Neural-SetRanker": 0.1178
+      },
+      {
+        "season": 2026,
+        "round": 6,
+        "temperature": 0.9906,
+        "w_Heuristic": 0.2493,
+        "w_Plackett-Luce": 0.2951,
+        "w_Listwise-LGBM": 0.3406,
+        "w_Neural-SetRanker": 0.115
+      },
+      {
+        "season": 2026,
+        "round": 7,
+        "temperature": 0.9827,
+        "w_Heuristic": 0.2529,
+        "w_Plackett-Luce": 0.2858,
+        "w_Listwise-LGBM": 0.3412,
+        "w_Neural-SetRanker": 0.1201
+      },
+      {
+        "season": 2026,
+        "round": 8,
+        "temperature": 0.9795,
+        "w_Heuristic": 0.2591,
+        "w_Plackett-Luce": 0.2756,
+        "w_Listwise-LGBM": 0.3524,
+        "w_Neural-SetRanker": 0.1129
+      },
+      {
+        "season": 2026,
+        "round": 9,
+        "temperature": 0.9739,
+        "w_Heuristic": 0.2581,
+        "w_Plackett-Luce": 0.267,
+        "w_Listwise-LGBM": 0.3583,
+        "w_Neural-SetRanker": 0.1167
+      },
+      {
+        "season": 2026,
+        "round": 10,
+        "temperature": 0.9657,
+        "w_Heuristic": 0.2544,
+        "w_Plackett-Luce": 0.2531,
+        "w_Listwise-LGBM": 0.3631,
+        "w_Neural-SetRanker": 0.1294
+      },
+      {
+        "season": 2026,
+        "round": 11,
+        "temperature": 0.9587,
+        "w_Heuristic": 0.254,
+        "w_Plackett-Luce": 0.2342,
+        "w_Listwise-LGBM": 0.3717,
+        "w_Neural-SetRanker": 0.1401
+      },
+      {
+        "season": 2026,
+        "round": 12,
+        "temperature": 0.9619,
+        "w_Heuristic": 0.264,
+        "w_Plackett-Luce": 0.2393,
+        "w_Listwise-LGBM": 0.3588,
+        "w_Neural-SetRanker": 0.138
+      },
+      {
+        "season": 2026,
+        "round": 13,
+        "temperature": 0.9624,
+        "w_Heuristic": 0.2646,
+        "w_Plackett-Luce": 0.2391,
+        "w_Listwise-LGBM": 0.363,
+        "w_Neural-SetRanker": 0.1333
+      },
+      {
+        "season": 2026,
+        "round": 14,
+        "temperature": 0.9988,
+        "w_Heuristic": 0.2671,
+        "w_Plackett-Luce": 0.2494,
+        "w_Listwise-LGBM": 0.3632,
+        "w_Neural-SetRanker": 0.1203
+      },
+      {
+        "season": 2026,
+        "round": 15,
+        "temperature": 1.0061,
+        "w_Heuristic": 0.2761,
+        "w_Plackett-Luce": 0.2589,
+        "w_Listwise-LGBM": 0.3601,
+        "w_Neural-SetRanker": 0.105
+      },
+      {
+        "season": 2026,
+        "round": 16,
+        "temperature": 1.0019,
+        "w_Heuristic": 0.2836,
+        "w_Plackett-Luce": 0.2515,
+        "w_Listwise-LGBM": 0.3599,
+        "w_Neural-SetRanker": 0.105
+      },
+      {
+        "season": 2026,
+        "round": 17,
+        "temperature": 0.9984,
+        "w_Heuristic": 0.2824,
+        "w_Plackett-Luce": 0.2539,
+        "w_Listwise-LGBM": 0.3572,
+        "w_Neural-SetRanker": 0.1065
+      },
+      {
+        "season": 2026,
+        "round": 18,
+        "temperature": 0.9907,
+        "w_Heuristic": 0.2761,
+        "w_Plackett-Luce": 0.2584,
+        "w_Listwise-LGBM": 0.3562,
+        "w_Neural-SetRanker": 0.1092
+      },
+      {
+        "season": 2026,
+        "round": 19,
+        "temperature": 0.9867,
+        "w_Heuristic": 0.2717,
+        "w_Plackett-Luce": 0.246,
+        "w_Listwise-LGBM": 0.3613,
+        "w_Neural-SetRanker": 0.121
+      },
+      {
+        "season": 2026,
+        "round": 20,
+        "temperature": 0.9959,
+        "w_Heuristic": 0.2839,
+        "w_Plackett-Luce": 0.2567,
+        "w_Listwise-LGBM": 0.3457,
+        "w_Neural-SetRanker": 0.1137
+      },
+      {
+        "season": 2026,
+        "round": 21,
+        "temperature": 0.9976,
+        "w_Heuristic": 0.2849,
+        "w_Plackett-Luce": 0.2528,
+        "w_Listwise-LGBM": 0.3399,
+        "w_Neural-SetRanker": 0.1223
+      },
+      {
+        "season": 2026,
+        "round": 22,
+        "temperature": 0.9941,
+        "w_Heuristic": 0.2854,
+        "w_Plackett-Luce": 0.2448,
+        "w_Listwise-LGBM": 0.345,
+        "w_Neural-SetRanker": 0.1247
+      },
+      {
+        "season": 2026,
+        "round": 23,
+        "temperature": 0.9939,
+        "w_Heuristic": 0.2927,
+        "w_Plackett-Luce": 0.2382,
+        "w_Listwise-LGBM": 0.3458,
+        "w_Neural-SetRanker": 0.1233
+      }
+    ],
+    "CP-0_main_win": [
+      {
+        "season": 2022,
+        "round": 1,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 2,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 3,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 4,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 5,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 6,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 7,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 8,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 9,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 10,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 11,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 12,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 13,
+        "temperature": 1.1033,
+        "w_Heuristic": 0.7348,
+        "w_Plackett-Luce": 0.0,
+        "w_Listwise-LGBM": 0.0,
+        "w_Neural-SetRanker": 0.2652
+      },
+      {
+        "season": 2022,
+        "round": 14,
+        "temperature": 1.036,
+        "w_Heuristic": 0.6922,
+        "w_Plackett-Luce": 0.0208,
+        "w_Listwise-LGBM": 0.0,
+        "w_Neural-SetRanker": 0.287
+      },
+      {
+        "season": 2022,
+        "round": 15,
+        "temperature": 0.9951,
+        "w_Heuristic": 0.7004,
+        "w_Plackett-Luce": 0.0332,
+        "w_Listwise-LGBM": 0.0,
+        "w_Neural-SetRanker": 0.2663
+      },
+      {
+        "season": 2022,
+        "round": 16,
+        "temperature": 0.9404,
+        "w_Heuristic": 0.7311,
+        "w_Plackett-Luce": 0.0459,
+        "w_Listwise-LGBM": 0.0,
+        "w_Neural-SetRanker": 0.223
+      },
+      {
+        "season": 2022,
+        "round": 17,
+        "temperature": 0.8872,
+        "w_Heuristic": 0.7284,
+        "w_Plackett-Luce": 0.0281,
+        "w_Listwise-LGBM": 0.0,
+        "w_Neural-SetRanker": 0.2435
+      },
+      {
+        "season": 2022,
+        "round": 18,
+        "temperature": 1.019,
+        "w_Heuristic": 0.7165,
+        "w_Plackett-Luce": 0.0,
+        "w_Listwise-LGBM": 0.0,
+        "w_Neural-SetRanker": 0.2835
+      },
+      {
+        "season": 2022,
+        "round": 19,
+        "temperature": 0.9796,
+        "w_Heuristic": 0.7266,
+        "w_Plackett-Luce": 0.0,
+        "w_Listwise-LGBM": 0.0,
+        "w_Neural-SetRanker": 0.2733
+      },
+      {
+        "season": 2022,
+        "round": 20,
+        "temperature": 0.9522,
+        "w_Heuristic": 0.7348,
+        "w_Plackett-Luce": 0.0,
+        "w_Listwise-LGBM": 0.0145,
+        "w_Neural-SetRanker": 0.2507
+      },
+      {
+        "season": 2022,
+        "round": 21,
+        "temperature": 0.9224,
+        "w_Heuristic": 0.7411,
+        "w_Plackett-Luce": 0.0,
+        "w_Listwise-LGBM": 0.0158,
+        "w_Neural-SetRanker": 0.2431
+      },
+      {
+        "season": 2022,
+        "round": 22,
+        "temperature": 1.0598,
+        "w_Heuristic": 0.7056,
+        "w_Plackett-Luce": 0.0,
+        "w_Listwise-LGBM": 0.0431,
+        "w_Neural-SetRanker": 0.2513
+      },
+      {
+        "season": 2023,
+        "round": 1,
+        "temperature": 1.0144,
+        "w_Heuristic": 0.6796,
+        "w_Plackett-Luce": 0.0002,
+        "w_Listwise-LGBM": 0.0479,
+        "w_Neural-SetRanker": 0.2723
+      },
+      {
+        "season": 2023,
+        "round": 2,
+        "temperature": 0.9859,
+        "w_Heuristic": 0.6885,
+        "w_Plackett-Luce": 0.0055,
+        "w_Listwise-LGBM": 0.0561,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2023,
+        "round": 3,
+        "temperature": 1.0074,
+        "w_Heuristic": 0.6858,
+        "w_Plackett-Luce": 0.0144,
+        "w_Listwise-LGBM": 0.0492,
+        "w_Neural-SetRanker": 0.2506
+      },
+      {
+        "season": 2023,
+        "round": 4,
+        "temperature": 1.0087,
+        "w_Heuristic": 0.6907,
+        "w_Plackett-Luce": 0.0008,
+        "w_Listwise-LGBM": 0.1011,
+        "w_Neural-SetRanker": 0.2075
+      },
+      {
+        "season": 2023,
+        "round": 5,
+        "temperature": 0.9726,
+        "w_Heuristic": 0.7032,
+        "w_Plackett-Luce": 0.051,
+        "w_Listwise-LGBM": 0.0,
+        "w_Neural-SetRanker": 0.2458
+      },
+      {
+        "season": 2023,
+        "round": 6,
+        "temperature": 0.9661,
+        "w_Heuristic": 0.724,
+        "w_Plackett-Luce": 0.0709,
+        "w_Listwise-LGBM": 0.0,
+        "w_Neural-SetRanker": 0.2051
+      },
+      {
+        "season": 2023,
+        "round": 7,
+        "temperature": 0.9516,
+        "w_Heuristic": 0.7335,
+        "w_Plackett-Luce": 0.0694,
+        "w_Listwise-LGBM": 0.0,
+        "w_Neural-SetRanker": 0.1971
+      },
+      {
+        "season": 2023,
+        "round": 8,
+        "temperature": 0.9378,
+        "w_Heuristic": 0.7185,
+        "w_Plackett-Luce": 0.0851,
+        "w_Listwise-LGBM": 0.0187,
+        "w_Neural-SetRanker": 0.1777
+      },
+      {
+        "season": 2023,
+        "round": 9,
+        "temperature": 0.9223,
+        "w_Heuristic": 0.6992,
+        "w_Plackett-Luce": 0.1063,
+        "w_Listwise-LGBM": 0.0323,
+        "w_Neural-SetRanker": 0.1622
+      },
+      {
+        "season": 2023,
+        "round": 10,
+        "temperature": 0.9062,
+        "w_Heuristic": 0.684,
+        "w_Plackett-Luce": 0.1159,
+        "w_Listwise-LGBM": 0.0448,
+        "w_Neural-SetRanker": 0.1553
+      },
+      {
+        "season": 2023,
+        "round": 11,
+        "temperature": 0.8932,
+        "w_Heuristic": 0.6735,
+        "w_Plackett-Luce": 0.1219,
+        "w_Listwise-LGBM": 0.0515,
+        "w_Neural-SetRanker": 0.1531
+      },
+      {
+        "season": 2023,
+        "round": 12,
+        "temperature": 0.8809,
+        "w_Heuristic": 0.661,
+        "w_Plackett-Luce": 0.1294,
+        "w_Listwise-LGBM": 0.0596,
+        "w_Neural-SetRanker": 0.15
+      },
+      {
+        "season": 2023,
+        "round": 13,
+        "temperature": 0.8735,
+        "w_Heuristic": 0.6531,
+        "w_Plackett-Luce": 0.1321,
+        "w_Listwise-LGBM": 0.0694,
+        "w_Neural-SetRanker": 0.1454
+      },
+      {
+        "season": 2023,
+        "round": 14,
+        "temperature": 0.8638,
+        "w_Heuristic": 0.6472,
+        "w_Plackett-Luce": 0.1348,
+        "w_Listwise-LGBM": 0.0695,
+        "w_Neural-SetRanker": 0.1485
+      },
+      {
+        "season": 2023,
+        "round": 15,
+        "temperature": 0.8588,
+        "w_Heuristic": 0.6386,
+        "w_Plackett-Luce": 0.1352,
+        "w_Listwise-LGBM": 0.0751,
+        "w_Neural-SetRanker": 0.151
+      },
+      {
+        "season": 2023,
+        "round": 16,
+        "temperature": 0.9113,
+        "w_Heuristic": 0.6716,
+        "w_Plackett-Luce": 0.172,
+        "w_Listwise-LGBM": 0.002,
+        "w_Neural-SetRanker": 0.1543
+      },
+      {
+        "season": 2023,
+        "round": 17,
+        "temperature": 0.8964,
+        "w_Heuristic": 0.6576,
+        "w_Plackett-Luce": 0.1603,
+        "w_Listwise-LGBM": 0.02,
+        "w_Neural-SetRanker": 0.1621
+      },
+      {
+        "season": 2023,
+        "round": 18,
+        "temperature": 0.885,
+        "w_Heuristic": 0.6514,
+        "w_Plackett-Luce": 0.1654,
+        "w_Listwise-LGBM": 0.0306,
+        "w_Neural-SetRanker": 0.1525
+      },
+      {
+        "season": 2023,
+        "round": 19,
+        "temperature": 0.8595,
+        "w_Heuristic": 0.6049,
+        "w_Plackett-Luce": 0.2139,
+        "w_Listwise-LGBM": 0.0127,
+        "w_Neural-SetRanker": 0.1684
+      },
+      {
+        "season": 2023,
+        "round": 20,
+        "temperature": 0.8481,
+        "w_Heuristic": 0.5906,
+        "w_Plackett-Luce": 0.2107,
+        "w_Listwise-LGBM": 0.0239,
+        "w_Neural-SetRanker": 0.1749
+      },
+      {
+        "season": 2023,
+        "round": 21,
+        "temperature": 0.837,
+        "w_Heuristic": 0.5819,
+        "w_Plackett-Luce": 0.2099,
+        "w_Listwise-LGBM": 0.0278,
+        "w_Neural-SetRanker": 0.1805
+      },
+      {
+        "season": 2023,
+        "round": 22,
+        "temperature": 0.834,
+        "w_Heuristic": 0.577,
+        "w_Plackett-Luce": 0.207,
+        "w_Listwise-LGBM": 0.0358,
+        "w_Neural-SetRanker": 0.1802
+      },
+      {
+        "season": 2024,
+        "round": 1,
+        "temperature": 0.8271,
+        "w_Heuristic": 0.5696,
+        "w_Plackett-Luce": 0.2083,
+        "w_Listwise-LGBM": 0.0383,
+        "w_Neural-SetRanker": 0.1838
+      },
+      {
+        "season": 2024,
+        "round": 2,
+        "temperature": 0.8163,
+        "w_Heuristic": 0.5666,
+        "w_Plackett-Luce": 0.2113,
+        "w_Listwise-LGBM": 0.034,
+        "w_Neural-SetRanker": 0.1881
+      },
+      {
+        "season": 2024,
+        "round": 3,
+        "temperature": 0.8126,
+        "w_Heuristic": 0.5639,
+        "w_Plackett-Luce": 0.2133,
+        "w_Listwise-LGBM": 0.0351,
+        "w_Neural-SetRanker": 0.1877
+      },
+      {
+        "season": 2024,
+        "round": 4,
+        "temperature": 0.9235,
+        "w_Heuristic": 0.5672,
+        "w_Plackett-Luce": 0.1845,
+        "w_Listwise-LGBM": 0.0778,
+        "w_Neural-SetRanker": 0.1705
+      },
+      {
+        "season": 2024,
+        "round": 5,
+        "temperature": 0.908,
+        "w_Heuristic": 0.557,
+        "w_Plackett-Luce": 0.1916,
+        "w_Listwise-LGBM": 0.0738,
+        "w_Neural-SetRanker": 0.1776
+      },
+      {
+        "season": 2024,
+        "round": 6,
+        "temperature": 0.8971,
+        "w_Heuristic": 0.5519,
+        "w_Plackett-Luce": 0.1985,
+        "w_Listwise-LGBM": 0.0707,
+        "w_Neural-SetRanker": 0.1789
+      },
+      {
+        "season": 2024,
+        "round": 7,
+        "temperature": 0.9589,
+        "w_Heuristic": 0.512,
+        "w_Plackett-Luce": 0.1537,
+        "w_Listwise-LGBM": 0.1181,
+        "w_Neural-SetRanker": 0.2162
+      },
+      {
+        "season": 2024,
+        "round": 8,
+        "temperature": 0.9432,
+        "w_Heuristic": 0.5078,
+        "w_Plackett-Luce": 0.1519,
+        "w_Listwise-LGBM": 0.1086,
+        "w_Neural-SetRanker": 0.2317
+      },
+      {
+        "season": 2024,
+        "round": 9,
+        "temperature": 0.949,
+        "w_Heuristic": 0.505,
+        "w_Plackett-Luce": 0.1385,
+        "w_Listwise-LGBM": 0.1022,
+        "w_Neural-SetRanker": 0.2543
+      },
+      {
+        "season": 2024,
+        "round": 10,
+        "temperature": 0.9591,
+        "w_Heuristic": 0.5033,
+        "w_Plackett-Luce": 0.1643,
+        "w_Listwise-LGBM": 0.1203,
+        "w_Neural-SetRanker": 0.2121
+      },
+      {
+        "season": 2024,
+        "round": 11,
+        "temperature": 0.9495,
+        "w_Heuristic": 0.4903,
+        "w_Plackett-Luce": 0.1789,
+        "w_Listwise-LGBM": 0.1224,
+        "w_Neural-SetRanker": 0.2084
+      },
+      {
+        "season": 2024,
+        "round": 12,
+        "temperature": 0.9858,
+        "w_Heuristic": 0.4842,
+        "w_Plackett-Luce": 0.1661,
+        "w_Listwise-LGBM": 0.1474,
+        "w_Neural-SetRanker": 0.2022
+      },
+      {
+        "season": 2024,
+        "round": 13,
+        "temperature": 1.0226,
+        "w_Heuristic": 0.4977,
+        "w_Plackett-Luce": 0.2053,
+        "w_Listwise-LGBM": 0.1425,
+        "w_Neural-SetRanker": 0.1545
+      },
+      {
+        "season": 2024,
+        "round": 14,
+        "temperature": 1.0457,
+        "w_Heuristic": 0.511,
+        "w_Plackett-Luce": 0.1924,
+        "w_Listwise-LGBM": 0.1517,
+        "w_Neural-SetRanker": 0.1449
+      },
+      {
+        "season": 2024,
+        "round": 15,
+        "temperature": 1.0529,
+        "w_Heuristic": 0.4987,
+        "w_Plackett-Luce": 0.1975,
+        "w_Listwise-LGBM": 0.1544,
+        "w_Neural-SetRanker": 0.1494
+      },
+      {
+        "season": 2024,
+        "round": 16,
+        "temperature": 1.0459,
+        "w_Heuristic": 0.515,
+        "w_Plackett-Luce": 0.1896,
+        "w_Listwise-LGBM": 0.1494,
+        "w_Neural-SetRanker": 0.146
+      },
+      {
+        "season": 2024,
+        "round": 17,
+        "temperature": 1.0569,
+        "w_Heuristic": 0.515,
+        "w_Plackett-Luce": 0.185,
+        "w_Listwise-LGBM": 0.154,
+        "w_Neural-SetRanker": 0.146
+      },
+      {
+        "season": 2024,
+        "round": 18,
+        "temperature": 1.0591,
+        "w_Heuristic": 0.5146,
+        "w_Plackett-Luce": 0.1767,
+        "w_Listwise-LGBM": 0.1537,
+        "w_Neural-SetRanker": 0.155
+      },
+      {
+        "season": 2024,
+        "round": 19,
+        "temperature": 1.0492,
+        "w_Heuristic": 0.529,
+        "w_Plackett-Luce": 0.177,
+        "w_Listwise-LGBM": 0.1427,
+        "w_Neural-SetRanker": 0.1513
+      },
+      {
+        "season": 2024,
+        "round": 20,
+        "temperature": 1.0691,
+        "w_Heuristic": 0.5081,
+        "w_Plackett-Luce": 0.1944,
+        "w_Listwise-LGBM": 0.1476,
+        "w_Neural-SetRanker": 0.1498
+      },
+      {
+        "season": 2024,
+        "round": 21,
+        "temperature": 1.0878,
+        "w_Heuristic": 0.5144,
+        "w_Plackett-Luce": 0.178,
+        "w_Listwise-LGBM": 0.1682,
+        "w_Neural-SetRanker": 0.1394
+      },
+      {
+        "season": 2024,
+        "round": 22,
+        "temperature": 1.0862,
+        "w_Heuristic": 0.489,
+        "w_Plackett-Luce": 0.2091,
+        "w_Listwise-LGBM": 0.1642,
+        "w_Neural-SetRanker": 0.1377
+      },
+      {
+        "season": 2024,
+        "round": 23,
+        "temperature": 1.106,
+        "w_Heuristic": 0.4595,
+        "w_Plackett-Luce": 0.2133,
+        "w_Listwise-LGBM": 0.193,
+        "w_Neural-SetRanker": 0.1342
+      },
+      {
+        "season": 2024,
+        "round": 24,
+        "temperature": 1.1035,
+        "w_Heuristic": 0.4512,
+        "w_Plackett-Luce": 0.2273,
+        "w_Listwise-LGBM": 0.192,
+        "w_Neural-SetRanker": 0.1294
+      },
+      {
+        "season": 2025,
+        "round": 1,
+        "temperature": 1.0978,
+        "w_Heuristic": 0.4585,
+        "w_Plackett-Luce": 0.2207,
+        "w_Listwise-LGBM": 0.1895,
+        "w_Neural-SetRanker": 0.1313
+      },
+      {
+        "season": 2025,
+        "round": 2,
+        "temperature": 1.0846,
+        "w_Heuristic": 0.4561,
+        "w_Plackett-Luce": 0.2256,
+        "w_Listwise-LGBM": 0.1833,
+        "w_Neural-SetRanker": 0.135
+      },
+      {
+        "season": 2025,
+        "round": 3,
+        "temperature": 1.097,
+        "w_Heuristic": 0.457,
+        "w_Plackett-Luce": 0.2042,
+        "w_Listwise-LGBM": 0.2028,
+        "w_Neural-SetRanker": 0.1361
+      },
+      {
+        "season": 2025,
+        "round": 4,
+        "temperature": 1.0986,
+        "w_Heuristic": 0.4411,
+        "w_Plackett-Luce": 0.215,
+        "w_Listwise-LGBM": 0.2165,
+        "w_Neural-SetRanker": 0.1273
+      },
+      {
+        "season": 2025,
+        "round": 5,
+        "temperature": 1.0986,
+        "w_Heuristic": 0.4421,
+        "w_Plackett-Luce": 0.2023,
+        "w_Listwise-LGBM": 0.2236,
+        "w_Neural-SetRanker": 0.132
+      },
+      {
+        "season": 2025,
+        "round": 6,
+        "temperature": 1.0913,
+        "w_Heuristic": 0.4488,
+        "w_Plackett-Luce": 0.2011,
+        "w_Listwise-LGBM": 0.2086,
+        "w_Neural-SetRanker": 0.1416
+      },
+      {
+        "season": 2025,
+        "round": 7,
+        "temperature": 1.082,
+        "w_Heuristic": 0.452,
+        "w_Plackett-Luce": 0.1902,
+        "w_Listwise-LGBM": 0.1996,
+        "w_Neural-SetRanker": 0.1581
+      },
+      {
+        "season": 2025,
+        "round": 8,
+        "temperature": 1.0819,
+        "w_Heuristic": 0.4273,
+        "w_Plackett-Luce": 0.2166,
+        "w_Listwise-LGBM": 0.198,
+        "w_Neural-SetRanker": 0.158
+      },
+      {
+        "season": 2025,
+        "round": 9,
+        "temperature": 1.0771,
+        "w_Heuristic": 0.4407,
+        "w_Plackett-Luce": 0.2119,
+        "w_Listwise-LGBM": 0.1902,
+        "w_Neural-SetRanker": 0.1572
+      },
+      {
+        "season": 2025,
+        "round": 10,
+        "temperature": 1.0719,
+        "w_Heuristic": 0.4421,
+        "w_Plackett-Luce": 0.2043,
+        "w_Listwise-LGBM": 0.1872,
+        "w_Neural-SetRanker": 0.1663
+      },
+      {
+        "season": 2025,
+        "round": 11,
+        "temperature": 1.1036,
+        "w_Heuristic": 0.4045,
+        "w_Plackett-Luce": 0.2169,
+        "w_Listwise-LGBM": 0.2218,
+        "w_Neural-SetRanker": 0.1568
+      },
+      {
+        "season": 2025,
+        "round": 12,
+        "temperature": 1.1041,
+        "w_Heuristic": 0.4206,
+        "w_Plackett-Luce": 0.2021,
+        "w_Listwise-LGBM": 0.2248,
+        "w_Neural-SetRanker": 0.1525
+      },
+      {
+        "season": 2025,
+        "round": 13,
+        "temperature": 1.1005,
+        "w_Heuristic": 0.4276,
+        "w_Plackett-Luce": 0.1965,
+        "w_Listwise-LGBM": 0.2253,
+        "w_Neural-SetRanker": 0.1506
+      },
+      {
+        "season": 2025,
+        "round": 14,
+        "temperature": 1.0936,
+        "w_Heuristic": 0.4331,
+        "w_Plackett-Luce": 0.2015,
+        "w_Listwise-LGBM": 0.2117,
+        "w_Neural-SetRanker": 0.1536
+      },
+      {
+        "season": 2025,
+        "round": 15,
+        "temperature": 1.0882,
+        "w_Heuristic": 0.4405,
+        "w_Plackett-Luce": 0.2004,
+        "w_Listwise-LGBM": 0.2044,
+        "w_Neural-SetRanker": 0.1547
+      },
+      {
+        "season": 2025,
+        "round": 16,
+        "temperature": 1.0837,
+        "w_Heuristic": 0.4421,
+        "w_Plackett-Luce": 0.2024,
+        "w_Listwise-LGBM": 0.1999,
+        "w_Neural-SetRanker": 0.1556
+      },
+      {
+        "season": 2025,
+        "round": 17,
+        "temperature": 1.0942,
+        "w_Heuristic": 0.4014,
+        "w_Plackett-Luce": 0.222,
+        "w_Listwise-LGBM": 0.2146,
+        "w_Neural-SetRanker": 0.162
+      },
+      {
+        "season": 2025,
+        "round": 18,
+        "temperature": 1.0952,
+        "w_Heuristic": 0.3844,
+        "w_Plackett-Luce": 0.2395,
+        "w_Listwise-LGBM": 0.214,
+        "w_Neural-SetRanker": 0.1622
+      },
+      {
+        "season": 2025,
+        "round": 19,
+        "temperature": 1.102,
+        "w_Heuristic": 0.3783,
+        "w_Plackett-Luce": 0.2292,
+        "w_Listwise-LGBM": 0.2131,
+        "w_Neural-SetRanker": 0.1793
+      },
+      {
+        "season": 2025,
+        "round": 20,
+        "temperature": 1.0927,
+        "w_Heuristic": 0.3601,
+        "w_Plackett-Luce": 0.2493,
+        "w_Listwise-LGBM": 0.2073,
+        "w_Neural-SetRanker": 0.1834
+      },
+      {
+        "season": 2025,
+        "round": 21,
+        "temperature": 1.0925,
+        "w_Heuristic": 0.363,
+        "w_Plackett-Luce": 0.2425,
+        "w_Listwise-LGBM": 0.2096,
+        "w_Neural-SetRanker": 0.185
+      },
+      {
+        "season": 2025,
+        "round": 22,
+        "temperature": 1.0882,
+        "w_Heuristic": 0.3691,
+        "w_Plackett-Luce": 0.2437,
+        "w_Listwise-LGBM": 0.1975,
+        "w_Neural-SetRanker": 0.1898
+      },
+      {
+        "season": 2025,
+        "round": 23,
+        "temperature": 1.084,
+        "w_Heuristic": 0.3818,
+        "w_Plackett-Luce": 0.252,
+        "w_Listwise-LGBM": 0.1772,
+        "w_Neural-SetRanker": 0.1891
+      },
+      {
+        "season": 2025,
+        "round": 24,
+        "temperature": 1.0781,
+        "w_Heuristic": 0.381,
+        "w_Plackett-Luce": 0.2541,
+        "w_Listwise-LGBM": 0.1786,
+        "w_Neural-SetRanker": 0.1863
+      },
+      {
+        "season": 2026,
+        "round": 1,
+        "temperature": 1.0713,
+        "w_Heuristic": 0.3751,
+        "w_Plackett-Luce": 0.2593,
+        "w_Listwise-LGBM": 0.1769,
+        "w_Neural-SetRanker": 0.1888
+      },
+      {
+        "season": 2026,
+        "round": 2,
+        "temperature": 1.0795,
+        "w_Heuristic": 0.3602,
+        "w_Plackett-Luce": 0.2427,
+        "w_Listwise-LGBM": 0.185,
+        "w_Neural-SetRanker": 0.212
+      },
+      {
+        "season": 2026,
+        "round": 3,
+        "temperature": 1.0966,
+        "w_Heuristic": 0.3747,
+        "w_Plackett-Luce": 0.2395,
+        "w_Listwise-LGBM": 0.1889,
+        "w_Neural-SetRanker": 0.1968
+      },
+      {
+        "season": 2026,
+        "round": 4,
+        "temperature": 1.0975,
+        "w_Heuristic": 0.3781,
+        "w_Plackett-Luce": 0.2289,
+        "w_Listwise-LGBM": 0.1967,
+        "w_Neural-SetRanker": 0.1963
+      },
+      {
+        "season": 2026,
+        "round": 5,
+        "temperature": 1.0949,
+        "w_Heuristic": 0.3823,
+        "w_Plackett-Luce": 0.2232,
+        "w_Listwise-LGBM": 0.1949,
+        "w_Neural-SetRanker": 0.1996
+      },
+      {
+        "season": 2026,
+        "round": 6,
+        "temperature": 1.0883,
+        "w_Heuristic": 0.3813,
+        "w_Plackett-Luce": 0.2217,
+        "w_Listwise-LGBM": 0.1907,
+        "w_Neural-SetRanker": 0.2063
+      },
+      {
+        "season": 2026,
+        "round": 7,
+        "temperature": 1.0777,
+        "w_Heuristic": 0.384,
+        "w_Plackett-Luce": 0.2084,
+        "w_Listwise-LGBM": 0.1844,
+        "w_Neural-SetRanker": 0.2233
+      },
+      {
+        "season": 2026,
+        "round": 8,
+        "temperature": 1.088,
+        "w_Heuristic": 0.3877,
+        "w_Plackett-Luce": 0.2111,
+        "w_Listwise-LGBM": 0.1935,
+        "w_Neural-SetRanker": 0.2077
+      },
+      {
+        "season": 2026,
+        "round": 9,
+        "temperature": 1.0836,
+        "w_Heuristic": 0.3919,
+        "w_Plackett-Luce": 0.21,
+        "w_Listwise-LGBM": 0.1854,
+        "w_Neural-SetRanker": 0.2127
+      },
+      {
+        "season": 2026,
+        "round": 10,
+        "temperature": 1.0902,
+        "w_Heuristic": 0.4058,
+        "w_Plackett-Luce": 0.2026,
+        "w_Listwise-LGBM": 0.1863,
+        "w_Neural-SetRanker": 0.2053
+      },
+      {
+        "season": 2026,
+        "round": 11,
+        "temperature": 1.0861,
+        "w_Heuristic": 0.4184,
+        "w_Plackett-Luce": 0.1901,
+        "w_Listwise-LGBM": 0.1792,
+        "w_Neural-SetRanker": 0.2123
+      },
+      {
+        "season": 2026,
+        "round": 12,
+        "temperature": 1.093,
+        "w_Heuristic": 0.4073,
+        "w_Plackett-Luce": 0.2041,
+        "w_Listwise-LGBM": 0.1801,
+        "w_Neural-SetRanker": 0.2085
+      },
+      {
+        "season": 2026,
+        "round": 13,
+        "temperature": 1.0903,
+        "w_Heuristic": 0.4001,
+        "w_Plackett-Luce": 0.2057,
+        "w_Listwise-LGBM": 0.1805,
+        "w_Neural-SetRanker": 0.2137
+      },
+      {
+        "season": 2026,
+        "round": 14,
+        "temperature": 1.0831,
+        "w_Heuristic": 0.3997,
+        "w_Plackett-Luce": 0.1966,
+        "w_Listwise-LGBM": 0.1785,
+        "w_Neural-SetRanker": 0.2253
+      },
+      {
+        "season": 2026,
+        "round": 15,
+        "temperature": 1.0714,
+        "w_Heuristic": 0.4,
+        "w_Plackett-Luce": 0.1849,
+        "w_Listwise-LGBM": 0.1727,
+        "w_Neural-SetRanker": 0.2424
+      },
+      {
+        "season": 2026,
+        "round": 16,
+        "temperature": 1.0719,
+        "w_Heuristic": 0.404,
+        "w_Plackett-Luce": 0.1815,
+        "w_Listwise-LGBM": 0.1726,
+        "w_Neural-SetRanker": 0.2419
+      },
+      {
+        "season": 2026,
+        "round": 17,
+        "temperature": 1.0709,
+        "w_Heuristic": 0.4061,
+        "w_Plackett-Luce": 0.188,
+        "w_Listwise-LGBM": 0.1708,
+        "w_Neural-SetRanker": 0.2351
+      },
+      {
+        "season": 2026,
+        "round": 18,
+        "temperature": 1.0669,
+        "w_Heuristic": 0.407,
+        "w_Plackett-Luce": 0.2011,
+        "w_Listwise-LGBM": 0.1659,
+        "w_Neural-SetRanker": 0.226
+      },
+      {
+        "season": 2026,
+        "round": 19,
+        "temperature": 1.0625,
+        "w_Heuristic": 0.4067,
+        "w_Plackett-Luce": 0.1841,
+        "w_Listwise-LGBM": 0.1708,
+        "w_Neural-SetRanker": 0.2384
+      },
+      {
+        "season": 2026,
+        "round": 20,
+        "temperature": 1.058,
+        "w_Heuristic": 0.4085,
+        "w_Plackett-Luce": 0.1931,
+        "w_Listwise-LGBM": 0.1673,
+        "w_Neural-SetRanker": 0.2312
+      },
+      {
+        "season": 2026,
+        "round": 21,
+        "temperature": 1.0637,
+        "w_Heuristic": 0.4034,
+        "w_Plackett-Luce": 0.1936,
+        "w_Listwise-LGBM": 0.1683,
+        "w_Neural-SetRanker": 0.2347
+      },
+      {
+        "season": 2026,
+        "round": 22,
+        "temperature": 1.0598,
+        "w_Heuristic": 0.4048,
+        "w_Plackett-Luce": 0.2013,
+        "w_Listwise-LGBM": 0.1642,
+        "w_Neural-SetRanker": 0.2297
+      },
+      {
+        "season": 2026,
+        "round": 23,
+        "temperature": 1.0575,
+        "w_Heuristic": 0.4005,
+        "w_Plackett-Luce": 0.1976,
+        "w_Listwise-LGBM": 0.1684,
+        "w_Neural-SetRanker": 0.2335
+      }
+    ],
+    "CP-R_main_win": [
+      {
+        "season": 2022,
+        "round": 1,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 2,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 3,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 4,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 5,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 6,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 7,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 8,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 9,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 10,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 11,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 12,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Plackett-Luce": 0.25,
+        "w_Listwise-LGBM": 0.25,
+        "w_Neural-SetRanker": 0.25
+      },
+      {
+        "season": 2022,
+        "round": 13,
+        "temperature": 1.0629,
+        "w_Heuristic": 0.6836,
+        "w_Plackett-Luce": 0.2167,
+        "w_Listwise-LGBM": 0.0997,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2022,
+        "round": 14,
+        "temperature": 1.2061,
+        "w_Heuristic": 0.2781,
+        "w_Plackett-Luce": 0.4931,
+        "w_Listwise-LGBM": 0.2288,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2022,
+        "round": 15,
+        "temperature": 1.1378,
+        "w_Heuristic": 0.0,
+        "w_Plackett-Luce": 0.6246,
+        "w_Listwise-LGBM": 0.3754,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2022,
+        "round": 16,
+        "temperature": 1.0909,
+        "w_Heuristic": 0.0,
+        "w_Plackett-Luce": 0.6337,
+        "w_Listwise-LGBM": 0.3663,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2022,
+        "round": 17,
+        "temperature": 1.0491,
+        "w_Heuristic": 0.0,
+        "w_Plackett-Luce": 0.6543,
+        "w_Listwise-LGBM": 0.3457,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2022,
+        "round": 18,
+        "temperature": 1.062,
+        "w_Heuristic": 0.0,
+        "w_Plackett-Luce": 0.6315,
+        "w_Listwise-LGBM": 0.3685,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2022,
+        "round": 19,
+        "temperature": 1.0356,
+        "w_Heuristic": 0.0,
+        "w_Plackett-Luce": 0.5855,
+        "w_Listwise-LGBM": 0.4144,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2022,
+        "round": 20,
+        "temperature": 1.0073,
+        "w_Heuristic": 0.0,
+        "w_Plackett-Luce": 0.5638,
+        "w_Listwise-LGBM": 0.4362,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2022,
+        "round": 21,
+        "temperature": 0.9841,
+        "w_Heuristic": 0.0,
+        "w_Plackett-Luce": 0.5598,
+        "w_Listwise-LGBM": 0.4402,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2022,
+        "round": 22,
+        "temperature": 1.036,
+        "w_Heuristic": 0.021,
+        "w_Plackett-Luce": 0.5185,
+        "w_Listwise-LGBM": 0.4604,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 1,
+        "temperature": 1.008,
+        "w_Heuristic": 0.0186,
+        "w_Plackett-Luce": 0.52,
+        "w_Listwise-LGBM": 0.4614,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 2,
+        "temperature": 0.9858,
+        "w_Heuristic": 0.0272,
+        "w_Plackett-Luce": 0.5309,
+        "w_Listwise-LGBM": 0.4419,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 3,
+        "temperature": 0.9594,
+        "w_Heuristic": 0.0533,
+        "w_Plackett-Luce": 0.5217,
+        "w_Listwise-LGBM": 0.425,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 4,
+        "temperature": 0.9422,
+        "w_Heuristic": 0.0532,
+        "w_Plackett-Luce": 0.5174,
+        "w_Listwise-LGBM": 0.4294,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 5,
+        "temperature": 0.9534,
+        "w_Heuristic": 0.0847,
+        "w_Plackett-Luce": 0.6129,
+        "w_Listwise-LGBM": 0.3024,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 6,
+        "temperature": 0.9749,
+        "w_Heuristic": 0.03,
+        "w_Plackett-Luce": 0.6357,
+        "w_Listwise-LGBM": 0.3343,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 7,
+        "temperature": 0.9606,
+        "w_Heuristic": 0.0,
+        "w_Plackett-Luce": 0.6498,
+        "w_Listwise-LGBM": 0.3502,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 8,
+        "temperature": 0.9506,
+        "w_Heuristic": 0.0296,
+        "w_Plackett-Luce": 0.637,
+        "w_Listwise-LGBM": 0.3333,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 9,
+        "temperature": 0.9408,
+        "w_Heuristic": 0.0292,
+        "w_Plackett-Luce": 0.6405,
+        "w_Listwise-LGBM": 0.3303,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 10,
+        "temperature": 0.9319,
+        "w_Heuristic": 0.0277,
+        "w_Plackett-Luce": 0.6401,
+        "w_Listwise-LGBM": 0.3322,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 11,
+        "temperature": 0.9268,
+        "w_Heuristic": 0.0274,
+        "w_Plackett-Luce": 0.6396,
+        "w_Listwise-LGBM": 0.333,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 12,
+        "temperature": 0.9169,
+        "w_Heuristic": 0.0231,
+        "w_Plackett-Luce": 0.6351,
+        "w_Listwise-LGBM": 0.3418,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 13,
+        "temperature": 0.908,
+        "w_Heuristic": 0.0,
+        "w_Plackett-Luce": 0.6355,
+        "w_Listwise-LGBM": 0.3645,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 14,
+        "temperature": 0.9031,
+        "w_Heuristic": 0.0,
+        "w_Plackett-Luce": 0.6359,
+        "w_Listwise-LGBM": 0.3641,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 15,
+        "temperature": 0.8976,
+        "w_Heuristic": 0.0,
+        "w_Plackett-Luce": 0.6306,
+        "w_Listwise-LGBM": 0.3694,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 16,
+        "temperature": 0.8924,
+        "w_Heuristic": 0.0551,
+        "w_Plackett-Luce": 0.6089,
+        "w_Listwise-LGBM": 0.336,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 17,
+        "temperature": 0.8874,
+        "w_Heuristic": 0.0537,
+        "w_Plackett-Luce": 0.5996,
+        "w_Listwise-LGBM": 0.3467,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 18,
+        "temperature": 0.8839,
+        "w_Heuristic": 0.0536,
+        "w_Plackett-Luce": 0.5965,
+        "w_Listwise-LGBM": 0.3498,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 19,
+        "temperature": 0.8754,
+        "w_Heuristic": 0.0346,
+        "w_Plackett-Luce": 0.6501,
+        "w_Listwise-LGBM": 0.3154,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 20,
+        "temperature": 0.8692,
+        "w_Heuristic": 0.0301,
+        "w_Plackett-Luce": 0.6487,
+        "w_Listwise-LGBM": 0.3212,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 21,
+        "temperature": 0.8644,
+        "w_Heuristic": 0.0299,
+        "w_Plackett-Luce": 0.6463,
+        "w_Listwise-LGBM": 0.3237,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2023,
+        "round": 22,
+        "temperature": 0.8608,
+        "w_Heuristic": 0.0286,
+        "w_Plackett-Luce": 0.6436,
+        "w_Listwise-LGBM": 0.3278,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 1,
+        "temperature": 0.8582,
+        "w_Heuristic": 0.0285,
+        "w_Plackett-Luce": 0.6422,
+        "w_Listwise-LGBM": 0.3293,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 2,
+        "temperature": 0.8544,
+        "w_Heuristic": 0.0281,
+        "w_Plackett-Luce": 0.6396,
+        "w_Listwise-LGBM": 0.3323,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 3,
+        "temperature": 0.8524,
+        "w_Heuristic": 0.028,
+        "w_Plackett-Luce": 0.6382,
+        "w_Listwise-LGBM": 0.3338,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 4,
+        "temperature": 0.938,
+        "w_Heuristic": 0.0771,
+        "w_Plackett-Luce": 0.6038,
+        "w_Listwise-LGBM": 0.3191,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 5,
+        "temperature": 0.9311,
+        "w_Heuristic": 0.0759,
+        "w_Plackett-Luce": 0.6008,
+        "w_Listwise-LGBM": 0.3233,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 6,
+        "temperature": 0.9263,
+        "w_Heuristic": 0.0753,
+        "w_Plackett-Luce": 0.6011,
+        "w_Listwise-LGBM": 0.3236,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 7,
+        "temperature": 0.9869,
+        "w_Heuristic": 0.0865,
+        "w_Plackett-Luce": 0.5936,
+        "w_Listwise-LGBM": 0.3199,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 8,
+        "temperature": 0.9782,
+        "w_Heuristic": 0.0863,
+        "w_Plackett-Luce": 0.5966,
+        "w_Listwise-LGBM": 0.317,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 9,
+        "temperature": 0.9669,
+        "w_Heuristic": 0.1066,
+        "w_Plackett-Luce": 0.5944,
+        "w_Listwise-LGBM": 0.299,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 10,
+        "temperature": 0.9551,
+        "w_Heuristic": 0.107,
+        "w_Plackett-Luce": 0.6024,
+        "w_Listwise-LGBM": 0.2906,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 11,
+        "temperature": 0.9466,
+        "w_Heuristic": 0.1028,
+        "w_Plackett-Luce": 0.611,
+        "w_Listwise-LGBM": 0.2862,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 12,
+        "temperature": 0.9801,
+        "w_Heuristic": 0.1138,
+        "w_Plackett-Luce": 0.5905,
+        "w_Listwise-LGBM": 0.2957,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 13,
+        "temperature": 0.9952,
+        "w_Heuristic": 0.1352,
+        "w_Plackett-Luce": 0.5567,
+        "w_Listwise-LGBM": 0.3081,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 14,
+        "temperature": 1.0123,
+        "w_Heuristic": 0.1496,
+        "w_Plackett-Luce": 0.5172,
+        "w_Listwise-LGBM": 0.3331,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 15,
+        "temperature": 1.0064,
+        "w_Heuristic": 0.167,
+        "w_Plackett-Luce": 0.503,
+        "w_Listwise-LGBM": 0.33,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 16,
+        "temperature": 1.0008,
+        "w_Heuristic": 0.1724,
+        "w_Plackett-Luce": 0.4888,
+        "w_Listwise-LGBM": 0.3388,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 17,
+        "temperature": 1.0085,
+        "w_Heuristic": 0.1744,
+        "w_Plackett-Luce": 0.5052,
+        "w_Listwise-LGBM": 0.3204,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 18,
+        "temperature": 1.0016,
+        "w_Heuristic": 0.1761,
+        "w_Plackett-Luce": 0.4911,
+        "w_Listwise-LGBM": 0.3328,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 19,
+        "temperature": 0.9915,
+        "w_Heuristic": 0.1852,
+        "w_Plackett-Luce": 0.4902,
+        "w_Listwise-LGBM": 0.3246,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 20,
+        "temperature": 1.0095,
+        "w_Heuristic": 0.1856,
+        "w_Plackett-Luce": 0.5035,
+        "w_Listwise-LGBM": 0.3108,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 21,
+        "temperature": 1.0102,
+        "w_Heuristic": 0.1987,
+        "w_Plackett-Luce": 0.484,
+        "w_Listwise-LGBM": 0.3173,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 22,
+        "temperature": 1.0622,
+        "w_Heuristic": 0.1202,
+        "w_Plackett-Luce": 0.4966,
+        "w_Listwise-LGBM": 0.3832,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 23,
+        "temperature": 1.0594,
+        "w_Heuristic": 0.1338,
+        "w_Plackett-Luce": 0.4805,
+        "w_Listwise-LGBM": 0.3856,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2024,
+        "round": 24,
+        "temperature": 1.0525,
+        "w_Heuristic": 0.1325,
+        "w_Plackett-Luce": 0.4805,
+        "w_Listwise-LGBM": 0.387,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 1,
+        "temperature": 1.0446,
+        "w_Heuristic": 0.1433,
+        "w_Plackett-Luce": 0.4714,
+        "w_Listwise-LGBM": 0.3853,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 2,
+        "temperature": 1.0366,
+        "w_Heuristic": 0.1454,
+        "w_Plackett-Luce": 0.4653,
+        "w_Listwise-LGBM": 0.3893,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 3,
+        "temperature": 1.0341,
+        "w_Heuristic": 0.1546,
+        "w_Plackett-Luce": 0.4422,
+        "w_Listwise-LGBM": 0.4032,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 4,
+        "temperature": 1.0328,
+        "w_Heuristic": 0.1601,
+        "w_Plackett-Luce": 0.4238,
+        "w_Listwise-LGBM": 0.4161,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 5,
+        "temperature": 1.0261,
+        "w_Heuristic": 0.1693,
+        "w_Plackett-Luce": 0.4165,
+        "w_Listwise-LGBM": 0.4142,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 6,
+        "temperature": 1.0254,
+        "w_Heuristic": 0.1731,
+        "w_Plackett-Luce": 0.417,
+        "w_Listwise-LGBM": 0.41,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 7,
+        "temperature": 1.0325,
+        "w_Heuristic": 0.1712,
+        "w_Plackett-Luce": 0.4266,
+        "w_Listwise-LGBM": 0.4022,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 8,
+        "temperature": 1.0315,
+        "w_Heuristic": 0.1713,
+        "w_Plackett-Luce": 0.4342,
+        "w_Listwise-LGBM": 0.3945,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 9,
+        "temperature": 1.0249,
+        "w_Heuristic": 0.1741,
+        "w_Plackett-Luce": 0.4278,
+        "w_Listwise-LGBM": 0.3981,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 10,
+        "temperature": 1.0208,
+        "w_Heuristic": 0.1757,
+        "w_Plackett-Luce": 0.416,
+        "w_Listwise-LGBM": 0.4083,
+        "w_Neural-SetRanker": 0.0001
+      },
+      {
+        "season": 2025,
+        "round": 11,
+        "temperature": 1.0277,
+        "w_Heuristic": 0.1935,
+        "w_Plackett-Luce": 0.4029,
+        "w_Listwise-LGBM": 0.4036,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 12,
+        "temperature": 1.0202,
+        "w_Heuristic": 0.197,
+        "w_Plackett-Luce": 0.3974,
+        "w_Listwise-LGBM": 0.4056,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 13,
+        "temperature": 1.0183,
+        "w_Heuristic": 0.1948,
+        "w_Plackett-Luce": 0.4061,
+        "w_Listwise-LGBM": 0.3991,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 14,
+        "temperature": 1.0167,
+        "w_Heuristic": 0.1974,
+        "w_Plackett-Luce": 0.4194,
+        "w_Listwise-LGBM": 0.3832,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 15,
+        "temperature": 1.014,
+        "w_Heuristic": 0.1932,
+        "w_Plackett-Luce": 0.4199,
+        "w_Listwise-LGBM": 0.3869,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 16,
+        "temperature": 1.0099,
+        "w_Heuristic": 0.1952,
+        "w_Plackett-Luce": 0.4181,
+        "w_Listwise-LGBM": 0.3867,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 17,
+        "temperature": 1.0082,
+        "w_Heuristic": 0.2016,
+        "w_Plackett-Luce": 0.4221,
+        "w_Listwise-LGBM": 0.3763,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 18,
+        "temperature": 0.9993,
+        "w_Heuristic": 0.2101,
+        "w_Plackett-Luce": 0.4173,
+        "w_Listwise-LGBM": 0.3727,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 19,
+        "temperature": 1.0012,
+        "w_Heuristic": 0.221,
+        "w_Plackett-Luce": 0.4021,
+        "w_Listwise-LGBM": 0.3769,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 20,
+        "temperature": 0.9955,
+        "w_Heuristic": 0.2205,
+        "w_Plackett-Luce": 0.4027,
+        "w_Listwise-LGBM": 0.3768,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 21,
+        "temperature": 0.9904,
+        "w_Heuristic": 0.2205,
+        "w_Plackett-Luce": 0.3932,
+        "w_Listwise-LGBM": 0.3863,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 22,
+        "temperature": 0.9833,
+        "w_Heuristic": 0.222,
+        "w_Plackett-Luce": 0.3936,
+        "w_Listwise-LGBM": 0.3845,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 23,
+        "temperature": 0.9808,
+        "w_Heuristic": 0.2233,
+        "w_Plackett-Luce": 0.408,
+        "w_Listwise-LGBM": 0.3687,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2025,
+        "round": 24,
+        "temperature": 0.9793,
+        "w_Heuristic": 0.2165,
+        "w_Plackett-Luce": 0.4133,
+        "w_Listwise-LGBM": 0.3701,
+        "w_Neural-SetRanker": 0.0001
+      },
+      {
+        "season": 2026,
+        "round": 1,
+        "temperature": 0.9744,
+        "w_Heuristic": 0.2178,
+        "w_Plackett-Luce": 0.4151,
+        "w_Listwise-LGBM": 0.3669,
+        "w_Neural-SetRanker": 0.0002
+      },
+      {
+        "season": 2026,
+        "round": 2,
+        "temperature": 0.9669,
+        "w_Heuristic": 0.2238,
+        "w_Plackett-Luce": 0.4027,
+        "w_Listwise-LGBM": 0.3735,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 3,
+        "temperature": 0.9647,
+        "w_Heuristic": 0.2301,
+        "w_Plackett-Luce": 0.3842,
+        "w_Listwise-LGBM": 0.3857,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 4,
+        "temperature": 0.9608,
+        "w_Heuristic": 0.2294,
+        "w_Plackett-Luce": 0.3729,
+        "w_Listwise-LGBM": 0.3977,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 5,
+        "temperature": 0.9553,
+        "w_Heuristic": 0.2318,
+        "w_Plackett-Luce": 0.3652,
+        "w_Listwise-LGBM": 0.403,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 6,
+        "temperature": 0.9536,
+        "w_Heuristic": 0.2351,
+        "w_Plackett-Luce": 0.3738,
+        "w_Listwise-LGBM": 0.3912,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 7,
+        "temperature": 0.9475,
+        "w_Heuristic": 0.2371,
+        "w_Plackett-Luce": 0.3693,
+        "w_Listwise-LGBM": 0.3935,
+        "w_Neural-SetRanker": 0.0002
+      },
+      {
+        "season": 2026,
+        "round": 8,
+        "temperature": 0.9477,
+        "w_Heuristic": 0.2368,
+        "w_Plackett-Luce": 0.3586,
+        "w_Listwise-LGBM": 0.4046,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 9,
+        "temperature": 0.9408,
+        "w_Heuristic": 0.2399,
+        "w_Plackett-Luce": 0.3563,
+        "w_Listwise-LGBM": 0.4038,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 10,
+        "temperature": 0.9434,
+        "w_Heuristic": 0.2442,
+        "w_Plackett-Luce": 0.3535,
+        "w_Listwise-LGBM": 0.4023,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 11,
+        "temperature": 0.9395,
+        "w_Heuristic": 0.2476,
+        "w_Plackett-Luce": 0.3413,
+        "w_Listwise-LGBM": 0.411,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 12,
+        "temperature": 0.9344,
+        "w_Heuristic": 0.2535,
+        "w_Plackett-Luce": 0.332,
+        "w_Listwise-LGBM": 0.4145,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 13,
+        "temperature": 0.9293,
+        "w_Heuristic": 0.2568,
+        "w_Plackett-Luce": 0.3285,
+        "w_Listwise-LGBM": 0.4147,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 14,
+        "temperature": 0.9595,
+        "w_Heuristic": 0.1791,
+        "w_Plackett-Luce": 0.3569,
+        "w_Listwise-LGBM": 0.4637,
+        "w_Neural-SetRanker": 0.0003
+      },
+      {
+        "season": 2026,
+        "round": 15,
+        "temperature": 0.9566,
+        "w_Heuristic": 0.1777,
+        "w_Plackett-Luce": 0.3517,
+        "w_Listwise-LGBM": 0.4706,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 16,
+        "temperature": 0.9512,
+        "w_Heuristic": 0.1777,
+        "w_Plackett-Luce": 0.3498,
+        "w_Listwise-LGBM": 0.4724,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 17,
+        "temperature": 0.9457,
+        "w_Heuristic": 0.1783,
+        "w_Plackett-Luce": 0.3471,
+        "w_Listwise-LGBM": 0.4746,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 18,
+        "temperature": 0.9404,
+        "w_Heuristic": 0.1778,
+        "w_Plackett-Luce": 0.3487,
+        "w_Listwise-LGBM": 0.4734,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 19,
+        "temperature": 0.9386,
+        "w_Heuristic": 0.1793,
+        "w_Plackett-Luce": 0.3367,
+        "w_Listwise-LGBM": 0.4841,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 20,
+        "temperature": 0.9343,
+        "w_Heuristic": 0.168,
+        "w_Plackett-Luce": 0.3573,
+        "w_Listwise-LGBM": 0.4659,
+        "w_Neural-SetRanker": 0.0088
+      },
+      {
+        "season": 2026,
+        "round": 21,
+        "temperature": 0.9276,
+        "w_Heuristic": 0.1773,
+        "w_Plackett-Luce": 0.359,
+        "w_Listwise-LGBM": 0.4535,
+        "w_Neural-SetRanker": 0.0101
+      },
+      {
+        "season": 2026,
+        "round": 22,
+        "temperature": 0.9245,
+        "w_Heuristic": 0.1848,
+        "w_Plackett-Luce": 0.3635,
+        "w_Listwise-LGBM": 0.4517,
+        "w_Neural-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 23,
+        "temperature": 0.9207,
+        "w_Heuristic": 0.1835,
+        "w_Plackett-Luce": 0.36,
+        "w_Listwise-LGBM": 0.4519,
+        "w_Neural-SetRanker": 0.0046
+      }
+    ],
+    "CP-S1_sprint_pole": [
+      {
+        "season": 2024,
+        "round": 5,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Pooled-PlackettLuce": 0.25,
+        "w_Pooled-ListwiseLGBM": 0.25,
+        "w_Pooled-SetRanker": 0.25
+      },
+      {
+        "season": 2024,
+        "round": 6,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Pooled-PlackettLuce": 0.25,
+        "w_Pooled-ListwiseLGBM": 0.25,
+        "w_Pooled-SetRanker": 0.25
+      },
+      {
+        "season": 2024,
+        "round": 11,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Pooled-PlackettLuce": 0.25,
+        "w_Pooled-ListwiseLGBM": 0.25,
+        "w_Pooled-SetRanker": 0.25
+      },
+      {
+        "season": 2024,
+        "round": 19,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Pooled-PlackettLuce": 0.25,
+        "w_Pooled-ListwiseLGBM": 0.25,
+        "w_Pooled-SetRanker": 0.25
+      },
+      {
+        "season": 2024,
+        "round": 21,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Pooled-PlackettLuce": 0.25,
+        "w_Pooled-ListwiseLGBM": 0.25,
+        "w_Pooled-SetRanker": 0.25
+      },
+      {
+        "season": 2024,
+        "round": 23,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Pooled-PlackettLuce": 0.25,
+        "w_Pooled-ListwiseLGBM": 0.25,
+        "w_Pooled-SetRanker": 0.25
+      },
+      {
+        "season": 2025,
+        "round": 2,
+        "temperature": 1.0124,
+        "w_Heuristic": 0.1576,
+        "w_Pooled-PlackettLuce": 0.2737,
+        "w_Pooled-ListwiseLGBM": 0.3377,
+        "w_Pooled-SetRanker": 0.2311
+      },
+      {
+        "season": 2025,
+        "round": 6,
+        "temperature": 1.2438,
+        "w_Heuristic": 0.2156,
+        "w_Pooled-PlackettLuce": 0.1618,
+        "w_Pooled-ListwiseLGBM": 0.3382,
+        "w_Pooled-SetRanker": 0.2843
+      },
+      {
+        "season": 2025,
+        "round": 13,
+        "temperature": 1.3166,
+        "w_Heuristic": 0.2267,
+        "w_Pooled-PlackettLuce": 0.122,
+        "w_Pooled-ListwiseLGBM": 0.3083,
+        "w_Pooled-SetRanker": 0.343
+      },
+      {
+        "season": 2025,
+        "round": 19,
+        "temperature": 1.1713,
+        "w_Heuristic": 0.2925,
+        "w_Pooled-PlackettLuce": 0.1692,
+        "w_Pooled-ListwiseLGBM": 0.2937,
+        "w_Pooled-SetRanker": 0.2447
+      },
+      {
+        "season": 2025,
+        "round": 21,
+        "temperature": 1.1034,
+        "w_Heuristic": 0.2811,
+        "w_Pooled-PlackettLuce": 0.2346,
+        "w_Pooled-ListwiseLGBM": 0.2672,
+        "w_Pooled-SetRanker": 0.2171
+      },
+      {
+        "season": 2025,
+        "round": 23,
+        "temperature": 1.0055,
+        "w_Heuristic": 0.323,
+        "w_Pooled-PlackettLuce": 0.2659,
+        "w_Pooled-ListwiseLGBM": 0.29,
+        "w_Pooled-SetRanker": 0.1211
+      },
+      {
+        "season": 2026,
+        "round": 2,
+        "temperature": 0.9725,
+        "w_Heuristic": 0.3394,
+        "w_Pooled-PlackettLuce": 0.248,
+        "w_Pooled-ListwiseLGBM": 0.2874,
+        "w_Pooled-SetRanker": 0.1252
+      },
+      {
+        "season": 2026,
+        "round": 4,
+        "temperature": 0.8979,
+        "w_Heuristic": 0.4209,
+        "w_Pooled-PlackettLuce": 0.237,
+        "w_Pooled-ListwiseLGBM": 0.2681,
+        "w_Pooled-SetRanker": 0.0739
+      },
+      {
+        "season": 2026,
+        "round": 5,
+        "temperature": 0.9244,
+        "w_Heuristic": 0.4147,
+        "w_Pooled-PlackettLuce": 0.2535,
+        "w_Pooled-ListwiseLGBM": 0.2098,
+        "w_Pooled-SetRanker": 0.122
+      },
+      {
+        "season": 2026,
+        "round": 9,
+        "temperature": 0.8831,
+        "w_Heuristic": 0.4705,
+        "w_Pooled-PlackettLuce": 0.2646,
+        "w_Pooled-ListwiseLGBM": 0.1961,
+        "w_Pooled-SetRanker": 0.0688
+      },
+      {
+        "season": 2026,
+        "round": 12,
+        "temperature": 0.8547,
+        "w_Heuristic": 0.5297,
+        "w_Pooled-PlackettLuce": 0.2738,
+        "w_Pooled-ListwiseLGBM": 0.1964,
+        "w_Pooled-SetRanker": 0.0
+      },
+      {
+        "season": 2026,
+        "round": 17,
+        "temperature": 0.8508,
+        "w_Heuristic": 0.5303,
+        "w_Pooled-PlackettLuce": 0.2542,
+        "w_Pooled-ListwiseLGBM": 0.2154,
+        "w_Pooled-SetRanker": 0.0
+      }
+    ],
+    "CP-S2_sprint_win": [
+      {
+        "season": 2024,
+        "round": 5,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Pooled-PlackettLuce": 0.25,
+        "w_Pooled-ListwiseLGBM": 0.25,
+        "w_Pooled-SetRanker": 0.25
+      },
+      {
+        "season": 2024,
+        "round": 6,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Pooled-PlackettLuce": 0.25,
+        "w_Pooled-ListwiseLGBM": 0.25,
+        "w_Pooled-SetRanker": 0.25
+      },
+      {
+        "season": 2024,
+        "round": 11,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Pooled-PlackettLuce": 0.25,
+        "w_Pooled-ListwiseLGBM": 0.25,
+        "w_Pooled-SetRanker": 0.25
+      },
+      {
+        "season": 2024,
+        "round": 19,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Pooled-PlackettLuce": 0.25,
+        "w_Pooled-ListwiseLGBM": 0.25,
+        "w_Pooled-SetRanker": 0.25
+      },
+      {
+        "season": 2024,
+        "round": 21,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Pooled-PlackettLuce": 0.25,
+        "w_Pooled-ListwiseLGBM": 0.25,
+        "w_Pooled-SetRanker": 0.25
+      },
+      {
+        "season": 2024,
+        "round": 23,
+        "temperature": 1.0,
+        "w_Heuristic": 0.25,
+        "w_Pooled-PlackettLuce": 0.25,
+        "w_Pooled-ListwiseLGBM": 0.25,
+        "w_Pooled-SetRanker": 0.25
+      },
+      {
+        "season": 2025,
+        "round": 2,
+        "temperature": 0.768,
+        "w_Heuristic": 0.2628,
+        "w_Pooled-PlackettLuce": 0.2851,
+        "w_Pooled-ListwiseLGBM": 0.0345,
+        "w_Pooled-SetRanker": 0.4177
+      },
+      {
+        "season": 2025,
+        "round": 6,
+        "temperature": 0.8956,
+        "w_Heuristic": 0.442,
+        "w_Pooled-PlackettLuce": 0.0,
+        "w_Pooled-ListwiseLGBM": 0.0,
+        "w_Pooled-SetRanker": 0.558
+      },
+      {
+        "season": 2025,
+        "round": 13,
+        "temperature": 1.0003,
+        "w_Heuristic": 0.4314,
+        "w_Pooled-PlackettLuce": 0.0895,
+        "w_Pooled-ListwiseLGBM": 0.0,
+        "w_Pooled-SetRanker": 0.4791
+      },
+      {
+        "season": 2025,
+        "round": 19,
+        "temperature": 1.1247,
+        "w_Heuristic": 0.4528,
+        "w_Pooled-PlackettLuce": 0.1274,
+        "w_Pooled-ListwiseLGBM": 0.0,
+        "w_Pooled-SetRanker": 0.4199
+      },
+      {
+        "season": 2025,
+        "round": 21,
+        "temperature": 1.0431,
+        "w_Heuristic": 0.4599,
+        "w_Pooled-PlackettLuce": 0.1997,
+        "w_Pooled-ListwiseLGBM": 0.0,
+        "w_Pooled-SetRanker": 0.3404
+      },
+      {
+        "season": 2025,
+        "round": 23,
+        "temperature": 0.9648,
+        "w_Heuristic": 0.4635,
+        "w_Pooled-PlackettLuce": 0.2181,
+        "w_Pooled-ListwiseLGBM": 0.0,
+        "w_Pooled-SetRanker": 0.3184
+      },
+      {
+        "season": 2026,
+        "round": 2,
+        "temperature": 0.9233,
+        "w_Heuristic": 0.4663,
+        "w_Pooled-PlackettLuce": 0.1914,
+        "w_Pooled-ListwiseLGBM": 0.0162,
+        "w_Pooled-SetRanker": 0.3262
+      },
+      {
+        "season": 2026,
+        "round": 4,
+        "temperature": 0.8647,
+        "w_Heuristic": 0.4745,
+        "w_Pooled-PlackettLuce": 0.2306,
+        "w_Pooled-ListwiseLGBM": 0.0259,
+        "w_Pooled-SetRanker": 0.269
+      },
+      {
+        "season": 2026,
+        "round": 5,
+        "temperature": 0.8463,
+        "w_Heuristic": 0.4752,
+        "w_Pooled-PlackettLuce": 0.1753,
+        "w_Pooled-ListwiseLGBM": 0.094,
+        "w_Pooled-SetRanker": 0.2554
+      },
+      {
+        "season": 2026,
+        "round": 9,
+        "temperature": 0.8182,
+        "w_Heuristic": 0.4704,
+        "w_Pooled-PlackettLuce": 0.165,
+        "w_Pooled-ListwiseLGBM": 0.1227,
+        "w_Pooled-SetRanker": 0.2418
+      },
+      {
+        "season": 2026,
+        "round": 12,
+        "temperature": 0.8048,
+        "w_Heuristic": 0.4508,
+        "w_Pooled-PlackettLuce": 0.1418,
+        "w_Pooled-ListwiseLGBM": 0.1327,
+        "w_Pooled-SetRanker": 0.2747
+      },
+      {
+        "season": 2026,
+        "round": 17,
+        "temperature": 0.7822,
+        "w_Heuristic": 0.459,
+        "w_Pooled-PlackettLuce": 0.1219,
+        "w_Pooled-ListwiseLGBM": 0.1426,
+        "w_Pooled-SetRanker": 0.2765
+      }
+    ]
+  },
+  "stress_tests": {
+    "CP-R_main_win": {
+      "Heuristic": [
+        {
+          "regime_slice": "Overall (All Eval)",
+          "n_sessions": 115,
+          "log_loss": 1.4572735556656826,
+          "brier_score": 0.6017607136808599,
+          "ece": 0.011470933454945905,
+          "top1_acc": 0.5739130434782609,
+          "top3_acc": 0.8782608695652174,
+          "mrr": 0.7296618357487923
+        },
+        {
+          "regime_slice": "Stress Test 2022 (All)",
+          "n_sessions": 22,
+          "log_loss": 1.9044376001969772,
+          "brier_score": 0.7280707487627087,
+          "ece": 0.018313718731232692,
+          "top1_acc": 0.45454545454545453,
+          "top3_acc": 0.8181818181818182,
+          "mrr": 0.6353535353535353
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 1.39482669550204,
+          "brier_score": 0.6813431189471828,
+          "ece": 0.023755143058007785,
+          "top1_acc": 0.6,
+          "top3_acc": 0.8,
+          "mrr": 0.7166666666666667
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R6+ Converged)",
+          "n_sessions": 17,
+          "log_loss": 2.05432316040137,
+          "brier_score": 0.7418141692966869,
+          "ece": 0.02005891457203294,
+          "top1_acc": 0.4117647058823529,
+          "top3_acc": 0.8235294117647058,
+          "mrr": 0.611437908496732
+        },
+        {
+          "regime_slice": "Steady Era (2023\u20132025)",
+          "n_sessions": 70,
+          "log_loss": 1.31090997473354,
+          "brier_score": 0.5795197826933309,
+          "ece": 0.01212556130403442,
+          "top1_acc": 0.5857142857142857,
+          "top3_acc": 0.9,
+          "mrr": 0.7417261904761905
+        },
+        {
+          "regime_slice": "Stress Test 2026 (All)",
+          "n_sessions": 23,
+          "log_loss": 1.475005802864009,
+          "brier_score": 0.5486322092167891,
+          "ece": 0.02070282523525885,
+          "top1_acc": 0.6521739130434783,
+          "top3_acc": 0.8695652173913043,
+          "mrr": 0.7831521739130435
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 0.8670081998762867,
+          "brier_score": 0.4505060511422242,
+          "ece": 0.03356329739037705,
+          "top1_acc": 0.8,
+          "top3_acc": 1.0,
+          "mrr": 0.9
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R6+ Converged)",
+          "n_sessions": 18,
+          "log_loss": 1.643894025916154,
+          "brier_score": 0.5758894753486128,
+          "ece": 0.01713047185883713,
+          "top1_acc": 0.6111111111111112,
+          "top3_acc": 0.8333333333333334,
+          "mrr": 0.7506944444444444
+        }
+      ],
+      "Plackett-Luce": [
+        {
+          "regime_slice": "Overall (All Eval)",
+          "n_sessions": 115,
+          "log_loss": 1.2792940178678929,
+          "brier_score": 0.6086566882333411,
+          "ece": 0.009671971121052936,
+          "top1_acc": 0.5565217391304348,
+          "top3_acc": 0.8608695652173913,
+          "mrr": 0.7209523809523809
+        },
+        {
+          "regime_slice": "Stress Test 2022 (All)",
+          "n_sessions": 22,
+          "log_loss": 1.3624099772833949,
+          "brier_score": 0.6956860502888275,
+          "ece": 0.016200489485295858,
+          "top1_acc": 0.45454545454545453,
+          "top3_acc": 0.9545454545454546,
+          "mrr": 0.678030303030303
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 1.9287214877167074,
+          "brier_score": 1.006772418587916,
+          "ece": 0.0544199236768313,
+          "top1_acc": 0.0,
+          "top3_acc": 1.0,
+          "mrr": 0.4666666666666666
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R6+ Converged)",
+          "n_sessions": 17,
+          "log_loss": 1.1958477683324202,
+          "brier_score": 0.6041900596126248,
+          "ece": 0.014784004944487237,
+          "top1_acc": 0.5882352941176471,
+          "top3_acc": 0.9411764705882353,
+          "mrr": 0.7401960784313725
+        },
+        {
+          "regime_slice": "Steady Era (2023\u20132025)",
+          "n_sessions": 70,
+          "log_loss": 1.2173953130479989,
+          "brier_score": 0.566078854663741,
+          "ece": 0.004653881522782569,
+          "top1_acc": 0.5714285714285714,
+          "top3_acc": 0.8428571428571429,
+          "mrr": 0.7259523809523809
+        },
+        {
+          "regime_slice": "Stress Test 2026 (All)",
+          "n_sessions": 23,
+          "log_loss": 1.3881791583136107,
+          "brier_score": 0.6549959223486149,
+          "ece": 0.020641750944827935,
+          "top1_acc": 0.6086956521739131,
+          "top3_acc": 0.8260869565217391,
+          "mrr": 0.7467908902691512
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 1.5547671733026704,
+          "brier_score": 0.7682698197355187,
+          "ece": 0.04099245755373884,
+          "top1_acc": 0.2,
+          "top3_acc": 0.8,
+          "mrr": 0.5166666666666666
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R6+ Converged)",
+          "n_sessions": 18,
+          "log_loss": 1.3419047097055388,
+          "brier_score": 0.6235309508522527,
+          "ece": 0.02578622406077112,
+          "top1_acc": 0.7222222222222222,
+          "top3_acc": 0.8333333333333334,
+          "mrr": 0.8107142857142856
+        }
+      ],
+      "Listwise-LGBM": [
+        {
+          "regime_slice": "Overall (All Eval)",
+          "n_sessions": 115,
+          "log_loss": 1.2156770878122543,
+          "brier_score": 0.5944730066875451,
+          "ece": 0.007542034274013003,
+          "top1_acc": 0.5478260869565217,
+          "top3_acc": 0.9391304347826087,
+          "mrr": 0.7339130434782609
+        },
+        {
+          "regime_slice": "Stress Test 2022 (All)",
+          "n_sessions": 22,
+          "log_loss": 1.381510822785691,
+          "brier_score": 0.7479499682027213,
+          "ece": 0.023020012823660212,
+          "top1_acc": 0.3181818181818182,
+          "top3_acc": 0.9090909090909091,
+          "mrr": 0.6136363636363636
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 1.76771065946498,
+          "brier_score": 1.0653855251282522,
+          "ece": 0.055268804900470814,
+          "top1_acc": 0.0,
+          "top3_acc": 0.8,
+          "mrr": 0.45
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R6+ Converged)",
+          "n_sessions": 17,
+          "log_loss": 1.2679226355270763,
+          "brier_score": 0.654586569106977,
+          "ece": 0.018918131745190123,
+          "top1_acc": 0.4117647058823529,
+          "top3_acc": 0.9411764705882353,
+          "mrr": 0.6617647058823529
+        },
+        {
+          "regime_slice": "Steady Era (2023\u20132025)",
+          "n_sessions": 70,
+          "log_loss": 1.2176626845308967,
+          "brier_score": 0.5692981780185359,
+          "ece": 0.011410298045611651,
+          "top1_acc": 0.5857142857142857,
+          "top3_acc": 0.9428571428571428,
+          "mrr": 0.7509523809523809
+        },
+        {
+          "regime_slice": "Stress Test 2026 (All)",
+          "n_sessions": 23,
+          "log_loss": 1.051010394780922,
+          "brier_score": 0.5242880003178404,
+          "ece": 0.016427536789571536,
+          "top1_acc": 0.6521739130434783,
+          "top3_acc": 0.9565217391304348,
+          "mrr": 0.7971014492753624
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 0.866382744515478,
+          "brier_score": 0.41740565432214627,
+          "ece": 0.025567809682244893,
+          "top1_acc": 0.8,
+          "top3_acc": 1.0,
+          "mrr": 0.8666666666666666
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R6+ Converged)",
+          "n_sessions": 18,
+          "log_loss": 1.1022958531879898,
+          "brier_score": 0.5539775408722,
+          "ece": 0.017117120725703535,
+          "top1_acc": 0.6111111111111112,
+          "top3_acc": 0.9444444444444444,
+          "mrr": 0.7777777777777778
+        }
+      ],
+      "Neural-SetRanker": [
+        {
+          "regime_slice": "Overall (All Eval)",
+          "n_sessions": 115,
+          "log_loss": 1.45271621281913,
+          "brier_score": 0.668845194838776,
+          "ece": 0.00717112044097006,
+          "top1_acc": 0.5043478260869565,
+          "top3_acc": 0.8173913043478261,
+          "mrr": 0.675879917184265
+        },
+        {
+          "regime_slice": "Stress Test 2022 (All)",
+          "n_sessions": 22,
+          "log_loss": 1.8150877216402626,
+          "brier_score": 0.8188292939128279,
+          "ece": 0.011765873848274292,
+          "top1_acc": 0.3181818181818182,
+          "top3_acc": 0.7727272727272727,
+          "mrr": 0.5734848484848485
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 2.1699225435393137,
+          "brier_score": 0.9896602852262466,
+          "ece": 0.046529839953426896,
+          "top1_acc": 0.0,
+          "top3_acc": 1.0,
+          "mrr": 0.4333333333333333
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R6+ Converged)",
+          "n_sessions": 17,
+          "log_loss": 1.710724538728777,
+          "brier_score": 0.7685848847029987,
+          "ece": 0.018159969077967898,
+          "top1_acc": 0.4117647058823529,
+          "top3_acc": 0.7058823529411765,
+          "mrr": 0.6147058823529411
+        },
+        {
+          "regime_slice": "Steady Era (2023\u20132025)",
+          "n_sessions": 70,
+          "log_loss": 1.371055124969536,
+          "brier_score": 0.6353994029923886,
+          "ece": 0.012096270858851529,
+          "top1_acc": 0.5285714285714286,
+          "top3_acc": 0.8142857142857143,
+          "mrr": 0.6840476190476191
+        },
+        {
+          "regime_slice": "Stress Test 2026 (All)",
+          "n_sessions": 23,
+          "log_loss": 1.3546337326194182,
+          "brier_score": 0.6271736839526002,
+          "ece": 0.02561463443248313,
+          "top1_acc": 0.6086956521739131,
+          "top3_acc": 0.8695652173913043,
+          "mrr": 0.7489648033126294
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 1.4396543976246086,
+          "brier_score": 0.6470512765699129,
+          "ece": 0.029105969404505154,
+          "top1_acc": 0.8,
+          "top3_acc": 0.8,
+          "mrr": 0.8333333333333334
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R6+ Converged)",
+          "n_sessions": 18,
+          "log_loss": 1.3310168812290877,
+          "brier_score": 0.6216521304477912,
+          "ece": 0.02706023095319717,
+          "top1_acc": 0.5555555555555556,
+          "top3_acc": 0.8888888888888888,
+          "mrr": 0.7255291005291006
+        }
+      ],
+      "Causal-Ensemble": [
+        {
+          "regime_slice": "Overall (All Eval)",
+          "n_sessions": 115,
+          "log_loss": 1.2140376061623361,
+          "brier_score": 0.5703818084718291,
+          "ece": 0.005263725549515379,
+          "top1_acc": 0.5652173913043478,
+          "top3_acc": 0.9217391304347826,
+          "mrr": 0.7343719806763286
+        },
+        {
+          "regime_slice": "Stress Test 2022 (All)",
+          "n_sessions": 22,
+          "log_loss": 1.4788770404730263,
+          "brier_score": 0.724590664928517,
+          "ece": 0.019927064036206685,
+          "top1_acc": 0.36363636363636365,
+          "top3_acc": 0.8636363636363636,
+          "mrr": 0.6035353535353536
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 1.6099009422156043,
+          "brier_score": 0.9086506022377308,
+          "ece": 0.06534107954160243,
+          "top1_acc": 0.0,
+          "top3_acc": 0.8,
+          "mrr": 0.41666666666666663
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R6+ Converged)",
+          "n_sessions": 17,
+          "log_loss": 1.4403405987840323,
+          "brier_score": 0.6704553892493367,
+          "ece": 0.011964803987770056,
+          "top1_acc": 0.47058823529411764,
+          "top3_acc": 0.8823529411764706,
+          "mrr": 0.6584967320261438
+        },
+        {
+          "regime_slice": "Steady Era (2023\u20132025)",
+          "n_sessions": 70,
+          "log_loss": 1.155337180552924,
+          "brier_score": 0.5383483848919114,
+          "ece": 0.006210709648206111,
+          "top1_acc": 0.5857142857142857,
+          "top3_acc": 0.9285714285714286,
+          "mrr": 0.7435714285714285
+        },
+        {
+          "regime_slice": "Stress Test 2026 (All)",
+          "n_sessions": 23,
+          "log_loss": 1.1393663991111915,
+          "brier_score": 0.5203707131912682,
+          "ece": 0.02313763809752837,
+          "top1_acc": 0.6956521739130435,
+          "top3_acc": 0.9565217391304348,
+          "mrr": 0.8315217391304348
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 0.9500130275981176,
+          "brier_score": 0.47692654260681244,
+          "ece": 0.04068428387862916,
+          "top1_acc": 0.6,
+          "top3_acc": 1.0,
+          "mrr": 0.8
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R6+ Converged)",
+          "n_sessions": 18,
+          "log_loss": 1.191964557864823,
+          "brier_score": 0.532438538353617,
+          "ece": 0.019821873771902282,
+          "top1_acc": 0.7222222222222222,
+          "top3_acc": 0.9444444444444444,
+          "mrr": 0.8402777777777778
+        }
+      ]
+    },
+    "CP-Q_main_pole": {
+      "Heuristic": [
+        {
+          "regime_slice": "Overall (All Eval)",
+          "n_sessions": 115,
+          "log_loss": 1.6962751787393897,
+          "brier_score": 0.717513217986492,
+          "ece": 0.006077335267689121,
+          "top1_acc": 0.48695652173913045,
+          "top3_acc": 0.7565217391304347,
+          "mrr": 0.6516441605686456
+        },
+        {
+          "regime_slice": "Stress Test 2022 (All)",
+          "n_sessions": 22,
+          "log_loss": 1.9658288734828482,
+          "brier_score": 0.7792247936222395,
+          "ece": 0.0234615570639363,
+          "top1_acc": 0.5,
+          "top3_acc": 0.7727272727272727,
+          "mrr": 0.6690590111642742
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 1.9767598837244094,
+          "brier_score": 0.943967743463106,
+          "ece": 0.057915432953035126,
+          "top1_acc": 0.4,
+          "top3_acc": 0.6,
+          "mrr": 0.5666666666666667
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R6+ Converged)",
+          "n_sessions": 17,
+          "log_loss": 1.9626138704706244,
+          "brier_score": 0.730770984845514,
+          "ece": 0.027710686281352453,
+          "top1_acc": 0.5294117647058824,
+          "top3_acc": 0.8235294117647058,
+          "mrr": 0.6991744066047472
+        },
+        {
+          "regime_slice": "Steady Era (2023\u20132025)",
+          "n_sessions": 70,
+          "log_loss": 1.6241087274690917,
+          "brier_score": 0.7015662296453042,
+          "ece": 0.00729931881277888,
+          "top1_acc": 0.5,
+          "top3_acc": 0.7428571428571429,
+          "mrr": 0.6548063840920983
+        },
+        {
+          "regime_slice": "Stress Test 2026 (All)",
+          "n_sessions": 23,
+          "log_loss": 1.6580782354595958,
+          "brier_score": 0.7070190666776527,
+          "ece": 0.01084802388738511,
+          "top1_acc": 0.43478260869565216,
+          "top3_acc": 0.782608695652174,
+          "mrr": 0.6253623188405796
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 1.0436601064866102,
+          "brier_score": 0.5881054863853452,
+          "ece": 0.03814113771974875,
+          "top1_acc": 0.6,
+          "top3_acc": 1.0,
+          "mrr": 0.8
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R6+ Converged)",
+          "n_sessions": 18,
+          "log_loss": 1.828749937952092,
+          "brier_score": 0.740050616758849,
+          "ece": 0.008529347089744888,
+          "top1_acc": 0.3888888888888889,
+          "top3_acc": 0.7222222222222222,
+          "mrr": 0.5768518518518518
+        }
+      ],
+      "Plackett-Luce": [
+        {
+          "regime_slice": "Overall (All Eval)",
+          "n_sessions": 115,
+          "log_loss": 1.6813868149015614,
+          "brier_score": 0.7381021984717208,
+          "ece": 0.007243185200566107,
+          "top1_acc": 0.3826086956521739,
+          "top3_acc": 0.7652173913043478,
+          "mrr": 0.5948920720774267
+        },
+        {
+          "regime_slice": "Stress Test 2022 (All)",
+          "n_sessions": 22,
+          "log_loss": 1.9957486930610167,
+          "brier_score": 0.799040593491091,
+          "ece": 0.012326885070273578,
+          "top1_acc": 0.36363636363636365,
+          "top3_acc": 0.8181818181818182,
+          "mrr": 0.5955741626794259
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 2.5721372786821974,
+          "brier_score": 1.0719215952455579,
+          "ece": 0.06425509198085988,
+          "top1_acc": 0.2,
+          "top3_acc": 0.6,
+          "mrr": 0.42666666666666664
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R6+ Converged)",
+          "n_sessions": 17,
+          "log_loss": 1.826222638466552,
+          "brier_score": 0.7187814753280125,
+          "ece": 0.011616204652096208,
+          "top1_acc": 0.4117647058823529,
+          "top3_acc": 0.8823529411764706,
+          "mrr": 0.6452528379772962
+        },
+        {
+          "regime_slice": "Steady Era (2023\u20132025)",
+          "n_sessions": 70,
+          "log_loss": 1.4544827394511273,
+          "brier_score": 0.683669991039633,
+          "ece": 0.011390118862261607,
+          "top1_acc": 0.4142857142857143,
+          "top3_acc": 0.8142857142857143,
+          "mrr": 0.6265646258503402
+        },
+        {
+          "regime_slice": "Stress Test 2026 (All)",
+          "n_sessions": 23,
+          "log_loss": 2.0712704654242757,
+          "brier_score": 0.8454765388986772,
+          "ece": 0.017055019399761878,
+          "top1_acc": 0.30434782608695654,
+          "top3_acc": 0.5652173913043478,
+          "mrr": 0.4978449087144739
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 1.832056000478835,
+          "brier_score": 0.8880066681487507,
+          "ece": 0.053612834701977724,
+          "top1_acc": 0.2,
+          "top3_acc": 0.8,
+          "mrr": 0.5066666666666666
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R6+ Converged)",
+          "n_sessions": 18,
+          "log_loss": 2.1377189279091198,
+          "brier_score": 0.8336626141069903,
+          "ece": 0.009088364800412791,
+          "top1_acc": 0.3333333333333333,
+          "top3_acc": 0.5,
+          "mrr": 0.49539442039442033
+        }
+      ],
+      "Listwise-LGBM": [
+        {
+          "regime_slice": "Overall (All Eval)",
+          "n_sessions": 115,
+          "log_loss": 1.6789651225790554,
+          "brier_score": 0.7233071351448559,
+          "ece": 0.01089854850760806,
+          "top1_acc": 0.4608695652173913,
+          "top3_acc": 0.8,
+          "mrr": 0.6501927773397689
+        },
+        {
+          "regime_slice": "Stress Test 2022 (All)",
+          "n_sessions": 22,
+          "log_loss": 1.8916083560081292,
+          "brier_score": 0.7872484447830904,
+          "ece": 0.01579464595668628,
+          "top1_acc": 0.4090909090909091,
+          "top3_acc": 0.8181818181818182,
+          "mrr": 0.5955309396485867
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 2.119550592320226,
+          "brier_score": 0.8801838640603237,
+          "ece": 0.046227732889281406,
+          "top1_acc": 0.4,
+          "top3_acc": 0.6,
+          "mrr": 0.5352380952380953
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R6+ Converged)",
+          "n_sessions": 17,
+          "log_loss": 1.8245665217986888,
+          "brier_score": 0.7599144979368455,
+          "ece": 0.01733671321101967,
+          "top1_acc": 0.4117647058823529,
+          "top3_acc": 0.8823529411764706,
+          "mrr": 0.6132641291810842
+        },
+        {
+          "regime_slice": "Steady Era (2023\u20132025)",
+          "n_sessions": 70,
+          "log_loss": 1.5107118732617024,
+          "brier_score": 0.682166407906606,
+          "ece": 0.01138027071616198,
+          "top1_acc": 0.5142857142857142,
+          "top3_acc": 0.8142857142857143,
+          "mrr": 0.6925170068027212
+        },
+        {
+          "regime_slice": "Stress Test 2026 (All)",
+          "n_sessions": 23,
+          "log_loss": 1.9876423537431889,
+          "brier_score": 0.7873567914333922,
+          "ece": 0.015144723035223085,
+          "top1_acc": 0.34782608695652173,
+          "top3_acc": 0.7391304347826086,
+          "mrr": 0.5736651411136536
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 1.7222936774054958,
+          "brier_score": 0.8634925995167636,
+          "ece": 0.03672341002367367,
+          "top1_acc": 0.2,
+          "top3_acc": 0.8,
+          "mrr": 0.5166666666666666
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R6+ Converged)",
+          "n_sessions": 18,
+          "log_loss": 2.0613503193925484,
+          "brier_score": 0.7662079558546779,
+          "ece": 0.014265952465906173,
+          "top1_acc": 0.3888888888888889,
+          "top3_acc": 0.7222222222222222,
+          "mrr": 0.5894980506822611
+        }
+      ],
+      "Neural-SetRanker": [
+        {
+          "regime_slice": "Overall (All Eval)",
+          "n_sessions": 115,
+          "log_loss": 1.816756719032924,
+          "brier_score": 0.7700316834642236,
+          "ece": 0.005778144116858609,
+          "top1_acc": 0.4,
+          "top3_acc": 0.7565217391304347,
+          "mrr": 0.5900103519668737
+        },
+        {
+          "regime_slice": "Stress Test 2022 (All)",
+          "n_sessions": 22,
+          "log_loss": 1.96648260735113,
+          "brier_score": 0.8073825987646235,
+          "ece": 0.015503840498403537,
+          "top1_acc": 0.2727272727272727,
+          "top3_acc": 0.7727272727272727,
+          "mrr": 0.5204545454545454
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 2.48507386405534,
+          "brier_score": 0.9711886367898502,
+          "ece": 0.042946785147219196,
+          "top1_acc": 0.0,
+          "top3_acc": 0.6,
+          "mrr": 0.28888888888888886
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R6+ Converged)",
+          "n_sessions": 17,
+          "log_loss": 1.8139557671440094,
+          "brier_score": 0.7592043522866156,
+          "ece": 0.00858011786387012,
+          "top1_acc": 0.35294117647058826,
+          "top3_acc": 0.8235294117647058,
+          "mrr": 0.5885620915032678
+        },
+        {
+          "regime_slice": "Steady Era (2023\u20132025)",
+          "n_sessions": 70,
+          "log_loss": 1.7071615709184549,
+          "brier_score": 0.7455370812866101,
+          "ece": 0.0109279307259644,
+          "top1_acc": 0.44285714285714284,
+          "top3_acc": 0.7857142857142857,
+          "mrr": 0.6208503401360544
+        },
+        {
+          "regime_slice": "Stress Test 2026 (All)",
+          "n_sessions": 23,
+          "log_loss": 2.0070911027291105,
+          "brier_score": 0.8088535102391856,
+          "ece": 0.011436099926798676,
+          "top1_acc": 0.391304347826087,
+          "top3_acc": 0.6521739130434783,
+          "mrr": 0.5626811594202898
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 1.9779444694332784,
+          "brier_score": 0.9221050914754008,
+          "ece": 0.05744256010796919,
+          "top1_acc": 0.2,
+          "top3_acc": 0.8,
+          "mrr": 0.5
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R6+ Converged)",
+          "n_sessions": 18,
+          "log_loss": 2.015187389755731,
+          "brier_score": 0.7773947376735703,
+          "ece": 0.009904458002996932,
+          "top1_acc": 0.4444444444444444,
+          "top3_acc": 0.6111111111111112,
+          "mrr": 0.5800925925925926
+        }
+      ],
+      "Causal-Ensemble": [
+        {
+          "regime_slice": "Overall (All Eval)",
+          "n_sessions": 115,
+          "log_loss": 1.6387388895031125,
+          "brier_score": 0.7154251793844154,
+          "ece": 0.003346499858140937,
+          "top1_acc": 0.43478260869565216,
+          "top3_acc": 0.782608695652174,
+          "mrr": 0.6300332352620682
+        },
+        {
+          "regime_slice": "Stress Test 2022 (All)",
+          "n_sessions": 22,
+          "log_loss": 1.8832348295788408,
+          "brier_score": 0.7848767632298216,
+          "ece": 0.013259341544732513,
+          "top1_acc": 0.45454545454545453,
+          "top3_acc": 0.8181818181818182,
+          "mrr": 0.6379984051036683
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 2.10310590055179,
+          "brier_score": 0.9635095230872436,
+          "ece": 0.03204699289627923,
+          "top1_acc": 0.2,
+          "top3_acc": 0.6,
+          "mrr": 0.4133333333333333
+        },
+        {
+          "regime_slice": "Stress Test 2022 (R6+ Converged)",
+          "n_sessions": 17,
+          "log_loss": 1.8185668675279736,
+          "brier_score": 0.7323377162129325,
+          "ece": 0.012256501977844243,
+          "top1_acc": 0.5294117647058824,
+          "top3_acc": 0.8823529411764706,
+          "mrr": 0.7040763673890609
+        },
+        {
+          "regime_slice": "Steady Era (2023\u20132025)",
+          "n_sessions": 70,
+          "log_loss": 1.4901930092079017,
+          "brier_score": 0.6753933112256005,
+          "ece": 0.008294106239723445,
+          "top1_acc": 0.45714285714285713,
+          "top3_acc": 0.7714285714285715,
+          "mrr": 0.6439455782312925
+        },
+        {
+          "regime_slice": "Stress Test 2026 (All)",
+          "n_sessions": 23,
+          "log_loss": 1.856969365111752,
+          "brier_score": 0.7708293501025946,
+          "ece": 0.009637354793700433,
+          "top1_acc": 0.34782608695652173,
+          "top3_acc": 0.782608695652174,
+          "mrr": 0.5800724637681158
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R1\u20135 Early)",
+          "n_sessions": 5,
+          "log_loss": 1.561987932809171,
+          "brier_score": 0.8260864830592809,
+          "ece": 0.02946417817889603,
+          "top1_acc": 0.2,
+          "top3_acc": 1.0,
+          "mrr": 0.6
+        },
+        {
+          "regime_slice": "Stress Test 2026 (R6+ Converged)",
+          "n_sessions": 18,
+          "log_loss": 1.9389086518624694,
+          "brier_score": 0.755480146503515,
+          "ece": 0.00975319969423349,
+          "top1_acc": 0.3888888888888889,
+          "top3_acc": 0.7222222222222222,
+          "mrr": 0.5745370370370371
+        }
+      ]
+    }
+  },
+  "ablation_study": [
+    {
+      "task": "CP-R_main_win",
+      "ablation_variant": "Full System (Reference)",
+      "overall_ll": 1.2157,
+      "delta_ll_vs_full": 0.0,
+      "brier_score": 0.5945,
+      "top3_acc": 0.9391,
+      "stress_2022_all_ll": 1.3815,
+      "stress_2022_r1_5_ll": 1.7677,
+      "delta_2022_r1_5": 0.0,
+      "stress_2026_all_ll": 1.051,
+      "stress_2026_r1_5_ll": 0.8664,
+      "delta_2026_r1_5": 0.0
+    },
+    {
+      "task": "CP-R_main_win",
+      "ablation_variant": "w/o Bayesian State-Space Ratings",
+      "overall_ll": 1.1986,
+      "delta_ll_vs_full": -0.0171,
+      "brier_score": 0.598,
+      "top3_acc": 0.9391,
+      "stress_2022_all_ll": 1.6074,
+      "stress_2022_r1_5_ll": 2.1903,
+      "delta_2022_r1_5": 0.4226,
+      "stress_2026_all_ll": 1.0172,
+      "stress_2026_r1_5_ll": 0.8255,
+      "delta_2026_r1_5": -0.0409
+    },
+    {
+      "task": "CP-R_main_win",
+      "ablation_variant": "w/o Regime-Reset Inflation (Flat)",
+      "overall_ll": 1.1719,
+      "delta_ll_vs_full": -0.0437,
+      "brier_score": 0.5793,
+      "top3_acc": 0.9391,
+      "stress_2022_all_ll": 1.2793,
+      "stress_2022_r1_5_ll": 1.5306,
+      "delta_2022_r1_5": -0.2371,
+      "stress_2026_all_ll": 1.0425,
+      "stress_2026_r1_5_ll": 0.867,
+      "delta_2026_r1_5": 0.0006
+    },
+    {
+      "task": "CP-R_main_win",
+      "ablation_variant": "w/o FP Practice Telemetry",
+      "overall_ll": 1.2085,
+      "delta_ll_vs_full": -0.0072,
+      "brier_score": 0.5937,
+      "top3_acc": 0.9304,
+      "stress_2022_all_ll": 1.3766,
+      "stress_2022_r1_5_ll": 1.8109,
+      "delta_2022_r1_5": 0.0432,
+      "stress_2026_all_ll": 1.0796,
+      "stress_2026_r1_5_ll": 0.9519,
+      "delta_2026_r1_5": 0.0855
+    },
+    {
+      "task": "CP-R_main_win",
+      "ablation_variant": "w/o Within-Session Relative Feats",
+      "overall_ll": 1.2022,
+      "delta_ll_vs_full": -0.0135,
+      "brier_score": 0.5883,
+      "top3_acc": 0.913,
+      "stress_2022_all_ll": 1.3933,
+      "stress_2022_r1_5_ll": 1.7255,
+      "delta_2022_r1_5": -0.0422,
+      "stress_2026_all_ll": 1.0933,
+      "stress_2026_r1_5_ll": 0.8599,
+      "delta_2026_r1_5": -0.0064
+    },
+    {
+      "task": "CP-Q_main_pole",
+      "ablation_variant": "Full System (Reference)",
+      "overall_ll": 1.679,
+      "delta_ll_vs_full": 0.0,
+      "brier_score": 0.7233,
+      "top3_acc": 0.8,
+      "stress_2022_all_ll": 1.8916,
+      "stress_2022_r1_5_ll": 2.1196,
+      "delta_2022_r1_5": 0.0,
+      "stress_2026_all_ll": 1.9876,
+      "stress_2026_r1_5_ll": 1.7223,
+      "delta_2026_r1_5": 0.0
+    },
+    {
+      "task": "CP-Q_main_pole",
+      "ablation_variant": "w/o Bayesian State-Space Ratings",
+      "overall_ll": 1.7232,
+      "delta_ll_vs_full": 0.0443,
+      "brier_score": 0.7449,
+      "top3_acc": 0.8,
+      "stress_2022_all_ll": 2.2655,
+      "stress_2022_r1_5_ll": 3.2296,
+      "delta_2022_r1_5": 1.1101,
+      "stress_2026_all_ll": 1.9005,
+      "stress_2026_r1_5_ll": 1.8456,
+      "delta_2026_r1_5": 0.1233
+    },
+    {
+      "task": "CP-Q_main_pole",
+      "ablation_variant": "w/o Regime-Reset Inflation (Flat)",
+      "overall_ll": 1.6903,
+      "delta_ll_vs_full": 0.0113,
+      "brier_score": 0.7257,
+      "top3_acc": 0.8,
+      "stress_2022_all_ll": 2.032,
+      "stress_2022_r1_5_ll": 2.452,
+      "delta_2022_r1_5": 0.3324,
+      "stress_2026_all_ll": 2.014,
+      "stress_2026_r1_5_ll": 1.9073,
+      "delta_2026_r1_5": 0.185
+    },
+    {
+      "task": "CP-Q_main_pole",
+      "ablation_variant": "w/o FP Practice Telemetry",
+      "overall_ll": 1.7849,
+      "delta_ll_vs_full": 0.106,
+      "brier_score": 0.7708,
+      "top3_acc": 0.7652,
+      "stress_2022_all_ll": 1.9208,
+      "stress_2022_r1_5_ll": 2.1256,
+      "delta_2022_r1_5": 0.0061,
+      "stress_2026_all_ll": 2.2,
+      "stress_2026_r1_5_ll": 2.2013,
+      "delta_2026_r1_5": 0.479
+    },
+    {
+      "task": "CP-Q_main_pole",
+      "ablation_variant": "w/o Within-Session Relative Feats",
+      "overall_ll": 1.688,
+      "delta_ll_vs_full": 0.009,
+      "brier_score": 0.7254,
+      "top3_acc": 0.7913,
+      "stress_2022_all_ll": 1.9641,
+      "stress_2022_r1_5_ll": 1.9792,
+      "delta_2022_r1_5": -0.1403,
+      "stress_2026_all_ll": 1.971,
+      "stress_2026_r1_5_ll": 1.85,
+      "delta_2026_r1_5": 0.1277
+    }
+  ]
+}

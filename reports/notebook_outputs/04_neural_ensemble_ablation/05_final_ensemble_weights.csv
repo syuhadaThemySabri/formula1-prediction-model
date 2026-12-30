@@ -1,0 +1,7 @@
+task,ensemble_temp,w_Heuristic,w_Plackett-Luce,w_Listwise-LGBM,w_Neural-SetRanker
+CP-0_main_pole,0.9759,0.2225,0.233,0.2914,0.2531
+CP-Q_main_pole,0.9994,0.301,0.2321,0.3276,0.1393
+CP-0_main_win,1.0526,0.4004,0.1996,0.1701,0.2299
+CP-R_main_win,0.9166,0.1777,0.3766,0.443,0.0027
+CP-S1_sprint_pole,0.846,0.4705,0.3051,0.2244,0.0
+CP-S2_sprint_win,0.7586,0.4473,0.1525,0.1527,0.2475

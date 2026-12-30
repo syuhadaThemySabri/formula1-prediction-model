@@ -91,9 +91,18 @@ def _augment_within_session_features(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def _make_listwise_objective(df: pd.DataFrame, target_col: str):
+def _make_listwise_objective(
+    df: pd.DataFrame,
+    target_col: str,
+    sample_weight_col: str | None = None,
+):
     """Build vectorized LightGBM custom objective (grad, hess) for session Softmax NLL."""
     y = pd.to_numeric(df[target_col], errors="coerce").fillna(0).to_numpy(dtype=np.float64)
+    sw = (
+        pd.to_numeric(df[sample_weight_col], errors="coerce").fillna(1.0).to_numpy(dtype=np.float64)
+        if sample_weight_col and sample_weight_col in df.columns
+        else np.ones(len(df), dtype=np.float64)
+    )
     gids = make_group_ids(df)
     codes, uniques = pd.factorize(gids, sort=False)
     n_g = len(uniques)
@@ -109,8 +118,8 @@ def _make_listwise_objective(df: pd.DataFrame, target_col: str):
         np.add.at(sum_g, codes, exp_s)
         p = exp_s / np.maximum(sum_g[codes], 1e-15)
 
-        grad = np.where(valid_row, p - y, 0.0)
-        hess = np.where(valid_row, np.maximum(p * (1.0 - p), 1e-6), 1e-6)
+        grad = np.where(valid_row, sw * (p - y), 0.0)
+        hess = np.where(valid_row, np.maximum(sw * p * (1.0 - p), 1e-6), 1e-6)
         return grad, hess
 
     return _objective
@@ -169,7 +178,8 @@ class ListwiseLightGBMModel:
         self.best_iteration_: int = 0
 
     def _prepare_matrix(self, df: pd.DataFrame, *, fit: bool) -> pd.DataFrame:
-        aug = _augment_within_session_features(df)
+        use_aug = getattr(self, "augment_relative_", True)
+        aug = _augment_within_session_features(df) if use_aug else df.copy()
         if fit:
             raw_cols = select_feature_columns(aug)
             # Keep all numeric/bool + categorical columns with at least 1 non-null value
@@ -216,15 +226,23 @@ class ListwiseLightGBMModel:
         train_df: pd.DataFrame,
         target_col: str,
         feature_cols: Sequence[str] | None = None,
+        *,
+        sample_weight_col: str | None = None,
+        augment_relative: bool = True,
     ) -> "ListwiseLightGBMModel":
         """Train Listwise Softmax LightGBM with chronological internal early stopping."""
+        self.augment_relative_ = bool(augment_relative)
         valid = train_df.loc[train_df[target_col].notna()].sort_values(
             ["season", "round", "driver"]
         ).reset_index(drop=True)
 
         if feature_cols is not None:
             # Restrict to allowed subset + metadata needed for grouping
-            meta = [c for c in ("season", "round", "driver", target_col) if c in valid.columns]
+            meta = [
+                c
+                for c in ("season", "round", "driver", target_col, sample_weight_col)
+                if c and c in valid.columns
+            ]
             keep = list(dict.fromkeys(meta + [c for c in feature_cols if c in valid.columns]))
             valid = valid[keep].copy()
 
@@ -278,7 +296,7 @@ class ListwiseLightGBMModel:
             dval = lgb.Dataset(X_va, label=y_va, reference=dtrain, categorical_feature=cat_cols, free_raw_data=False)
 
             params_es = dict(params)
-            params_es["objective"] = _make_listwise_objective(tr_df, target_col)
+            params_es["objective"] = _make_listwise_objective(tr_df, target_col, sample_weight_col)
             booster_es = lgb.train(
                 params_es,
                 dtrain,
@@ -295,7 +313,7 @@ class ListwiseLightGBMModel:
         # Final refit on 100% of strictly past training rounds using tuned best_iter!
         d_full = lgb.Dataset(X_all, label=y_all, categorical_feature=cat_cols, free_raw_data=False)
         params_full = dict(params)
-        params_full["objective"] = _make_listwise_objective(valid, target_col)
+        params_full["objective"] = _make_listwise_objective(valid, target_col, sample_weight_col)
         self.booster_ = lgb.train(
             params_full,
             d_full,

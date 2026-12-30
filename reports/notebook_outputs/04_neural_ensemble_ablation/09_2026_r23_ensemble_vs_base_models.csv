@@ -1,0 +1,23 @@
+driver,team_name,grid_position,Heuristic_%,PlackettLuce_%,ListwiseLGBM_%,SetRanker_%,Ensemble_%,target_main_win
+ANT,Mercedes,2.0,30.65,18.4,50.88,31.7,39.13,0
+VER,Red Bull Racing,4.0,10.56,45.93,18.93,23.09,27.81,1
+HAD,Red Bull Racing,1.0,36.52,5.76,18.06,14.77,15.41,0
+RUS,Mercedes,3.0,13.77,10.84,4.75,7.53,8.41,0
+NOR,McLaren,7.0,1.32,9.36,2.63,6.08,3.72,0
+PIA,McLaren,5.0,3.73,5.39,1.97,7.71,3.2,0
+HAM,Ferrari,6.0,2.31,1.81,0.54,2.7,1.0,0
+LEC,Ferrari,8.0,0.82,1.93,0.59,2.36,0.87,0
+GAS,Alpine,11.0,0.05,0.21,0.18,1.21,0.12,0
+LAW,Racing Bulls,10.0,0.09,0.13,0.14,0.59,0.1,0
+LIN,Racing Bulls,9.0,0.13,0.12,0.12,0.55,0.09,0
+HUL,Audi,12.0,0.03,0.04,0.1,0.37,0.04,0
+COL,Alpine,13.0,0.01,0.03,0.12,0.34,0.03,0
+BEA,Haas F1 Team,14.0,0.01,0.03,0.12,0.26,0.03,0
+BOR,Audi,16.0,0.0,0.01,0.11,0.24,0.02,0
+SAI,Williams,15.0,0.0,0.01,0.11,0.17,0.01,0
+ALB,Williams,17.0,0.0,0.0,0.1,0.11,0.01,0
+CAM,Haas F1 Team,18.0,0.0,0.0,0.1,0.09,0.0,0
+ALO,Aston Martin,19.0,0.0,0.0,0.12,0.07,0.0,0
+PER,Cadillac,22.0,0.0,0.0,0.12,0.04,0.0,0
+STR,Aston Martin,20.0,0.0,0.0,0.11,0.03,0.0,0
+BOT,Cadillac,21.0,0.0,0.0,0.1,0.03,0.0,0
