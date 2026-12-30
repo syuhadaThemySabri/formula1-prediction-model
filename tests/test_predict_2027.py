@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from f1_predictor.cli import main as short_cli_main, resolve_circuit_name, resolve_task_alias
 from f1_predictor.predict_2027 import (
     DEFAULT_BUNDLE_PATH,
     apply_what_if_overrides,
@@ -113,3 +114,23 @@ def test_cli_replay_entrypoint_end_to_end(tmp_path: Path) -> None:
     assert len(exported) == 1
     assert exported[0].figure_path.exists()
     assert exported[0].csv_path.exists()
+
+
+def test_short_cli_fuzzy_circuits_aliases_and_execution(tmp_path: Path) -> None:
+    """Verify ergonomic `f1` short CLI fuzzy circuit matching, aliases, and dispatch."""
+    assert resolve_circuit_name("australia") == "Australian Grand Prix"
+    assert resolve_circuit_name("melbourne") == "Australian Grand Prix"
+    assert resolve_circuit_name("monaco") == "Monaco Grand Prix"
+    assert resolve_circuit_name("monza") == "Italian Grand Prix"
+    assert resolve_circuit_name("bahrain") == "Bahrain Grand Prix"
+    with pytest.raises(ValueError):
+        resolve_circuit_name("nonexistent_track_xyz")
+
+    assert resolve_task_alias("win") == "CP-R_main_win"
+    assert resolve_task_alias("pole") == "CP-Q_main_pole"
+    assert resolve_task_alias("sp") == "CP-S1_sprint_pole"
+    assert resolve_task_alias("sw") == "CP-S2_sprint_win"
+
+    rc = short_cli_main(["replay", "2026", "1", "win", "-p", "RUS:+5", "-o", str(tmp_path)])
+    assert rc == 0
+    assert (tmp_path / "2026_R01_CP-R_main_win_whatif" / "prediction_card.png").exists()

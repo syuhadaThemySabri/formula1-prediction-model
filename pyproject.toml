@@ -9,6 +9,9 @@ description = "SOTA probabilistic prediction pipeline for F1 Pole Position, Spri
 readme = "README.md"
 requires-python = ">=3.11"
 
+[project.scripts]
+f1 = "f1_predictor.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

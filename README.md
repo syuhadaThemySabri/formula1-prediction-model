@@ -1,7 +1,7 @@
 # F1 Race & Pole Position Predictor (2027 Live System)
 
 [![Python 3.15](https://img.shields.io/badge/Python-3.15-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/pytest-55%2F55%20passing-16A34A)]()
+[![Tests](https://img.shields.io/badge/pytest-56%2F56%20passing-16A34A)]()
 [![Zero Leakage](https://img.shields.io/badge/Validation-Strict%20Causal%20Expanding%20Window-2563EB)]()
 [![Grid Support](https://img.shields.io/badge/2027%20Grid-22%20Cars%20%2F%2011%20Teams-DC2626)]()
 
@@ -67,20 +67,26 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --no-deps -e .
 ```
 
-### Menjalankan Prediksi Live 2027 & Skenario What-If
+### Menjalankan Prediksi Live 2027 & Skenario What-If (Short CLI `.\f1`)
 ```powershell
-# 1. Pre-Season / Round 1 2027 Forecast (22 mobil, Moderate Powertrain Reset, edit lineup di data/external/lineup_2027.csv)
-.\.venv\Scripts\python.exe -m f1_predictor.predict_2027 --mode pre-season-2027 --round 1 --event "Australian Grand Prix"
+# 1. Pre-Season / Round 1 2027 Forecast (22 mobil, Moderate Powertrain Reset; edit lineup di data/external/lineup_2027.csv)
+.\f1 pre 1
+.\f1 pre 6 monaco
 
 # 2. Operasional Mingguan Live 2027 (auto-ingest sesi terbaru -> update Bayesian -> auto-detect checkpoint -> ekspor PNG/MD/CSV/JSON)
-.\.venv\Scripts\python.exe -m f1_predictor.predict_2027 --mode live --season 2027 --round 1 --task auto
+.\f1 live 1
 
-# 3. Replay Seluruh 6 Checkpoint pada Sprint Weekend 2026 R02 (Chinese GP)
-.\.venv\Scripts\python.exe -m f1_predictor.predict_2027 --mode replay --season 2026 --round 2 --task all
+# 3. Replay Balapan / Seluruh 6 Checkpoint Sprint Weekend 2026 R02 (Chinese GP)
+.\f1 replay 2026 2
+.\f1 replay 2026 2 all
 
-# 4. Simulasi What-If: Penalti Grid Power Unit (+10) + Prakiraan Hujan
-.\.venv\Scripts\python.exe -m f1_predictor.predict_2027 --mode replay --season 2026 --round 1 --task CP-R_main_win --grid-penalty RUS:+10 --force-wet
+# 4. Simulasi What-If: Penalti Grid Power Unit (-p) + Prakiraan Hujan (-w)
+.\f1 replay 2026 1 -p RUS:+10 -w
+
+# 5. Lihat daftar kode sirkuit singkat yang tersedia
+.\f1 circuits
 ```
+*(Jika `.venv` sudah aktif, cukup ketik `f1 pre 1`, `f1 live 1`, dst. — atau versi panjang `python -m f1_predictor.predict_2027 ...` tetap didukung penuh.)*
 
 Setiap pemanggilan mengekspor paket lengkap ke `reports/predictions/<season>_R<round>_<task>/`:
 - `prediction_card.png` (Top-10 Contenders + Konsensus 4 Model + Local Exact TreeSHAP Waterfall)
@@ -113,7 +119,7 @@ Seluruh **5 notebook eksplorasi, validasi, eksperimen, & demo live** sudah **die
 .\.venv\Scripts\python.exe scripts/run_sprint3_backtest.py
 .\.venv\Scripts\python.exe -u scripts/run_sprint4_experiments.py
 
-# Jalankan seluruh 55 unit, anti-leakage, gradient-check, & integration tests
+# Jalankan seluruh 56 unit, anti-leakage, gradient-check, & integration tests
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
@@ -136,7 +142,7 @@ Seluruh **5 notebook eksplorasi, validasi, eksperimen, & demo live** sudah **die
 │   └── 01..05_*_report.md    # Laporan teknis lengkap setiap sprint
 ├── scripts/                  # Backfill, runner eksperimen Sprint 3/4, & notebook executor
 ├── src/f1_predictor/         # Kode produksi modular (data, features, models, evaluation, predict_2027, reporting)
-└── tests/                    # 55 automated unit, anti-leakage, gradient-check, & CLI tests
+└── tests/                    # 56 automated unit, anti-leakage, gradient-check, & CLI tests
 ```
 
 ## Status Roadmap
