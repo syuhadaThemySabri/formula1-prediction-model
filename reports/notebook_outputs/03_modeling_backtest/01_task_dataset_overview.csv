@@ -1,0 +1,7 @@
+task,total_rows,total_sessions,eval_oof_sessions,eval_seasons,raw_num_features,cat_features,lgbm_augmented_features,uniform_random_ll
+CP-0_main_pole,3103,153,115,2022–2026,50,3,59,3.0097
+CP-Q_main_pole,3103,153,115,2022–2026,52,3,63,3.0097
+CP-0_main_win,3103,153,115,2022–2026,50,3,59,3.0097
+CP-R_main_win,3103,153,115,2022–2026,59,3,72,3.0097
+CP-S1_sprint_pole,492,24,18,2024–2026,50,3,61,3.0204
+CP-S2_sprint_win,551,27,18,2024–2026,57,3,70,3.0159

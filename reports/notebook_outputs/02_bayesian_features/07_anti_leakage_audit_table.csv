@@ -1,0 +1,6 @@
+checkpoint,leaked_columns_found,leakage_status,max_sessions_completed,quali_sim_coverage_pct,split_parc_ferme_rows,rookie_fp1_missed_flags
+CP-0,0,PASS (ZERO LEAKAGE),0,0.0,0,0
+CP-S1,0,PASS (ZERO LEAKAGE),1,92.5,0,0
+CP-S2,0,PASS (ZERO LEAKAGE),2,98.7,0,0
+CP-Q,0,PASS (ZERO LEAKAGE),3,75.5,552,167
+CP-R,0,PASS (ZERO LEAKAGE),4,97.5,0,167

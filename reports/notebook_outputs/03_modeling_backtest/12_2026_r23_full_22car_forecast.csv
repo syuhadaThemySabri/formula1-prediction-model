@@ -1,0 +1,23 @@
+driver,team_name,grid_position,total_race_mu,q_gap_to_pole_pct,win_prob_pct,target_main_win
+VER,Red Bull Racing,4.0,1.457,0.248,56.86,1
+ANT,Mercedes,2.0,1.322,0.139,25.49,0
+HAD,Red Bull Racing,1.0,0.83,0.0,10.28,0
+RUS,Mercedes,3.0,1.072,0.243,2.75,0
+NOR,McLaren,7.0,1.088,0.42,1.79,0
+PIA,McLaren,5.0,0.919,0.317,1.31,0
+LEC,Ferrari,8.0,1.22,0.517,0.38,0
+HAM,Ferrari,6.0,1.05,0.32,0.35,0
+GAS,Alpine,11.0,0.001,1.445,0.1,0
+LAW,Racing Bulls,10.0,-0.012,1.307,0.07,0
+ALO,Aston Martin,19.0,-1.469,3.046,0.06,0
+STR,Aston Martin,20.0,-1.84,3.399,0.06,0
+PER,Cadillac,22.0,-1.678,3.619,0.06,0
+ALB,Williams,17.0,-0.829,2.556,0.05,0
+BOT,Cadillac,21.0,-2.358,3.448,0.05,0
+BOR,Audi,16.0,-0.229,1.81,0.05,0
+BEA,Haas F1 Team,14.0,-0.401,1.896,0.05,0
+COL,Alpine,13.0,-0.277,1.625,0.05,0
+HUL,Audi,12.0,-0.093,1.494,0.05,0
+CAM,Haas F1 Team,18.0,-0.861,2.98,0.05,0
+LIN,Racing Bulls,9.0,-0.223,0.902,0.05,0
+SAI,Williams,15.0,-0.664,2.198,0.05,0

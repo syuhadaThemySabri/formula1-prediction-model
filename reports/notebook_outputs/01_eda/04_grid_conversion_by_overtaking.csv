@@ -1,0 +1,25 @@
+overtaking_difficulty,grid_bucket,n_starts,win_rate_pct,podium_rate_pct
+high,P1 (Pole),29,65.5,93.1
+high,P2,29,17.2,65.5
+high,P3,29,13.8,44.8
+high,P4–P5,58,0.0,34.5
+high,P6–P10,145,0.7,4.8
+high,P11+,292,0.0,0.3
+low,P1 (Pole),58,56.9,84.5
+low,P2,58,20.7,69.0
+low,P3,58,8.6,50.0
+low,P4–P5,116,1.7,25.9
+low,P6–P10,289,1.0,5.5
+low,P11+,586,0.5,1.7
+medium,P1 (Pole),60,45.0,75.0
+medium,P2,60,31.7,73.3
+medium,P3,60,8.3,50.0
+medium,P4–P5,120,5.8,32.5
+medium,P6–P10,299,0.7,4.7
+medium,P11+,607,0.0,1.3
+very_high,P1 (Pole),6,83.3,83.3
+very_high,P2,6,0.0,83.3
+very_high,P3,6,16.7,100.0
+very_high,P4–P5,12,0.0,16.7
+very_high,P6–P10,30,0.0,0.0
+very_high,P11+,62,0.0,0.0

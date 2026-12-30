@@ -1,0 +1,9 @@
+season,coverage_tier,n_events_calendar,n_rounds_ingested,n_sprint_weekends,n_sessions,n_result_rows,n_laps,n_weather_rows,avg_grid_size,pk_duplicates
+2018,Warm-Start (Q/R),21,18,0,33,660,0,0,20.0,0
+2019,Warm-Start (Q/R),21,15,0,28,558,0,0,20.0,0
+2020,Warm-Start (Q/R),17,8,0,15,300,0,0,20.0,0
+2022,Full Telemetry (FP+Q+S+R),22,22,3,110,2200,59565,11285,20.0,0
+2023,Full Telemetry (FP+Q+S+R),22,22,6,110,2213,59059,11038,19.95,0
+2024,Full Telemetry (FP+Q+S+R),24,24,6,120,2397,64101,11456,19.96,0
+2025,Full Telemetry (FP+Q+S+R),24,24,6,120,2399,64953,11898,19.96,0
+2026,Full Telemetry (FP+Q+S+R),23,23,6,115,2529,68051,11415,22.0,0

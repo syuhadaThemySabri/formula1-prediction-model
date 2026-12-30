@@ -1,0 +1,7 @@
+checkpoint,file,rows,rounds,seasons,n_cols,pk_dupes,target_col,n_winners,avg_null_pct
+LATENT,latent_ratings.parquet,3165,156,2018–2026,21,0,-,,0.0
+CP-0,features_cp0_preweekend.parquet,3165,156,2018–2026,67,0,target_main_win,153.0,17.48
+CP-S1,features_cp_sprint_pole.parquet,492,24,2023–2026,64,0,target_sprint_pole,24.0,2.82
+CP-S2,features_cp_sprint_win.parquet,551,27,2022–2026,71,0,target_sprint_win,27.0,2.81
+CP-Q,features_cp_main_pole.parquet,3103,153,2018–2026,66,0,target_main_pole,153.0,7.72
+CP-R,features_cp_main_win.parquet,3103,153,2018–2026,73,0,target_main_win,153.0,3.98

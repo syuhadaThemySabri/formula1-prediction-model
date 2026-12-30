@@ -1,0 +1,4 @@
+model,pole_cp0_to_cpq_gain,win_cp0_to_cpr_gain
+Heuristic,0.0918,0.0722
+Plackett-Luce,0.0891,0.2923
+Listwise-LGBM,0.1114,0.4099

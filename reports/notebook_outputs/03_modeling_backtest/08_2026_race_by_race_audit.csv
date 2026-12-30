@@ -1,0 +1,24 @@
+round,event_name,winner,winner_team,winner_grid,winner_prob_pct,winner_pred_rank,pred_top1_driver,pred_top1_prob_pct,race_log_loss,status
+1,Australian Grand Prix,RUS,Mercedes,1,51.2,1,RUS,51.2,0.6702,Top-1 Hit
+2,Chinese Grand Prix,ANT,Mercedes,1,41.8,1,ANT,41.8,0.873,Top-1 Hit
+3,Japanese Grand Prix,ANT,Mercedes,1,75.6,1,ANT,75.6,0.2801,Top-1 Hit
+4,Miami Grand Prix,ANT,Mercedes,1,60.1,1,ANT,60.1,0.5087,Top-1 Hit
+5,Canadian Grand Prix,ANT,Mercedes,2,13.5,3,RUS,57.6,1.9999,Top-3 Hit
+6,Monaco Grand Prix,ANT,Mercedes,1,60.8,1,ANT,60.8,0.4981,Top-1 Hit
+7,Barcelona Grand Prix,HAM,Ferrari,2,36.4,2,RUS,40.6,1.0115,Top-3 Hit
+8,Austrian Grand Prix,RUS,Mercedes,1,45.8,1,RUS,45.8,0.7807,Top-1 Hit
+9,British Grand Prix,LEC,Ferrari,2,14.9,2,ANT,70.7,1.9039,Top-3 Hit
+10,Belgian Grand Prix,ANT,Mercedes,1,57.8,1,ANT,57.8,0.5482,Top-1 Hit
+11,Hungarian Grand Prix,NOR,McLaren,1,37.8,1,NOR,37.8,0.9721,Top-1 Hit
+12,Dutch Grand Prix,NOR,McLaren,1,40.5,1,NOR,40.5,0.9045,Top-1 Hit
+13,Italian Grand Prix,ANT,Mercedes,19,5.6,6,RUS,42.0,2.8905,Miss / Upset
+14,Spanish Grand Prix,ANT,Mercedes,2,47.7,1,ANT,47.7,0.7395,Top-1 Hit
+15,Azerbaijan Grand Prix,RUS,Mercedes,1,63.3,1,RUS,63.3,0.4569,Top-1 Hit
+16,Bahrain Grand Prix,VER,Red Bull Racing,1,57.7,1,VER,57.7,0.5495,Top-1 Hit
+17,Singapore Grand Prix,VER,Red Bull Racing,1,61.8,1,VER,61.8,0.4814,Top-1 Hit
+18,United States Grand Prix,ANT,Mercedes,1,62.6,1,ANT,62.6,0.4687,Top-1 Hit
+19,Mexico City Grand Prix,VER,Red Bull Racing,5,9.1,3,HAM,57.9,2.3924,Top-3 Hit
+20,São Paulo Grand Prix,NOR,McLaren,1,20.3,2,RUS,34.5,1.5938,Top-3 Hit
+21,Las Vegas Grand Prix,VER,Red Bull Racing,1,37.3,1,VER,37.3,0.9853,Top-1 Hit
+22,Qatar Grand Prix,ANT,Mercedes,2,36.8,2,RUS,42.5,0.9996,Top-3 Hit
+23,Abu Dhabi Grand Prix,VER,Red Bull Racing,4,18.9,2,ANT,50.9,1.6646,Top-3 Hit

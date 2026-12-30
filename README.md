@@ -24,8 +24,8 @@ Sistem prediksi probabilistik **end-to-end** untuk Formula 1 musim **2027** berb
 │   └── processed/           # Feature store Gold per checkpoint (diabaikan git)
 ├── docs/                    # Studi dampak regulasi FIA 2027
 ├── models/                  # Artefak model terlatih (diabaikan git)
-├── notebooks/               # Notebook EDA & audit data
-├── reports/                 # Laporan audit, evaluasi, dan visualisasi (figures/)
+├── notebooks/               # Notebook EDA, Bayesian validation, & modeling (tereksekusi penuh)
+├── reports/                 # Laporan audit, evaluasi, figures/, & notebook_outputs/ (grafik + tabel CSV)
 ├── src/f1_predictor/        # Kode modular (data, features, models, evaluation)
 └── tests/                   # Unit & integration tests (pytest)
 ```
@@ -61,6 +61,9 @@ python -m venv .venv
 ```powershell
 # Expanding-window backtest 2022-2026 (4 target × checkpoint), kalibrasi, SHAP, & ekspor model
 .\.venv\Scripts\python.exe scripts/run_sprint3_backtest.py
+
+# Menjalankan ulang seluruh notebook secara end-to-end (ekspor grafik PNG + tabel CSV ke reports/notebook_outputs/)
+.\.venv\Scripts\python.exe scripts/execute_notebook.py notebooks/01_eda_data_audit.ipynb notebooks/02_bayesian_ratings_validation.ipynb notebooks/03_modeling_backtest_shap.ipynb
 ```
 
 ## Menjalankan Unit & Integration Tests
