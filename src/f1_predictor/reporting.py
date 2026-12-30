@@ -327,14 +327,26 @@ def generate_prediction_pdf_report(
     shap_by_driver: Mapping[str, pd.Series],
     metadata: Mapping[str, object],
     output_path: Path,
+    *,
+    strategy_forecast: object | None = None,
+    quali_summary: object | None = None,
 ) -> Path:
-    """Generate a complete 3-page A4 vector editorial PDF report (antislop Mode 1 compliant).
-
-    Page 1: Race Briefing Header, Real KPI Strip, Executive Analysis & Top-10 Forecast Chart.
-    Page 2: Full 20-22 Car Probability Table, Cross-Model Consensus Analysis & Ensemble Weights.
-    Page 3: Side-by-Side Exact TreeSHAP (#1 vs #2) with Formal Parameter Names & Full Glossary.
-    """
+    """Generate a print-grade editorial A4 PDF dossier (HTML5+SVG -> Edge/Chrome, Matplotlib fallback)."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        from f1_predictor.pdf_report import render_editorial_pdf_dossier
+
+        return render_editorial_pdf_dossier(
+            predictions=pred_df,
+            shap_by_driver=shap_by_driver,
+            metadata=metadata,
+            output_pdf_path=output_path,
+            strategy_forecast=strategy_forecast,  # type: ignore[arg-type]
+            quali_summary=quali_summary,  # type: ignore[arg-type]
+        )
+    except Exception:
+        pass
+
     summary_p1, consensus_p2, shap_p3 = _compose_executive_analysis(pred_df, shap_by_driver, metadata)
 
     season = int(metadata.get("season", 2027))
@@ -660,27 +672,45 @@ def build_markdown_briefing(
     pred_df: pd.DataFrame,
     shap_by_driver: Mapping[str, pd.Series],
     metadata: Mapping[str, object],
+    *,
+    strategy_forecast: object | None = None,
+    quali_summary: object | None = None,
 ) -> str:
-    """Build a crisp antislop Markdown race-weekend prediction briefing with formal parameter names."""
-    summary_p1, consensus_p2, shap_p3 = _compose_executive_analysis(pred_df, shap_by_driver, metadata)
+    """Build a natural Indonesian motorsport Markdown briefing with formal parameter names."""
+    from f1_predictor.pdf_report import (
+        _compose_divergence_note,
+        _compose_editorial_lead,
+        _compose_shap_commentary,
+        _compose_strategy_commentary,
+        driver_display_name,
+    )
+
+    lead_p1, lead_p2 = _compose_editorial_lead(
+        pred_df, metadata, strategy_forecast=strategy_forecast, quali_summary=quali_summary  # type: ignore[arg-type]
+    )
+    consensus_note = _compose_divergence_note(pred_df)
+    shap_note = _compose_shap_commentary(pred_df, shap_by_driver)
+
     lines = [
         f"# Laporan Prediksi F1: {metadata.get('season')} Round {metadata.get('round')} ({metadata.get('event_name')})",
         "",
-        f"- **Checkpoint / Target:** `{metadata.get('task_name')}` ({metadata.get('checkpoint')}: {metadata.get('target_label')})",
-        f"- **Model Promosi:** `{metadata.get('promoted_model')}` ({metadata.get('n_drivers')} mobil pada grid)",
+        f"- **Sesi / Target:** `{metadata.get('task_name')}` ({metadata.get('checkpoint')}: {metadata.get('target_label')})",
+        f"- **Model Aktif:** `{metadata.get('promoted_model')}` ({metadata.get('n_drivers')} mobil pada grid)",
         f"- **Format Akhir Pekan:** `{metadata.get('event_format', 'conventional')}` | **Skenario:** `{metadata.get('scenario', 'Baseline (Actual/Forecast)')}`",
         f"- **Verifikasi Jumlah Probabilitas:** `{pred_df['ensemble_prob'].sum()*100:.2f}%` | **Total Peluang Top-3:** `{pred_df['ensemble_prob'].head(3).sum()*100:.1f}%`",
         "",
         "## Ringkasan Analisis",
         "",
-        summary_p1,
+        lead_p1,
         "",
-        consensus_p2,
+        lead_p2,
+        "",
+        consensus_note,
         "",
         "## 10 Kandidat Teratas",
         "",
-        "| Rank | Driver | Team | Grid | Ensemble % | Fair Odds | Heuristic % | Plackett-Luce % | Listwise-LGBM % | SetRanker % |",
-        "| :---: | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "| Rank | Pembalap | Konstruktor | Grid | Ensemble % | Fair Odds | Heuristic % | Plackett-Luce % | Listwise-LGBM % | SetRanker % |",
+        "| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
     for rank, (_, r) in enumerate(pred_df.head(10).iterrows(), start=1):
         grid_str = _grid_str_for_row(r)
@@ -690,11 +720,49 @@ def build_markdown_briefing(
         pl_s = f"{float(r['prob_plackett_luce'])*100:.1f}%" if pd.notna(r.get("prob_plackett_luce")) else "-"
         lg_s = f"{float(r['prob_listwise_lgbm'])*100:.1f}%" if pd.notna(r.get("prob_listwise_lgbm")) else "-"
         sr_s = f"{float(r['prob_set_ranker'])*100:.1f}%" if pd.notna(r.get("prob_set_ranker")) else "-"
+        d_disp = f"{driver_display_name(str(r['driver']))} ({r['driver']})"
         lines.append(
-            f"| {rank} | {r['driver']} | {r['team_name']} | {grid_str} | {p_ens*100:.1f}% | {odds} | {h_s} | {pl_s} | {lg_s} | {sr_s} |"
+            f"| {rank} | {d_disp} | {r['team_name']} | {grid_str} | {p_ens*100:.1f}% | {odds} | {h_s} | {pl_s} | {lg_s} | {sr_s} |"
         )
 
-    lines.extend(["", "## Faktor Penentu Exact TreeSHAP (Top-3 Kandidat)", "", shap_p3, ""])
+    if strategy_forecast is not None and not getattr(strategy_forecast, "circuit_strategies", pd.DataFrame()).empty:
+        ph = strategy_forecast.physics  # type: ignore[attr-defined]
+        lines.extend(
+            [
+                "",
+                "## Strategi Pit Stop & Proyeksi Race Pace",
+                "",
+                _compose_strategy_commentary(strategy_forecast),  # type: ignore[arg-type]
+                "",
+                f"- **Jarak Lomba:** {ph.race_laps} lap ({ph.lap_length_km:.3f} km) | **Pit Loss:** {ph.pit_lane_loss_sec:.1f} dtk (SC: {ph.sc_pit_lane_loss_sec:.1f} dtk) | **Potensi SC/VSC:** {ph.sc_vsc_race_prob * 100:.0f}%",
+                "",
+                "| Peringkat | Strategi | Pit Window | Selisih Waktu | Penghematan SC |",
+                "| :---: | :--- | :--- | :---: | :---: |",
+            ]
+        )
+        for _, st_r in strategy_forecast.circuit_strategies.head(4).iterrows():  # type: ignore[attr-defined]
+            d_s = "Acuan" if float(st_r["delta_to_best_sec"]) == 0.0 else f"+{float(st_r['delta_to_best_sec']):.1f} dtk"
+            lines.append(
+                f"| {int(st_r['rank'])} | {st_r['strategy_name']} | {st_r['pit_window']} | {d_s} | {float(st_r['sc_saving_sec']):.1f} dtk |"
+            )
+
+    if quali_summary is not None and not getattr(quali_summary, "predictions", pd.DataFrame()).empty:
+        q_df = quali_summary.predictions.head(5)  # type: ignore[attr-defined]
+        lines.extend(
+            [
+                "",
+                "## Proyeksi Waktu Lap Kualifikasi (Top-5)",
+                "",
+                "| Pos | Pembalap | Konstruktor | Estimasi Lap | Rentang P10-P90 | Gap |",
+                "| :---: | :--- | :--- | :---: | :---: | :---: |",
+            ]
+        )
+        for _, qr in q_df.iterrows():
+            lines.append(
+                f"| {int(qr['pred_quali_rank'])} | {driver_display_name(str(qr['driver']))} ({qr['driver']}) | {qr['team_name']} | {qr['pred_quali_formatted']} | {qr['pred_quali_range']} | +{float(qr['pred_gap_to_pole_sec']):.3f}s |"
+            )
+
+    lines.extend(["", "## Faktor Penentu Kinerja (Top-3 Kandidat)", "", shap_note, ""])
     used_feats: list[str] = []
     for rank, (_, r) in enumerate(pred_df.head(3).iterrows(), start=1):
         drv = str(r["driver"])
@@ -708,7 +776,7 @@ def build_markdown_briefing(
             pos_str = ", ".join(f"{format_feature_label(str(k))} (+{v:.2f})" for k, v in top3_pos.items()) or "tidak ada"
             neg_str = ", ".join(f"{format_feature_label(str(k))} ({v:.2f})" for k, v in top2_neg.items()) or "tidak ada"
             lines.append(
-                f"{rank}. {drv} ({r['team_name']}, {r['ensemble_prob']*100:.1f}%). Pendorong: {pos_str}. Penahan: {neg_str}."
+                f"{rank}. {driver_display_name(drv)} ({drv}, {r['team_name']}, {r['ensemble_prob']*100:.1f}%). Pendorong: {pos_str}. Penahan: {neg_str}."
             )
 
     footnote = build_glossary_footnote(used_feats, max_items=8)
@@ -724,8 +792,11 @@ def export_prediction_card(
     shap_by_driver: Mapping[str, pd.Series],
     metadata: Mapping[str, object],
     output_dir: Path,
+    *,
+    strategy_forecast: object | None = None,
+    quali_summary: object | None = None,
 ) -> PredictionExportPaths:
-    """Write CSV, JSON, Markdown briefing, PNG prediction card, and 3-page PDF report."""
+    """Write CSV, JSON, Markdown briefing, PNG prediction card, and editorial PDF dossier."""
     output_dir.mkdir(parents=True, exist_ok=True)
     csv_path = output_dir / "predictions.csv"
     json_path = output_dir / "predictions.json"
@@ -742,7 +813,7 @@ def export_prediction_card(
 
     title = f"{metadata.get('season')} R{int(metadata.get('round', 0)):02d} {metadata.get('event_name')}: {metadata.get('target_label')} ({metadata.get('checkpoint')})"
     subtitle = (
-        f"Model Promosi: {metadata.get('promoted_model')} | Grid: {metadata.get('n_drivers')} mobil | "
+        f"Model Aktif: {metadata.get('promoted_model')} | Grid: {metadata.get('n_drivers')} mobil | "
         f"Skenario: {metadata.get('scenario', 'Baseline')}"
     )
     render_prediction_card_figure(
@@ -750,13 +821,24 @@ def export_prediction_card(
     )
 
     generate_prediction_pdf_report(
-        pred_df, shap_by_driver, metadata, output_path=pdf_path
+        pred_df,
+        shap_by_driver,
+        metadata,
+        output_path=pdf_path,
+        strategy_forecast=strategy_forecast,
+        quali_summary=quali_summary,
     )
 
-    md_text = build_markdown_briefing(pred_df, shap_by_driver, metadata)
+    md_text = build_markdown_briefing(
+        pred_df,
+        shap_by_driver,
+        metadata,
+        strategy_forecast=strategy_forecast,
+        quali_summary=quali_summary,
+    )
     md_path.write_text(md_text, encoding="utf-8")
 
-    payload = {
+    payload: dict[str, object] = {
         "metadata": dict(metadata),
         "predictions": export_df.to_dict(orient="records"),
         "top3_shap": {
@@ -768,6 +850,12 @@ def export_prediction_card(
             if drv in set(pred_df["driver"].head(3))
         },
     }
+    if strategy_forecast is not None and not getattr(strategy_forecast, "circuit_strategies", pd.DataFrame()).empty:
+        payload["strategy_top_plans"] = strategy_forecast.circuit_strategies.head(5).to_dict(orient="records")  # type: ignore[attr-defined]
+        payload["driver_strategies"] = strategy_forecast.driver_strategies.to_dict(orient="records")  # type: ignore[attr-defined]
+    if quali_summary is not None and not getattr(quali_summary, "predictions", pd.DataFrame()).empty:
+        payload["quali_lap_time_predictions"] = quali_summary.predictions.to_dict(orient="records")  # type: ignore[attr-defined]
+
     json_path.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
 
     return PredictionExportPaths(

@@ -121,7 +121,16 @@ def _build_parser() -> argparse.ArgumentParser:
     p_rep.add_argument("-w", "--wet", action="store_true", help="Simulate wet weather")
     p_rep.add_argument("-o", "--out", type=Path, default=None, help="Custom output directory")
 
-    # 4. circuits
+    # 5. strategy <season> <round> [circuit]
+    p_str = sub.add_parser("strategy", help="Pit stop strategy, tyre stints, race pace & quali lap-time briefing")
+    p_str.add_argument("season", type=int, help="Season year (e.g. 2026 or 2027)")
+    p_str.add_argument("round", type=int, help="Round number (e.g. 1 or 2)")
+    p_str.add_argument("circuit", type=str, nargs="?", default="australia", help="Circuit key for pre-season 2027 rounds")
+    p_str.add_argument("-p", "--penalty", nargs="*", default=None, help="Grid penalties, e.g. RUS:+10")
+    p_str.add_argument("-w", "--wet", action="store_true", help="Simulate wet race strategy")
+    p_str.add_argument("-o", "--out", type=Path, default=None, help="Custom output directory")
+
+    # 6. circuits
     sub.add_parser("circuits", help="List available short circuit keys for `f1 pre`")
 
     return parser
@@ -185,6 +194,21 @@ def main(argv: Sequence[str] | None = None) -> int:
             "--season", str(args.season),
             "--round", str(args.round),
             "--task", resolve_task_alias(args.task),
+        ]
+        if args.penalty:
+            forward.extend(["--grid-penalty", *args.penalty])
+        if args.wet:
+            forward.append("--force-wet")
+        if args.out is not None:
+            forward.extend(["--output-dir", str(args.out)])
+
+    elif args.cmd == "strategy":
+        event_name = resolve_circuit_name(args.circuit)
+        forward = [
+            "--mode", "strategy",
+            "--season", str(args.season),
+            "--round", str(args.round),
+            "--event", event_name,
         ]
         if args.penalty:
             forward.extend(["--grid-penalty", *args.penalty])

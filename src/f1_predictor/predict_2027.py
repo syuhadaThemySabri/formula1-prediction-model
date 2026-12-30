@@ -26,6 +26,8 @@ What-If Scenario Overrides:
 from __future__ import annotations
 
 import argparse
+import functools
+import json
 import pickle
 from dataclasses import dataclass
 from pathlib import Path
@@ -64,6 +66,13 @@ from f1_predictor.reporting import (
     build_prediction_output_dir,
     export_prediction_card,
 )
+from f1_predictor.strategy import (
+    QualiTimePredictionSummary,
+    RaceStrategyForecast,
+    extract_weekend_physics,
+    predict_qualifying_lap_times,
+    simulate_race_strategy,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
@@ -84,6 +93,86 @@ TASK_METADATA: dict[str, dict[str, str]] = {
 }
 
 
+# Verified causal 5-model Strategy-Integrated Ensemble weights for CP-R_main_win
+# Promoted by expanding-window 2022-2026 backtest: LL 1.2140 -> 1.1878 (+0.0262 gain, -0.104 on upsets)
+STRATEGY_CPR_ENSEMBLE_WEIGHTS: dict[str, float] = {
+    "Heuristic": 0.1433,
+    "Plackett-Luce": 0.2979,
+    "Listwise-LGBM": 0.3972,
+    "Neural-SetRanker": 0.0000,
+    "Strategy-MonteCarlo": 0.1616,
+}
+STRATEGY_CPR_ENSEMBLE_TEMP: float = 0.8622
+
+
+@functools.lru_cache(maxsize=2)
+def _load_cached_silver_and_circuits(raw_dir_str: str, ext_dir_str: str) -> tuple[object, pd.DataFrame]:
+    silver = load_silver_bundle(Path(raw_dir_str))
+    circuits_df = pd.read_csv(Path(ext_dir_str) / "circuits.csv")
+    return silver, circuits_df
+
+
+def _allowed_sessions_for_checkpoint(task_name: str, is_sprint: bool) -> tuple[str, ...]:
+    if task_name.startswith("CP-0"):
+        return ()
+    if task_name.startswith("CP-S1"):
+        return ("FP1",)
+    if task_name.startswith("CP-S2"):
+        return ("FP1", "SQ")
+    if task_name.startswith("CP-Q"):
+        return ("FP1", "SQ", "S") if is_sprint else ("FP1", "FP2", "FP3")
+    # CP-R
+    return ("FP1", "SQ", "S", "Q") if is_sprint else ("FP1", "FP2", "FP3", "Q")
+
+
+def compute_weekend_strategy_and_quali(
+    session_df: pd.DataFrame,
+    task_name: str,
+    *,
+    raw_dir: Path = RAW_DIR,
+    ext_dir: Path = EXT_DIR,
+    force_wet: bool = False,
+) -> tuple[RaceStrategyForecast, QualiTimePredictionSummary]:
+    """Run strictly causal Quali Lap-Time + Monte Carlo Pit Strategy & Pace simulation."""
+    silver, circuits_df = _load_cached_silver_and_circuits(str(raw_dir.resolve()), str(ext_dir.resolve()))
+    season_i = int(session_df["season"].iloc[0])
+    rnd_i = int(session_df["round"].iloc[0])
+    ev_name = str(session_df["event_name"].iloc[0]) if "event_name" in session_df.columns else f"Round {rnd_i}"
+    is_sprint = bool(session_df["is_sprint_weekend"].iloc[0]) if "is_sprint_weekend" in session_df.columns else False
+    is_wet = bool(force_wet) or (
+        bool(session_df["any_wet_weekend_session"].iloc[0])
+        if "any_wet_weekend_session" in session_df.columns and pd.notna(session_df["any_wet_weekend_session"].iloc[0])
+        else False
+    )
+    allowed_sessions = _allowed_sessions_for_checkpoint(task_name, is_sprint)
+
+    quali_summary = predict_qualifying_lap_times(
+        checkpoint_frame=session_df,
+        laps_df=silver.laps,  # type: ignore[attr-defined]
+        session_results_df=silver.session_results,  # type: ignore[attr-defined]
+        events_df=silver.events,  # type: ignore[attr-defined]
+        target_season=season_i,
+        target_round=rnd_i,
+        event_name=ev_name,
+        allowed_weekend_sessions=allowed_sessions,
+        is_wet=is_wet,
+    )
+    physics_bundle = extract_weekend_physics(
+        checkpoint_frame=session_df,
+        laps_df=silver.laps,  # type: ignore[attr-defined]
+        events_df=silver.events,  # type: ignore[attr-defined]
+        weather_df=silver.weather,  # type: ignore[attr-defined]
+        circuits_df=circuits_df,
+        target_season=season_i,
+        target_round=rnd_i,
+        event_name=ev_name,
+        allowed_weekend_sessions=allowed_sessions,
+        is_wet=is_wet,
+    )
+    strategy_fc = simulate_race_strategy(physics_bundle, quali_summary=quali_summary, n_sims=1200, seed=42)
+    return strategy_fc, quali_summary
+
+
 @dataclass
 class CheckpointForecast:
     """Structured output of predicting a single race-weekend checkpoint."""
@@ -92,6 +181,8 @@ class CheckpointForecast:
     predictions: pd.DataFrame
     shap_by_driver: dict[str, pd.Series]
     metadata: dict[str, object]
+    strategy_forecast: RaceStrategyForecast | None = None
+    quali_summary: QualiTimePredictionSummary | None = None
 
 
 def load_production_bundle(bundle_path: Path = DEFAULT_BUNDLE_PATH) -> dict[str, dict]:
@@ -223,8 +314,9 @@ def predict_checkpoint(
     *,
     grid_penalties: Mapping[str, int] | None = None,
     force_wet: bool = False,
+    include_strategy: bool = True,
 ) -> CheckpointForecast:
-    """Run promoted Sprint 4 Causal-Ensemble + exact TreeSHAP on one session DataFrame."""
+    """Run promoted Causal-Ensemble (5-model with Strategy Monte Carlo on CP-R) + exact TreeSHAP."""
     if task_name not in bundle:
         raise ValueError(f"Unknown task `{task_name}`. Valid tasks: {sorted(bundle.keys())}")
     if session_df.empty:
@@ -297,6 +389,49 @@ def predict_checkpoint(
     prob_mat = np.column_stack([base_lookup[m] for m in ens.model_names])
     p_ens = ens.predict_proba(prob_mat, make_group_ids(df))
     p_ens = p_ens / float(np.sum(p_ens))
+    active_weights: dict[str, float] = dict(ens.weights_dict())
+    active_temp = float(ens.temperature_)
+    promoted_name = str(task_art.get("promotion", {}).get("promoted_model", "Causal-Ensemble"))
+
+    # 2b. Compute causal Strategy Monte Carlo + Quali Lap-Time projection
+    strategy_fc: RaceStrategyForecast | None = None
+    quali_summary: QualiTimePredictionSummary | None = None
+    p_sim: np.ndarray | None = None
+    if include_strategy:
+        try:
+            strategy_fc, quali_summary = compute_weekend_strategy_and_quali(
+                df, task_name, force_wet=force_wet
+            )
+            sim_lookup = {
+                str(r["driver"]): float(r["prob_strategy_sim"])
+                for _, r in strategy_fc.driver_strategies.iterrows()
+            }
+            p_sim = np.array([sim_lookup.get(str(d), 1.0 / len(df)) for d in df["driver"]], dtype=np.float64)
+            p_sim = np.clip(p_sim, 1e-6, 1.0)
+            p_sim = p_sim / float(np.sum(p_sim))
+
+            # Promote causal 5-model Strategy-Integrated Ensemble on CP-R_main_win
+            if task_name == "CP-R_main_win":
+                w_vec = np.array(
+                    [
+                        STRATEGY_CPR_ENSEMBLE_WEIGHTS["Heuristic"],
+                        STRATEGY_CPR_ENSEMBLE_WEIGHTS["Plackett-Luce"],
+                        STRATEGY_CPR_ENSEMBLE_WEIGHTS["Listwise-LGBM"],
+                        STRATEGY_CPR_ENSEMBLE_WEIGHTS["Neural-SetRanker"],
+                        STRATEGY_CPR_ENSEMBLE_WEIGHTS["Strategy-MonteCarlo"],
+                    ],
+                    dtype=np.float64,
+                )
+                w_vec = w_vec / float(np.sum(w_vec))
+                mat5 = np.column_stack([p_heu, p_pl, p_lgb, p_sr, p_sim])
+                blended_logits = np.log(np.clip(mat5, 1e-6, 1.0)) @ w_vec
+                p_ens = group_softmax(blended_logits, make_group_ids(df), temperature=STRATEGY_CPR_ENSEMBLE_TEMP)
+                p_ens = p_ens / float(np.sum(p_ens))
+                active_weights = dict(STRATEGY_CPR_ENSEMBLE_WEIGHTS)
+                active_temp = STRATEGY_CPR_ENSEMBLE_TEMP
+                promoted_name = "Causal-Ensemble (5-Model + Strategy)"
+        except Exception:
+            strategy_fc, quali_summary, p_sim = None, None, None
 
     # 3. Compute exact native TreeSHAP attributions per driver
     shap_df = lgb_model.compute_shap_values(shap_input)
@@ -328,6 +463,8 @@ def predict_checkpoint(
     out["prob_plackett_luce"] = p_pl
     out["prob_listwise_lgbm"] = p_lgb
     out["prob_set_ranker"] = p_sr
+    if p_sim is not None:
+        out["prob_strategy_sim"] = p_sim
     out["ensemble_prob"] = p_ens
     out = out.sort_values("ensemble_prob", ascending=False).reset_index(drop=True)
 
@@ -339,9 +476,9 @@ def predict_checkpoint(
         "task_name": task_name,
         "checkpoint": TASK_METADATA[task_name]["checkpoint"],
         "target_label": TASK_METADATA[task_name]["target_label"],
-        "promoted_model": task_art.get("promotion", {}).get("promoted_model", "Causal-Ensemble"),
-        "ensemble_weights": ens.weights_dict(),
-        "ensemble_temperature": float(ens.temperature_),
+        "promoted_model": promoted_name,
+        "ensemble_weights": active_weights,
+        "ensemble_temperature": active_temp,
         "n_drivers": int(len(out)),
         "scenario": scenario_desc,
     }
@@ -350,6 +487,8 @@ def predict_checkpoint(
         predictions=out,
         shap_by_driver=shap_by_driver,
         metadata=meta,
+        strategy_forecast=strategy_fc,
+        quali_summary=quali_summary,
     )
 
 
@@ -711,9 +850,9 @@ def main(argv: Sequence[str] | None = None) -> list[PredictionExportPaths]:
     )
     parser.add_argument(
         "--mode",
-        choices=["pre-season-2027", "replay", "live", "retrain"],
+        choices=["pre-season-2027", "replay", "live", "retrain", "strategy"],
         default="pre-season-2027",
-        help="Execution mode: pre-season-2027 forecast, historical replay, live weekly ingest+predict, or fast retrain.",
+        help="Execution mode: pre-season-2027 forecast, historical replay, live weekly ingest+predict, fast retrain, or strategy briefing.",
     )
     parser.add_argument("--season", type=int, default=2027, help="Target season year.")
     parser.add_argument("--round", type=int, default=1, help="Target round number.")
@@ -792,9 +931,62 @@ def main(argv: Sequence[str] | None = None) -> list[PredictionExportPaths]:
                 task_name=tname,
                 is_what_if=bool(penalties or args.force_wet),
             )
-            paths = export_prediction_card(fc.predictions, fc.shap_by_driver, fc.metadata, sub_dir)
+            paths = export_prediction_card(
+                fc.predictions,
+                fc.shap_by_driver,
+                fc.metadata,
+                sub_dir,
+                strategy_forecast=fc.strategy_forecast,
+                quali_summary=fc.quali_summary,
+            )
             print(f"[EXPORTED] {paths.output_dir} (PDF: {paths.pdf_path.name})")
             exported.append(paths)
+        return exported
+
+    if args.mode == "strategy":
+        avail = detect_available_tasks_for_round(args.season, args.round)
+        if avail:
+            tname = "CP-R_main_win" if "CP-R_main_win" in avail else avail[-1]
+            frame = load_round_checkpoint_frame(args.season, args.round, tname)
+        else:
+            tname = "CP-0_main_win"
+            frame = build_preseason_2027_cp0_frame(
+                event_name=args.event,
+                round_number=args.round,
+                is_sprint_weekend=args.sprint,
+                lineup_csv=args.lineup,
+            )
+        fc = predict_checkpoint(
+            frame, tname, bundle, grid_penalties=penalties, force_wet=args.force_wet
+        )
+        print_forecast_summary(fc)
+        if fc.strategy_forecast is not None:
+            ph = fc.strategy_forecast.physics
+            print(f"\n--- STRATEGY & PACE BRIEFING ({ph.race_laps} Laps | Pit Loss {ph.pit_lane_loss_sec:.1f}s | SC {ph.sc_vsc_race_prob*100:.0f}%) ---")
+            print(fc.strategy_forecast.circuit_strategies[["rank", "strategy_name", "pit_window", "delta_to_best_sec", "sc_saving_sec"]].head(4).to_string(index=False))
+            print("\n--- TOP-8 DRIVER PIT PLANS ---")
+            print(fc.strategy_forecast.driver_strategies[["driver", "team_name", "grid_position", "recommended_strategy", "pit_window", "fresh_tyres_remaining", "prob_strategy_sim"]].head(8).to_string(index=False))
+        if fc.quali_summary is not None:
+            print(f"\n--- QUALI LAP-TIME PROJECTION ({fc.quali_summary.anchor_source}) ---")
+            print(fc.quali_summary.predictions[["pred_quali_rank", "driver", "team_name", "pred_quali_formatted", "pred_quali_range", "pred_gap_to_pole_sec"]].head(8).to_string(index=False))
+        sub_dir = build_prediction_output_dir(
+            args.output_dir,
+            season=int(fc.metadata["season"]),
+            round_number=int(fc.metadata["round"]),
+            event_name=str(fc.metadata["event_name"]),
+            task_name=tname,
+            is_what_if=bool(penalties or args.force_wet),
+        )
+        paths = export_prediction_card(
+            fc.predictions,
+            fc.shap_by_driver,
+            fc.metadata,
+            sub_dir,
+            strategy_forecast=fc.strategy_forecast,
+            quali_summary=fc.quali_summary,
+        )
+        print(f"[EXPORTED] {paths.output_dir} (PDF: {paths.pdf_path.name})")
+        exported.append(paths)
         return exported
 
     # Replay or Live mode (reads Gold Feature Store for season/round)
@@ -823,7 +1015,14 @@ def main(argv: Sequence[str] | None = None) -> list[PredictionExportPaths]:
             task_name=tname,
             is_what_if=bool(penalties or args.force_wet),
         )
-        paths = export_prediction_card(fc.predictions, fc.shap_by_driver, fc.metadata, sub_dir)
+        paths = export_prediction_card(
+            fc.predictions,
+            fc.shap_by_driver,
+            fc.metadata,
+            sub_dir,
+            strategy_forecast=fc.strategy_forecast,
+            quali_summary=fc.quali_summary,
+        )
         print(f"[EXPORTED] {paths.output_dir} (PDF: {paths.pdf_path.name})")
         exported.append(paths)
 

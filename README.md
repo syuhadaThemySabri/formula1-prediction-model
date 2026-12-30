@@ -56,8 +56,12 @@ python -m venv .venv
 
 *(Tips: Jika lupa menjalankan `.\f1 retrain 2027` di hari Senin, cukup tambahkan flag `-r` saat prediksi seri berikutnya: **`.\f1 live 2 -r`** — otomatis menarik sesi selesai sebelumnya, retrain kausal, lalu memprediksi seri ke-2.)*
 
-### Command Tambahan (Replay, What-If, & Daftar Sirkuit)
+### Command Tambahan (Strategi Pit Stop, Replay, What-If, & Daftar Sirkuit)
 ```powershell
+# Briefing lengkap Strategi Pit Stop, Pilihan Ban, Race Pace per Lap, & Proyeksi Waktu Kualifikasi
+.\f1 strategy 2026 2
+.\f1 strategy 2027 1 australia
+
 # Replay 1 balapan historis atau seluruh 6 checkpoint Sprint Weekend
 .\f1 replay 2026 2
 .\f1 replay 2026 2 all
@@ -66,16 +70,16 @@ python -m venv .venv
 .\f1 replay 2026 1 -p RUS:+10 -w
 .\f1 live 1 -p VER:+5 -w
 
-# Lihat daftar kode sirkuit singkat yang tersedia untuk `.\f1 pre`
+# Lihat daftar kode sirkuit singkat yang tersedia untuk `.\f1 pre` / `.\f1 strategy`
 .\f1 circuits
 ```
-*(Catatan: `.\f1 ...` langsung berjalan otomatis memakai `.venv` tanpa perlu aktivasi. Jika `.venv` sedang aktif di terminal, cukup ketik `f1 pre 1`, `f1 live 1`, `f1 retrain 2027`, dst.)*
+*(Catatan: `.\f1 ...` langsung berjalan otomatis memakai `.venv` tanpa perlu aktivasi. Jika `.venv` sedang aktif di terminal, cukup ketik `f1 pre 1`, `f1 live 1`, `f1 strategy 2026 2`, `f1 retrain 2027`, dst.)*
 
 Setiap eksekusi prediksi otomatis dikelompokkan rapi per **Musim → Ronde → Sesi** di `reports/predictions/<season>/R<round>_<Event>/<Session>/` (mis. `reports/predictions/2027/R01_Australian_Grand_Prix/CP-0_Main_Race_Winner/`):
-- `report.pdf` (laporan lengkap 3 halaman A4: ringkasan eksekutif, grafik Top-10, tabel penuh 22 mobil, analisis konsensus 4 model, Exact TreeSHAP Favorit #1 vs #2 dengan nama formal parameter, dan glosarium istilah)
-- `prediction_card.png` (Top-10 Contenders + Konsensus 4 Model + Local Exact TreeSHAP dengan nama formal & keterangan singkatan)
-- `race_card.md` (ringkasan briefing balapan siap baca)
-- `predictions.csv` & `predictions.json` (seluruh 22 mobil + *implied fair odds*)
+- `report.pdf` (dokumen editorial A4 4 halaman cetak HTML5+SVG: halaman 1 ringkasan balapan & distribusi peluang Top-10, halaman 2 klasemen penuh 22 mobil + proyeksi waktu kualifikasi & bobot ensemble, halaman 3 lini masa strategi pit stop/kompon ban + kurva race pace per lap + tabel sisa ban, halaman 4 perbandingan Exact TreeSHAP Favorit #1 vs #2 dengan nama formal & kamus parameter)
+- `prediction_card.png` (Top-10 Contenders + Konsensus Model + Local Exact TreeSHAP dengan nama formal & keterangan singkatan)
+- `race_card.md` (ringkasan briefing balapan siap baca termasuk tabel strategi & proyeksi kualifikasi)
+- `predictions.csv` & `predictions.json` (seluruh 22 mobil, *implied fair odds*, rencana pit stop, dan proyeksi waktu kualifikasi)
 
 ---
 
@@ -88,11 +92,11 @@ Seluruh metrik dihitung ketat secara *out-of-fold* tanpa kebocoran masa depan (`
 | **`CP-0` Main Pole** | 115 | Plackett-Luce (`1.7705`) | **`1.7569`** (`+0.0135`) | `0.7642 / 0.0062` | `35.7% / 79.1%` | **PROMOTE_ENSEMBLE** |
 | **`CP-Q` Main Pole** | 115 | Listwise-LGBM (`1.6790`) | **`1.6387`** (`+0.0402`) | `0.7154 / 0.0033` | `43.5% / 78.3%` | **PROMOTE_ENSEMBLE** |
 | **`CP-0` Main Win** | 115 | Heuristic (`1.5295`) | **`1.5211`** (`+0.0084`) | `0.6928 / 0.0067` | `46.1% / 80.9%` | **PROMOTE_ENSEMBLE** |
-| **`CP-R` Main Win** | 115 | Listwise-LGBM (`1.2157`) | **`1.2140`** (`+0.0016`) | **`0.5704 / 0.0053`** | `56.5% / 92.2%` | **PROMOTE_ENSEMBLE** |
+| **`CP-R` Main Win** | 115 | Listwise-LGBM (`1.2157`) | **`1.1878`** (`+0.0279`*, 5-Model+Strategy) | **`0.5655 / 0.0094`** | `53.0% / 93.0%` | **PROMOTE_5MODEL_ENSEMBLE** |
 | **`CP-S1` Sprint Pole**\* | 18 | Heuristic (`1.8871`) | **`1.8840`** (`+0.0032`) | `0.8002 / 0.0129` | `27.8% / 72.2%` | **PROMOTE_ENSEMBLE** |
 | **`CP-S2` Sprint Win**\* | 18 | Heuristic (`0.9932`) | **`0.9894`** (`+0.0038`) | **`0.4923 / 0.0189`** | **`72.2% / 94.4%`** | **PROMOTE_ENSEMBLE** |
 
-*\*Model ML pada `CP-S1` & `CP-S2` menggunakan **Pooled Main + Sprint Transfer Learning** (menurunkan Log-Loss `Listwise-LGBM` sebesar `-0.257` di `CP-S1` dan `-0.230` di `CP-S2`).*
+*\*Model ML pada `CP-S1` & `CP-S2` menggunakan **Pooled Main + Sprint Transfer Learning** (menurunkan Log-Loss `Listwise-LGBM` sebesar `-0.257` di `CP-S1` dan `-0.230` di `CP-S2`). Pada `CP-R Main Win`, penambahan **Strategy-MonteCarlo** (simulasi fisika pit stop, degradasi kompon ban, lalu lintas, & Safety Car dengan bobot kausal `16.2%`) menurunkan Log-Loss OOF dari `1.2140` → **`1.1878`** (`-0.0262` keseluruhan, **`-0.1042`** pada 49 balapan upset non-pole, dan **`-0.0278`** pada musim regulasi baru 2026). Prediksi waktu lap pole kualifikasi (`CP-Q`, `N=137`) mencapai median error **`0.618 detik`**, dan optimasi pit stop pertama mencapai median error **`4.0 lap`**.*
 
 ### Highlight Stress Test Musim Regulasi Baru `2026` (22 Mobil — Simulasi Langsung 2027)
 - **`CP-R` Main Win (2026, `N=23`):** `Causal-Ensemble` mencapai **Top-1 = 69.6% (`16/23`)**, **Top-3 = 95.7% (`22/23`)**, **Brier = `0.5204`**, **MRR = `0.8315`** (`Listwise-LGBM` tunggal mencapai `LL = 1.0510` dan `LL = 0.8664` pada `2026 R1–R5` dengan `Top-3 = 100%`).
@@ -126,7 +130,7 @@ Seluruh **5 notebook eksplorasi, validasi, eksperimen, & demo live** sudah **die
 .\.venv\Scripts\python.exe scripts/run_sprint3_backtest.py
 .\.venv\Scripts\python.exe -u scripts/run_sprint4_experiments.py
 
-# Jalankan seluruh 57 unit, anti-leakage, gradient-check, & CLI tests
+# Jalankan seluruh 60 unit, strategy, anti-leakage, gradient-check, & CLI tests
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
@@ -134,7 +138,7 @@ Seluruh **5 notebook eksplorasi, validasi, eksperimen, & demo live** sudah **die
 
 ## 5. Struktur Proyek
 ```text
-├── f1.cmd                    # Wrapper CLI singkat (.\f1 pre / live / retrain / replay / circuits)
+├── f1.cmd                    # Wrapper CLI singkat (.\f1 pre / live / strategy / retrain / replay / circuits)
 ├── configs/                  # Konfigurasi musim, target, regime-reset, & regulasi FIA 2027
 ├── data/
 │   ├── cache/                # Cache lokal Fast-F1 & OpenF1 (diabaikan git)
@@ -149,6 +153,6 @@ Seluruh **5 notebook eksplorasi, validasi, eksperimen, & demo live** sudah **die
 │   ├── predictions/          # Output prediksi terstruktur <musim>/R<ronde>_<Event>/<sesi>/ (PDF, PNG, MD, CSV, JSON)
 │   └── 01..05_*.md           # Laporan teknis lengkap
 ├── scripts/                  # Backfill, runner evaluasi/ablation, & notebook executor
-├── src/f1_predictor/         # Kode produksi modular (data, features, models, evaluation, cli, predict_2027, feature_labels, reporting)
-└── tests/                    # 57 automated unit, anti-leakage, gradient-check, & CLI tests
+├── src/f1_predictor/         # Kode produksi modular (data, features, models, strategy, evaluation, cli, predict_2027, feature_labels, pdf_report, reporting)
+└── tests/                    # 60 automated unit, strategy, anti-leakage, gradient-check, & CLI tests
 ```
