@@ -1,205 +1,158 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="960" viewBox="0 0 1600 960">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1400" height="880" viewBox="0 0 1400 880">
   <title>Artboard 1</title>
   <g id="Layer_1" data-name="Layer 1">
-    <rect id="paper_bg" x="0" y="0" width="1600" height="960" fill="#faf9f5"/>
-    <rect id="top_crimson_rule" x="48" y="24" width="1504" height="3.5" fill="#c8102e"/>
-    <text transform="matrix(1 0 0 1 48 60)" x="0" y="0" xml:space="preserve" font-family="Bahnschrift, sans-serif" font-size="23" font-weight="bold" fill="#14171f"><tspan x="0" y="0">F1 2027 PROBABILISTIC PREDICTOR</tspan></text>
-    <text transform="matrix(1 0 0 1 450 60)" x="0" y="0" xml:space="preserve" font-family="Bahnschrift, sans-serif" font-size="23" fill="#525a69"><tspan x="0" y="0">/  COMPUTATIONAL ARCHITECTURE</tspan></text>
-    <text transform="matrix(1 0 0 1 48 83)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="10.5" fill="#525a69"><tspan x="0" y="0">Strictly causal multi-checkpoint system: telemetry ingestion, Kalman state-space ratings, 5-family listwise modeling, physics simulation, and calibrated stacking.</tspan></text>
-    <text transform="matrix(1 0 0 1 1552 54)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="9.8" font-weight="bold" fill="#14171f" text-anchor="end"><tspan x="0" y="0">CORPUS 2018-2026: 174 GPs · 315,729 LAPS · 22 CARS / 11 TEAMS</tspan></text>
-    <text transform="matrix(1 0 0 1 1552 76)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="9.6" font-weight="bold" fill="#c8102e" text-anchor="end"><tspan x="0" y="0">CP-R OOF LOG-LOSS: 1.1878  |  NON-POLE UPSETS: -0.104 LL  |  60/60 PYTEST</tspan></text>
-    <rect id="header_divider" x="48" y="98" width="1504" height="1" fill="#cfcbc2"/>
-    <text transform="matrix(1 0 0 1 48 126)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="9.5" font-weight="bold" fill="#c8102e"><tspan x="0" y="0">01</tspan></text>
-    <text transform="matrix(1 0 0 1 68 126)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.5" font-weight="bold" fill="#14171f"><tspan x="0" y="0">DATA INGESTION &amp; SILVER LAKE</tspan></text>
-    <text transform="matrix(1 0 0 1 304 126)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="9.5" font-weight="bold" fill="#c8102e"><tspan x="0" y="0">02</tspan></text>
-    <text transform="matrix(1 0 0 1 324 126)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.5" font-weight="bold" fill="#14171f"><tspan x="0" y="0">KALMAN STATE-SPACE &amp; CHECKPOINTS</tspan></text>
-    <text transform="matrix(1 0 0 1 632 126)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="9.5" font-weight="bold" fill="#c8102e"><tspan x="0" y="0">03</tspan></text>
-    <text transform="matrix(1 0 0 1 652 126)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.5" font-weight="bold" fill="#14171f"><tspan x="0" y="0">DUAL-TRACK COMPUTATION (ML + PHYSICS)</tspan></text>
-    <text transform="matrix(1 0 0 1 1012 126)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="9.5" font-weight="bold" fill="#c8102e"><tspan x="0" y="0">04</tspan></text>
-    <text transform="matrix(1 0 0 1 1032 126)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.5" font-weight="bold" fill="#14171f"><tspan x="0" y="0">CALIBRATION &amp; STACKING HUB</tspan></text>
-    <text transform="matrix(1 0 0 1 1326 126)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="9.5" font-weight="bold" fill="#c8102e"><tspan x="0" y="0">05</tspan></text>
-    <text transform="matrix(1 0 0 1 1346 126)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.5" font-weight="bold" fill="#14171f"><tspan x="0" y="0">LIVE 2027 OPS &amp; DOSSIERS</tspan></text>
-    <path id="z1_sources" d="M50 146 L252 146 C253.105 146 254 146.895 254 148 L254 248 C254 249.105 253.105 250 252 250 L50 250 C48.895 250 48 249.105 48 248 L48 148 C48 146.895 48.895 146 50 146 Z" fill="#ffffff" stroke="#14171f" stroke-width="1.1" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 62 168)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="10.5" font-weight="bold" fill="#14171f"><tspan x="0" y="0">Telemetry &amp; Metadata</tspan></text>
-    <text transform="matrix(1 0 0 1 62 178)" x="0" y="9.496" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.8" fill="#525a69"><tspan x="0" y="9.496">Fast-F1 API + Local Cache</tspan><tspan x="0" y="20.056">OpenF1 / Ergast Fallback</tspan><tspan x="0" y="30.616">circuits.csv (37) · lineup_2027 (22)</tspan></text>
-    <path id="z1_norm" d="M50 286 L252 286 C253.105 286 254 286.895 254 288 L254 376 C254 377.105 253.105 378 252 378 L50 378 C48.895 378 48 377.105 48 376 L48 288 C48 286.895 48.895 286 50 286 Z" fill="#ffffff" stroke="#8e96a4" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 62 308)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="10.5" font-weight="bold" fill="#14171f"><tspan x="0" y="0">Schema &amp; Normalizer</tspan></text>
-    <text transform="matrix(1 0 0 1 62 318)" x="0" y="9.496" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.8" fill="#525a69"><tspan x="0" y="9.496">7 canonical codes (FP1..R, SQ, S)</tspan><tspan x="0" y="20.056">PyArrow strict typing · PK upsert</tspan></text>
-    <path id="z1_silver_body" d="M48 430 L48 552 C48 558.075 94.115 563 151 563 C207.885 563 254 558.075 254 552 L254 430 Z" fill="#eef2f5" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <ellipse id="z1_silver_cap" cx="151" cy="430" rx="103" ry="11" fill="#dce5ed" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 151 462)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="10.5" font-weight="bold" fill="#14171f" text-anchor="middle"><tspan x="0" y="0">Silver Parquet Store</tspan></text>
-    <text transform="matrix(1 0 0 1 151 478)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="8.4" font-weight="bold" fill="#2c4257" text-anchor="middle"><tspan x="0" y="0">data/raw/  (2018-2026)</tspan></text>
-    <text transform="matrix(1 0 0 1 60 490)" x="91" y="6.09" xml:space="preserve" font-family="Consolas, monospace" font-size="8.2" fill="#3a4352" text-anchor="middle"><tspan x="91" y="6.09">174 GPs · 13,256 results</tspan><tspan x="91" y="15.93">315,729 laps · 57,092 weather</tspan><tspan x="91" y="25.77">Immutable seasonal partitions</tspan></text>
-    <path id="z1_fia2027" d="M50 618 L252 618 C253.105 618 254 618.895 254 620 L254 748 C254 749.105 253.105 750 252 750 L50 750 C48.895 750 48 749.105 48 748 L48 620 C48 618.895 48.895 618 50 618 Z" fill="#faf9f5" stroke="#c8102e" stroke-width="1.1" stroke-miterlimit="10" stroke-dasharray="4 3"/>
-    <text transform="matrix(1 0 0 1 62 640)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="10" font-weight="bold" fill="#c8102e"><tspan x="0" y="0">FIA 2027 Regulation Priors</tspan></text>
-    <text transform="matrix(1 0 0 1 62 650)" x="0" y="9.172" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.5" fill="#3a4352"><tspan x="0" y="9.172">22 cars / 11 teams (max 24)</tspan><tspan x="0" y="19.372">ICE +5% (3,150 MJ/h) · Turbo 5.0</tspan><tspan x="0" y="29.572">MGU-K 300/250/350 kW · ES 4.5 MJ</tspan><tspan x="0" y="39.772">ADUO · Split Parc Ferme · Rookie FP1</tspan></text>
-    <path id="z2_kalman" d="M306 146 L566 146 C567.105 146 568 146.895 568 148 L568 356 C568 357.105 567.105 358 566 358 L306 358 C304.895 358 304 357.105 304 356 L304 148 C304 146.895 304.895 146 306 146 Z" fill="#ffffff" stroke="#14171f" stroke-width="1.3" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 318 168)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="10.8" font-weight="bold" fill="#14171f"><tspan x="0" y="0">Joint Kalman Bayesian Engine</tspan></text>
-    <path id="z2_kalman_eqbg" d="M319 178 L553 178 C553.552 178 554 178.448 554 179 L554 201 C554 201.552 553.552 202 553 202 L319 202 C318.448 202 318 201.552 318 201 L318 179 C318 178.448 318.448 178 319 178 Z" fill="#f3f5f7" stroke="#d5dce3" stroke-width="0.8" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 436 193)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="8.7" font-weight="bold" fill="#14171f" text-anchor="middle"><tspan x="0" y="0">y(i,c,t) = theta_drv + theta_car + eps</tspan></text>
-    <text transform="matrix(1 0 0 1 318 218)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.5" fill="#525a69"><tspan x="0" y="0">Full driver-car covariance · Canonical lineage</tspan></text>
-    <text transform="matrix(1 0 0 1 318 240)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.3" font-weight="bold" fill="#2c4257"><tspan x="0" y="0">2-TIER REGULATION RESET (CAR SHRINKAGE)</tspan></text>
-    <path id="reset_bar1_bg" d="M319 250 L421 250 C421.552 250 422 250.448 422 251 L422 259 C422 259.552 421.552 260 421 260 L319 260 C318.448 260 318 259.552 318 259 L318 251 C318 250.448 318.448 250 319 250 Z" fill="#e5e7eb"/>
-    <path id="reset_bar1_fill" d="M319 250 L359 250 C359.552 250 360 250.448 360 251 L360 259 C360 259.552 359.552 260 359 260 L319 260 C318.448 260 318 259.552 318 259 L318 251 C318 250.448 318.448 250 319 250 Z" fill="#c8102e"/>
-    <text transform="matrix(1 0 0 1 428 258)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="8" fill="#14171f"><tspan x="0" y="0">Major 22/26: g=0.40, s=0.90</tspan></text>
-    <path id="reset_bar2_bg" d="M319 268 L421 268 C421.552 268 422 268.448 422 269 L422 277 C422 277.552 421.552 278 421 278 L319 278 C318.448 278 318 277.552 318 277 L318 269 C318 268.448 318.448 268 319 268 Z" fill="#e5e7eb"/>
-    <path id="reset_bar2_fill" d="M319 268 L390 268 C390.552 268 391 268.448 391 269 L391 277 C391 277.552 390.552 278 390 278 L319 278 C318.448 278 318 277.552 318 277 L318 269 C318 268.448 318.448 268 319 268 Z" fill="#2c4257"/>
-    <text transform="matrix(1 0 0 1 428 276)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="8" fill="#14171f"><tspan x="0" y="0">Mod. 2027:   g=0.70, s=0.55</tspan></text>
-    <path id="reset_bar3_bg" d="M319 286 L421 286 C421.552 286 422 286.448 422 287 L422 295 C422 295.552 421.552 296 421 296 L319 296 C318.448 296 318 295.552 318 295 L318 287 C318 286.448 318.448 286 319 286 Z" fill="#e5e7eb"/>
-    <path id="reset_bar3_fill" d="M319 286 L405 286 C405.552 286 406 286.448 406 287 L406 295 C406 295.552 405.552 296 405 296 L319 296 C318.448 296 318 295.552 318 295 L318 287 C318 286.448 318.448 286 319 286 Z" fill="#6b7785"/>
-    <text transform="matrix(1 0 0 1 428 294)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="8" fill="#525a69"><tspan x="0" y="0">Normal yr:   g=0.85, s=0.35</tspan></text>
-    <text transform="matrix(1 0 0 1 318 310)" x="0" y="8.957" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.3" fill="#525a69"><tspan x="0" y="8.957">Huber cap (0.90%) · Wet 2.0x variance</tspan><tspan x="0" y="18.917">Emits strictly PRE-ROUND prior (mu, sigma)</tspan></text>
-    <path id="z2_feateng" d="M306 394 L566 394 C567.105 394 568 394.895 568 396 L568 496 C568 497.105 567.105 498 566 498 L306 498 C304.895 498 304 497.105 304 496 L304 396 C304 394.895 304.895 394 306 394 Z" fill="#ffffff" stroke="#8e96a4" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 318 416)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="10.5" font-weight="bold" fill="#14171f"><tspan x="0" y="0">Causal Feature Engineering</tspan></text>
-    <text transform="matrix(1 0 0 1 318 426)" x="0" y="9.28" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.6" fill="#525a69"><tspan x="0" y="9.28">Fuel-corrected FP Quali-Sim &amp; Long-Run</tspan><tspan x="0" y="19.6">EB Circuit Affinity, Mech/Inc DNF &amp; SC rate</tspan><tspan x="0" y="29.92">Rolling 3/5 EWMA · Grid x Overtaking x Wet</tspan></text>
-    <path id="z2_gold_body" d="M304 544 L304 750 C304 756.627 363.098 762 436 762 C508.902 762 568 756.627 568 750 L568 544 Z" fill="#eef2f5" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <ellipse id="z2_gold_cap" cx="436" cy="544" rx="132" ry="12" fill="#dce5ed" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 436 576)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="10.5" font-weight="bold" fill="#14171f" text-anchor="middle"><tspan x="0" y="0">Gold Causal Feature Store</tspan></text>
-    <text transform="matrix(1 0 0 1 436 592)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="8.2" font-weight="bold" fill="#2c4257" text-anchor="middle"><tspan x="0" y="0">5 ZERO-LEAKAGE CHECKPOINTS</tspan></text>
-    <text transform="matrix(1 0 0 1 318 608)" x="0" y="6.016" xml:space="preserve" font-family="Consolas, monospace" font-size="8.1" fill="#1f2937"><tspan x="0" y="6.016">CP-0   Pre-Wknd   67c · 156r · 0 FP</tspan><tspan x="0" y="15.736">CP-S1  Spr Pole   64c ·  24r · +FP1</tspan><tspan x="0" y="25.456">CP-S2  Spr Win    71c ·  27r · +SQ</tspan><tspan x="0" y="35.176">CP-Q   Main Pole  66c · 153r · +FP1-3</tspan><tspan x="0" y="44.896">CP-R   Main Win   73c · 153r · +Grid</tspan><tspan x="0" y="64.336">Verified by tests/test_no_leakage.py</tspan></text>
-    <path id="z3_ml_lane" d="M635 146 L945 146 C946.657 146 948 147.343 948 149 L948 539 C948 540.657 946.657 542 945 542 L635 542 C633.343 542 632 540.657 632 539 L632 149 C632 147.343 633.343 146 635 146 Z" fill="#ffffff" stroke="#cfcbc2" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 646 166)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="8.2" font-weight="bold" fill="#525a69"><tspan x="0" y="0">TRACK A · LISTWISE ML FAMILIES (GROUP SOFTMAX)</tspan></text>
-    <path id="z3_m1_heu" d="M648 180 L932 180 C933.105 180 934 180.895 934 182 L934 252 C934 253.105 933.105 254 932 254 L648 254 C646.895 254 646 253.105 646 252 L646 182 C646 180.895 646.895 180 648 180 Z" fill="#faf9f5" stroke="#8e96a4" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 658 200)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.8" font-weight="bold" fill="#14171f"><tspan x="0" y="0">1. Heuristic Listwise Anchor</tspan></text>
-    <text transform="matrix(1 0 0 1 658 208)" x="0" y="8.957" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.3" fill="#525a69"><tspan x="0" y="8.957">Zero-variance Bayesian + Grid + FP prior</tspan><tspan x="0" y="18.917">Anchors early rounds after regulation resets</tspan></text>
-    <path id="z3_m2_pl" d="M648 266 L932 266 C933.105 266 934 266.895 934 268 L934 340 C934 341.105 933.105 342 932 342 L648 342 C646.895 342 646 341.105 646 340 L646 268 C646 266.895 646.895 266 648 266 Z" fill="#faf9f5" stroke="#8e96a4" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 658 286)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.8" font-weight="bold" fill="#14171f"><tspan x="0" y="0">2. Plackett-Luce Conditional Logit</tspan></text>
-    <text transform="matrix(1 0 0 1 658 294)" x="0" y="8.957" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.3" fill="#525a69"><tspan x="0" y="8.957">Linear listwise NLL (L2=1.5) · Variable grid</tspan><tspan x="0" y="18.917">Pooled Main+Sprint transfer (CP-S1 / CP-S2)</tspan></text>
-    <path id="z3_m3_lgbm" d="M648 354 L932 354 C933.105 354 934 354.895 934 356 L934 432 C934 433.105 933.105 434 932 434 L648 434 C646.895 434 646 433.105 646 432 L646 356 C646 354.895 646.895 354 648 354 Z" fill="#faf9f5" stroke="#14171f" stroke-width="1.2" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 658 374)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.8" font-weight="bold" fill="#14171f"><tspan x="0" y="0">3. Listwise Softmax LightGBM</tspan></text>
-    <text transform="matrix(1 0 0 1 658 382)" x="0" y="8.957" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.3" fill="#525a69"><tspan x="0" y="8.957">Custom Softmax CE (grad=p-y) · depth 3, L2=6</tspan><tspan x="0" y="18.917">Relative __rel_to_best · Native Exact TreeSHAP</tspan></text>
-    <path id="z3_m4_setr" d="M648 446 L932 446 C933.105 446 934 446.895 934 448 L934 526 C934 527.105 933.105 528 932 528 L648 528 C646.895 528 646 527.105 646 526 L646 448 C646 446.895 646.895 446 648 446 Z" fill="#faf9f5" stroke="#14171f" stroke-width="1.2" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 658 466)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.8" font-weight="bold" fill="#14171f"><tspan x="0" y="0">4. Self-Attention Neural Set-Ranker</tspan></text>
-    <text transform="matrix(1 0 0 1 658 474)" x="0" y="8.957" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.3" fill="#525a69"><tspan x="0" y="8.957">softmax(QK^T / sqrt(d)) V · d=24 · N_g in [18..24]</tspan><tspan x="0" y="18.917">Permutation-equivariant · PyTorch / NumPy engine</tspan></text>
-    <path id="z3_phys_lane" d="M635 564 L945 564 C946.657 564 948 565.343 948 567 L948 779 C948 780.657 946.657 782 945 782 L635 782 C633.343 782 632 780.657 632 779 L632 567 C632 565.343 633.343 564 635 564 Z" fill="#edf2f6" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 646 584)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="8.2" font-weight="bold" fill="#2c4257"><tspan x="0" y="0">TRACK B · PHYSICS &amp; STRATEGY ENGINE (MODEL #5)</tspan></text>
-    <path id="z3_quali_time" d="M648 598 L782 598 C783.105 598 784 598.895 784 600 L784 670 C784 671.105 783.105 672 782 672 L648 672 C646.895 672 646 671.105 646 670 L646 600 C646 598.895 646.895 598 648 598 Z" fill="#ffffff" stroke="#2c4257" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 655 617)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.2" font-weight="bold" fill="#14171f"><tspan x="0" y="0">Quali Lap-Time</tspan></text>
-    <text transform="matrix(1 0 0 1 655 626)" x="0" y="8.633" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8" fill="#525a69"><tspan x="0" y="8.633">FP + Track Evolution</tspan><tspan x="0" y="18.233">P10-P90 (0.618s AE)</tspan></text>
-    <path id="z3_tyre_deg" d="M798 598 L932 598 C933.105 598 934 598.895 934 600 L934 670 C934 671.105 933.105 672 932 672 L798 672 C796.895 672 796 671.105 796 670 L796 600 C796 598.895 796.895 598 798 598 Z" fill="#ffffff" stroke="#2c4257" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 805 617)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.2" font-weight="bold" fill="#14171f"><tspan x="0" y="0">Compound Pace &amp; Deg</tspan></text>
-    <text transform="matrix(1 0 0 1 805 626)" x="0" y="8.633" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8" fill="#525a69"><tspan x="0" y="8.633">Fuel burn · S/M/H wear</tspan><tspan x="0" y="18.233">Fresh sets · Pit delta</tspan></text>
-    <path id="z3_mc_sim" d="M648 686 L932 686 C933.105 686 934 686.895 934 688 L934 766 C934 767.105 933.105 768 932 768 L648 768 C646.895 768 646 767.105 646 766 L646 688 C646 686.895 646.895 686 648 686 Z" fill="#ffffff" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 658 706)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.8" font-weight="bold" fill="#2c4257"><tspan x="0" y="0">5. Monte Carlo Race Simulator (1,200 sims)</tspan></text>
-    <text transform="matrix(1 0 0 1 658 714)" x="0" y="8.849" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.2" fill="#3a4352"><tspan x="0" y="8.849">FIA-legal 1-Stop vs 2-Stop · Pit Windows (4.0L AE)</tspan><tspan x="0" y="18.689">SC/VSC, dirty air &amp; DNF -&gt; prob_strategy_sim</tspan></text>
-    <path id="z4_backtest" d="M1014 146 L1264 146 C1265.105 146 1266 146.895 1266 148 L1266 250 C1266 251.105 1265.105 252 1264 252 L1014 252 C1012.895 252 1012 251.105 1012 250 L1012 148 C1012 146.895 1012.895 146 1014 146 Z" fill="#ffffff" stroke="#8e96a4" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 1026 168)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="10.3" font-weight="bold" fill="#14171f"><tspan x="0" y="0">Causal Expanding Backtest</tspan></text>
-    <text transform="matrix(1 0 0 1 1026 178)" x="0" y="9.172" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.5" fill="#525a69"><tspan x="0" y="9.172">Chronological OOF: 2022 R01 -&gt; 2026 R23</tspan><tspan x="0" y="19.372">115 Main + 18 Sprint races (zero leakage)</tspan><tspan x="0" y="29.572">Reset stress tests + 4-way ablation suite</tspan></text>
-    <path id="z4_cal" d="M1014 284 L1264 284 C1265.105 284 1266 284.895 1266 286 L1266 394 C1266 395.105 1265.105 396 1264 396 L1014 396 C1012.895 396 1012 395.105 1012 394 L1012 286 C1012 284.895 1012.895 284 1014 284 Z" fill="#ffffff" stroke="#8e96a4" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 1026 306)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="10.3" font-weight="bold" fill="#14171f"><tspan x="0" y="0">OOF Calibration &amp; Survival</tspan></text>
-    <text transform="matrix(1 0 0 1 1026 316)" x="0" y="9.172" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.5" fill="#525a69"><tspan x="0" y="9.172">Softmax Temperature Scaling (L-BFGS-B)</tspan><tspan x="0" y="19.372">DNF Survival Redistribution + SC Floor</tspan><tspan x="0" y="29.572">Guarantees exact grid sum(p_i) = 1.0000</tspan></text>
-    <path id="z4_focal_hub" d="M1015 430 L1263 430 C1264.657 430 1266 431.343 1266 433 L1266 645 C1266 646.657 1264.657 648 1263 648 L1015 648 C1013.343 648 1012 646.657 1012 645 L1012 433 C1012 431.343 1013.343 430 1015 430 Z" fill="#14171f"/>
-    <rect id="z4_focal_top_accent" x="1012" y="430" width="254" height="4" fill="#c8102e"/>
-    <text transform="matrix(1 0 0 1 1026 452)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="7.8" font-weight="bold" fill="#f87171"><tspan x="0" y="0">FOCAL SYNTHESIS HUB · PROMOTED 6/6</tspan></text>
-    <text transform="matrix(1 0 0 1 1026 472)" x="0" y="0" xml:space="preserve" font-family="Bahnschrift, sans-serif" font-size="13" font-weight="bold" fill="#ffffff"><tspan x="0" y="0">Causal Log-Opinion Pool</tspan></text>
-    <text transform="matrix(1 0 0 1 1026 492)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="8.6" fill="#d1d5db"><tspan x="0" y="0">z = (1/T) sum w_m log(p_m)</tspan></text>
-    <text transform="matrix(1 0 0 1 1026 514)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="7.7" fill="#9ca3af"><tspan x="0" y="0">CP-R 5-MODEL SIMPLEX WEIGHTS (T = 0.862)</tspan></text>
-    <rect id="wbar_lgbm" x="1026" y="524" width="90" height="14" fill="#c8102e"/>
-    <rect id="wbar_pl" x="1116" y="524" width="67" height="14" fill="#4a7090"/>
-    <rect id="wbar_strat" x="1183" y="524" width="37" height="14" fill="#7a99b5"/>
-    <rect id="wbar_heu" x="1220" y="524" width="32" height="14" fill="#a7b0bc"/>
-    <text transform="matrix(1 0 0 1 1026 546)" x="0" y="5.719" xml:space="preserve" font-family="Consolas, monospace" font-size="7.7" fill="#e5e7eb"><tspan x="0" y="5.719">LGBM 39.7% · PL 29.8%</tspan><tspan x="0" y="14.959">Strat 16.2% · Heu 14.3%</tspan></text>
-    <rect id="z4_hub_rule" x="1026" y="586" width="226" height="1" fill="#2c323f"/>
-    <text transform="matrix(1 0 0 1 1026 594)" x="0" y="9.064" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.4" font-weight="bold" fill="#f3f4f6"><tspan x="0" y="9.064">CP-R OOF LL: 1.1878  (Top-3: 93.0%)</tspan><tspan x="0" y="19.144">2026 Era: LL 1.1116  (Top-3: 95.7%)</tspan><tspan x="0" y="29.224">Non-Pole Upsets: -0.1042 LL gain</tspan></text>
-    <path id="z4_bundle_body" d="M1012 694 L1012 770 C1012 775.523 1068.86 780 1139 780 C1209.14 780 1266 775.523 1266 770 L1266 694 Z" fill="#eef2f5" stroke="#2c4257" stroke-width="1.3" stroke-miterlimit="10"/>
-    <ellipse id="z4_bundle_cap" cx="1139" cy="694" rx="127" ry="10" fill="#dce5ed" stroke="#2c4257" stroke-width="1.3" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 1139 726)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.8" font-weight="bold" fill="#14171f" text-anchor="middle"><tspan x="0" y="0">Production Model Bundle</tspan></text>
-    <text transform="matrix(1 0 0 1 1139 742)" x="0" y="0" xml:space="preserve" font-family="Consolas, monospace" font-size="7.9" fill="#2c4257" text-anchor="middle"><tspan x="0" y="0">sprint4_production_bundle.pkl</tspan></text>
-    <text transform="matrix(1 0 0 1 1139 758)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8" fill="#525a69" text-anchor="middle"><tspan x="0" y="0">Weekly causal refit: .\f1 retrain (~25s)</tspan></text>
-    <path id="z5_cli" d="M1328 146 L1550 146 C1551.105 146 1552 146.895 1552 148 L1552 308 C1552 309.105 1551.105 310 1550 310 L1328 310 C1326.895 310 1326 309.105 1326 308 L1326 148 C1326 146.895 1326.895 146 1328 146 Z" fill="#ffffff" stroke="#14171f" stroke-width="1.2" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 1340 168)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="10.3" font-weight="bold" fill="#14171f"><tspan x="0" y="0">Live 2027 CLI &amp; What-If</tspan></text>
-    <text transform="matrix(1 0 0 1 1340 178)" x="0" y="6.09" xml:space="preserve" font-family="Consolas, monospace" font-size="8.2" font-weight="bold" fill="#2c4257"><tspan x="0" y="6.09">.\f1 pre &lt;rnd&gt; [track]</tspan><tspan x="0" y="15.93">.\f1 live &lt;rnd&gt; [-r]</tspan><tspan x="0" y="25.77">.\f1 strategy &lt;yr&gt; &lt;rnd&gt;</tspan><tspan x="0" y="35.61">.\f1 retrain 2027</tspan><tspan x="0" y="45.45">.\f1 replay &lt;yr&gt; &lt;rnd&gt; all</tspan></text>
-    <text transform="matrix(1 0 0 1 1340 262)" x="0" y="8.849" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.2" fill="#525a69"><tspan x="0" y="8.849">What-If: -p VER:+5 (grid penalty)</tspan><tspan x="0" y="18.689">and -w (wet track &amp; strategy override)</tspan></text>
-    <path id="z5_dossiers" d="M1328 346 L1550 346 C1551.105 346 1552 346.895 1552 348 L1552 638 C1552 639.105 1551.105 640 1550 640 L1328 640 C1326.895 640 1326 639.105 1326 638 L1326 348 C1326 346.895 1326.895 346 1328 346 Z" fill="#ffffff" stroke="#14171f" stroke-width="1.2" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 1340 368)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="10.3" font-weight="bold" fill="#14171f"><tspan x="0" y="0">Editorial PDF Dossiers</tspan></text>
-    <text transform="matrix(1 0 0 1 1340 384)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8.1" fill="#525a69"><tspan x="0" y="0">HTML5 + Inline SVG -&gt; Chrome PDF</tspan></text>
-    <path id="doc_quali" d="M1341 398 L1537 398 C1537.552 398 1538 398.448 1538 399 L1538 463 C1538 463.552 1537.552 464 1537 464 L1341 464 C1340.448 464 1340 463.552 1340 463 L1340 399 C1340 398.448 1340.448 398 1341 398 Z" fill="#faf9f5" stroke="#cfcbc2" stroke-miterlimit="10"/>
-    <rect id="doc_quali_bar" x="1340" y="398" width="198" height="3" fill="#2c4257"/>
-    <text transform="matrix(1 0 0 1 1350 417)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.1" font-weight="bold" fill="#14171f"><tspan x="0" y="0">Qualifying Briefing (4p)</tspan></text>
-    <text transform="matrix(1 0 0 1 1350 426)" x="0" y="8.633" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8" fill="#525a69"><tspan x="0" y="8.633">Q1/Q2/Q3 cut-offs · P10-P90 bands</tspan><tspan x="0" y="18.233">11-team duels · Formal TreeSHAP</tspan></text>
-    <path id="doc_race" d="M1341 474 L1537 474 C1537.552 474 1538 474.448 1538 475 L1538 547 C1538 547.552 1537.552 548 1537 548 L1341 548 C1340.448 548 1340 547.552 1340 547 L1340 475 C1340 474.448 1340.448 474 1341 474 Z" fill="#faf9f5" stroke="#c8102e" stroke-width="1.1" stroke-miterlimit="10"/>
-    <rect id="doc_race_bar" x="1340" y="474" width="198" height="3" fill="#c8102e"/>
-    <text transform="matrix(1 0 0 1 1350 493)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.1" font-weight="bold" fill="#c8102e"><tspan x="0" y="0">Main Race Dossier (5p)</tspan></text>
-    <text transform="matrix(1 0 0 1 1350 502)" x="0" y="8.633" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8" fill="#3a4352"><tspan x="0" y="8.633">Pirelli stint Gantt · Pit windows</tspan><tspan x="0" y="18.233">Lap-by-Lap pace &amp; cumulative gap</tspan><tspan x="0" y="27.833">Podium % · TreeSHAP + Glossary</tspan></text>
-    <path id="doc_sprint" d="M1341 558 L1537 558 C1537.552 558 1538 558.448 1538 559 L1538 623 C1538 623.552 1537.552 624 1537 624 L1341 624 C1340.448 624 1340 623.552 1340 623 L1340 559 C1340 558.448 1340.448 558 1341 558 Z" fill="#faf9f5" stroke="#cfcbc2" stroke-miterlimit="10"/>
-    <rect id="doc_sprint_bar" x="1340" y="558" width="198" height="3" fill="#525a69"/>
-    <text transform="matrix(1 0 0 1 1350 577)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.1" font-weight="bold" fill="#14171f"><tspan x="0" y="0">Sprint Race Briefing (4p)</tspan></text>
-    <text transform="matrix(1 0 0 1 1350 586)" x="0" y="8.633" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="8" fill="#525a69"><tspan x="0" y="8.633">100 km single-stint crossover</tspan><tspan x="0" y="18.233">Soft vs Medium · Pooled weights</tspan></text>
-    <path id="z5_artifacts" d="M1328 674 L1550 674 C1551.105 674 1552 674.895 1552 676 L1552 778 C1552 779.105 1551.105 780 1550 780 L1328 780 C1326.895 780 1326 779.105 1326 778 L1326 676 C1326 674.895 1326.895 674 1328 674 Z" fill="#eef2f5" stroke="#2c4257" stroke-width="1.2" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 1340 695)" x="0" y="0" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="9.6" font-weight="bold" fill="#14171f"><tspan x="0" y="0">Hierarchical Export Tree</tspan></text>
-    <text transform="matrix(1 0 0 1 1340 705)" x="0" y="5.867" xml:space="preserve" font-family="Consolas, monospace" font-size="7.9" fill="#2c4257"><tspan x="0" y="5.867">reports/predictions/</tspan><tspan x="0" y="15.347">  &lt;Year&gt;/R&lt;N&gt;_&lt;GP&gt;/&lt;Session&gt;/</tspan><tspan x="0" y="24.827">report.pdf · prediction_card.png</tspan><tspan x="0" y="34.307">race_card.md · .csv · .json</tspan></text>
-    <line id="z5_cli_divider" x1="1340" y1="252" x2="1538" y2="252" fill="none" stroke="#dfe3e8" stroke-miterlimit="10"/>
-    <line id="c_z1_src_norm" x1="151" y1="250" x2="151" y2="279" fill="none" stroke="#2c4257" stroke-width="1.6" stroke-miterlimit="10"/>
-    <polygon id="a_z1_src_norm" points="147.5,278 154.5,278 151,286" fill="#2c4257"/>
-    <line id="c_z1_norm_silver" x1="151" y1="378" x2="151" y2="412" fill="none" stroke="#2c4257" stroke-width="1.6" stroke-miterlimit="10"/>
-    <polygon id="a_z1_norm_silver" points="147.5,411 154.5,411 151,419" fill="#2c4257"/>
-    <line id="c_z2_kal_feat" x1="436" y1="358" x2="436" y2="387" fill="none" stroke="#2c4257" stroke-width="1.6" stroke-miterlimit="10"/>
-    <polygon id="a_z2_kal_feat" points="432.5,386 439.5,386 436,394" fill="#2c4257"/>
-    <line id="c_z2_feat_gold" x1="436" y1="498" x2="436" y2="525" fill="none" stroke="#2c4257" stroke-width="1.6" stroke-miterlimit="10"/>
-    <polygon id="a_z2_feat_gold" points="432.5,524 439.5,524 436,532" fill="#2c4257"/>
-    <line id="c_z3_qt_mc" x1="715" y1="672" x2="715" y2="680" fill="none" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <polygon id="a_z3_qt_mc" points="712,679 718,679 715,686" fill="#2c4257"/>
-    <line id="c_z3_td_mc" x1="865" y1="672" x2="865" y2="680" fill="none" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <polygon id="a_z3_td_mc" points="862,679 868,679 865,686" fill="#2c4257"/>
-    <line id="c_z4_bt_cal" x1="1139" y1="252" x2="1139" y2="277" fill="none" stroke="#2c4257" stroke-width="1.6" stroke-miterlimit="10"/>
-    <polygon id="a_z4_bt_cal" points="1135.5,276 1142.5,276 1139,284" fill="#2c4257"/>
-    <line id="c_z4_cal_hub" x1="1139" y1="396" x2="1139" y2="423" fill="none" stroke="#14171f" stroke-width="1.8" stroke-miterlimit="10"/>
-    <polygon id="a_z4_cal_hub" points="1135.5,422 1142.5,422 1139,430" fill="#14171f"/>
-    <line id="c_z4_hub_bun" x1="1139" y1="648" x2="1139" y2="677" fill="none" stroke="#14171f" stroke-width="1.8" stroke-miterlimit="10"/>
-    <polygon id="a_z4_hub_bun" points="1135.5,676 1142.5,676 1139,684" fill="#14171f"/>
-    <line id="c_z5_cli_dos" x1="1439" y1="310" x2="1439" y2="339" fill="none" stroke="#2c4257" stroke-width="1.6" stroke-miterlimit="10"/>
-    <polygon id="a_z5_cli_dos" points="1435.5,338 1442.5,338 1439,346" fill="#2c4257"/>
-    <line id="c_z5_dos_art" x1="1439" y1="640" x2="1439" y2="667" fill="none" stroke="#2c4257" stroke-width="1.6" stroke-miterlimit="10"/>
-    <polygon id="a_z5_dos_art" points="1435.5,666 1442.5,666 1439,674" fill="#2c4257"/>
-    <path id="c_z1_sil_kal" d="M254 470 C282 470 272 220 297 220" fill="none" stroke="#2c4257" stroke-width="1.6" stroke-miterlimit="10"/>
-    <polygon id="a_z1_sil_kal" points="296,216.5 296,223.5 304,220" fill="#2c4257"/>
-    <path id="c_z1_sil_feat" d="M254 494 C279 494 278 446 297 446" fill="none" stroke="#2c4257" stroke-width="1.6" stroke-miterlimit="10"/>
-    <polygon id="a_z1_sil_feat" points="296,442.5 296,449.5 304,446" fill="#2c4257"/>
-    <path id="c_z1_fia_kal" d="M254 662 C288 662 284 274 297 274" fill="none" stroke="#c8102e" stroke-width="1.4" stroke-miterlimit="10" stroke-dasharray="4 3"/>
-    <polygon id="a_z1_fia_kal" points="296,270.5 296,277.5 304,274" fill="#c8102e"/>
-    <path id="c_z2_gold_m1" d="M568 594 C604 594 592 217 625 217" fill="none" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <polygon id="a_z2_gold_m1" points="624,213.8 624,220.2 632,217" fill="#2c4257"/>
-    <path id="c_z2_gold_m2" d="M568 594 C604 594 594 304 625 304" fill="none" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <polygon id="a_z2_gold_m2" points="624,300.8 624,307.2 632,304" fill="#2c4257"/>
-    <path id="c_z2_gold_m3" d="M568 594 C604 594 596 394 625 394" fill="none" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <polygon id="a_z2_gold_m3" points="624,390.8 624,397.2 632,394" fill="#2c4257"/>
-    <path id="c_z2_gold_m4" d="M568 594 C604 594 598 487 625 487" fill="none" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <polygon id="a_z2_gold_m4" points="624,483.8 624,490.2 632,487" fill="#2c4257"/>
-    <line id="c_z2_gold_phys" x1="568" y1="672" x2="625" y2="672" fill="none" stroke="#2c4257" stroke-width="1.8" stroke-miterlimit="10"/>
-    <polygon id="a_z2_gold_phys" points="624,668.5 624,675.5 632,672" fill="#2c4257"/>
-    <text transform="matrix(1 0 0 1 571 657)" x="29" y="5.57" xml:space="preserve" font-family="Consolas, monospace" font-size="7.5" fill="#2c4257" text-anchor="middle"><tspan x="29" y="5.57">laps+CP</tspan></text>
-    <path id="c_z3_m1_bt" d="M948 217 C982 217 976 184 1005 184" fill="none" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <polygon id="a_z3_m1_bt" points="1004,180.8 1004,187.2 1012,184" fill="#2c4257"/>
-    <path id="c_z3_m2_bt" d="M948 304 C982 304 976 196 1005 196" fill="none" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <polygon id="a_z3_m2_bt" points="1004,192.8 1004,199.2 1012,196" fill="#2c4257"/>
-    <path id="c_z3_m3_bt" d="M948 394 C982 394 976 208 1005 208" fill="none" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <polygon id="a_z3_m3_bt" points="1004,204.8 1004,211.2 1012,208" fill="#2c4257"/>
-    <path id="c_z3_m4_bt" d="M948 487 C982 487 976 220 1005 220" fill="none" stroke="#2c4257" stroke-width="1.4" stroke-miterlimit="10"/>
-    <polygon id="a_z3_m4_bt" points="1004,216.8 1004,223.2 1012,220" fill="#2c4257"/>
-    <path id="c_z3_mc_hub" d="M948 727 C986 727 974 554 1005 554" fill="none" stroke="#c8102e" stroke-width="1.8" stroke-miterlimit="10"/>
-    <polygon id="a_z3_mc_hub" points="1004,550.5 1004,557.5 1012,554" fill="#c8102e"/>
-    <text transform="matrix(1 0 0 1 951 736)" x="29" y="5.57" xml:space="preserve" font-family="Consolas, monospace" font-size="7.5" fill="#c8102e" text-anchor="middle"><tspan x="29" y="5.57">prob_strat</tspan><tspan x="29" y="14.57">16.2% wt</tspan></text>
-    <path id="c_z4_bun_cli" d="M1266 732 C1300 732 1292 228 1319 228" fill="none" stroke="#14171f" stroke-width="1.8" stroke-miterlimit="10"/>
-    <polygon id="a_z4_bun_cli" points="1318,224.5 1318,231.5 1326,228" fill="#14171f"/>
-    <text transform="matrix(1 0 0 1 1269 740)" x="27" y="5.57" xml:space="preserve" font-family="Consolas, monospace" font-size="7.5" fill="#14171f" text-anchor="middle"><tspan x="27" y="5.57">load</tspan><tspan x="27" y="14.57">.pkl</tspan></text>
-    <path id="c_weekly_loop_main" d="M1439 780 L1439 846 C1439 856.667 1433.667 862 1423 862 L40 862 C29.333 862 24 856.667 24 846 L24 214 C24 203.333 29.333 198 40 198 L41 198" fill="none" stroke="#c8102e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <polygon id="a_loop_to_src" points="40,194.5 40,201.5 48,198" fill="#c8102e"/>
-    <line id="c_loop_to_silver" x1="24" y1="496" x2="41" y2="496" fill="none" stroke="#c8102e" stroke-width="1.8" stroke-miterlimit="10"/>
-    <polygon id="a_loop_to_silver" points="40,492.5 40,499.5 48,496" fill="#c8102e"/>
-    <polygon id="a_loop_chev1" points="1094,858.5 1094,865.5 1086,862" fill="#c8102e"/>
-    <polygon id="a_loop_chev2" points="774,858.5 774,865.5 766,862" fill="#c8102e"/>
-    <polygon id="a_loop_chev3" points="426,858.5 426,865.5 418,862" fill="#c8102e"/>
-    <path id="chip_loop_1" d="M1147 850 L1377 850 C1378.657 850 1380 851.343 1380 853 L1380 871 C1380 872.657 1378.657 874 1377 874 L1147 874 C1145.343 874 1144 872.657 1144 871 L1144 853 C1144 851.343 1145.343 850 1147 850 Z" fill="#faf9f5" stroke="#c8102e" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 1148 856)" x="114" y="6.313" xml:space="preserve" font-family="Consolas, monospace" font-size="8.5" fill="#c8102e" text-anchor="middle"><tspan x="114" y="6.313">1. MONDAY POST-RACE CLOSED LOOP</tspan></text>
-    <path id="chip_loop_2" d="M823 850 L1041 850 C1042.657 850 1044 851.343 1044 853 L1044 871 C1044 872.657 1042.657 874 1041 874 L823 874 C821.343 874 820 872.657 820 871 L820 853 C820 851.343 821.343 850 823 850 Z" fill="#faf9f5" stroke="#c8102e" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 824 856)" x="108" y="6.313" xml:space="preserve" font-family="Consolas, monospace" font-size="8.5" fill="#c8102e" text-anchor="middle"><tspan x="108" y="6.313">2. FAST-F1 INCREMENTAL UPSERT</tspan></text>
-    <path id="chip_loop_3" d="M479 850 L721 850 C722.657 850 724 851.343 724 853 L724 871 C724 872.657 722.657 874 721 874 L479 874 C477.343 874 476 872.657 476 871 L476 853 C476 851.343 477.343 850 479 850 Z" fill="#faf9f5" stroke="#c8102e" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 480 856)" x="120" y="6.313" xml:space="preserve" font-family="Consolas, monospace" font-size="8.5" fill="#c8102e" text-anchor="middle"><tspan x="120" y="6.313">3. KALMAN + 5-FAMILY REFIT (~25s)</tspan></text>
-    <path id="chip_loop_4" d="M151 850 L365 850 C366.657 850 368 851.343 368 853 L368 871 C368 872.657 366.657 874 365 874 L151 874 C149.343 874 148 872.657 148 871 L148 853 C148 851.343 149.343 850 151 850 Z" fill="#faf9f5" stroke="#c8102e" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 152 856)" x="106" y="6.313" xml:space="preserve" font-family="Consolas, monospace" font-size="8.5" fill="#c8102e" text-anchor="middle"><tspan x="106" y="6.313">4. NEXT ROUND CP-0 BRIEFING</tspan></text>
-    <line id="footer_rule" x1="48" y1="906" x2="1552" y2="906" fill="none" stroke="#cfcbc2" stroke-miterlimit="10"/>
-    <text transform="matrix(1 0 0 1 48 918)" x="0" y="6.313" xml:space="preserve" font-family="Consolas, monospace" font-size="8.5" fill="#3a4352"><tspan x="0" y="6.313">VERIFICATION GUARDRAILS  |  60/60 Automated Pytest Suite · PyArrow Schema &amp; PK · Zero-Leakage Checkpoints · Set-Ranker Finite-Diff Gradients (&lt;1e-5) · Permutation Equivariance (&lt;1e-11)</tspan></text>
-    <text transform="matrix(1 0 0 1 1232 918)" x="320" y="6.313" xml:space="preserve" font-family="Consolas, monospace" font-size="8.5" fill="#525a69" text-anchor="end"><tspan x="320" y="6.313">F1 2027 LIVE SYSTEM · VECTORCRAFT SCHEMATIC</tspan></text>
+    <rect id="canvas_bg" x="0" y="0" width="1400" height="880" fill="#f3f4f6"/>
+    <path id="c1_feeds" d="M56 36 L240 36 C248.837 36 256 43.163 256 52 L256 180 C256 188.837 248.837 196 240 196 L56 196 C47.163 196 40 188.837 40 180 L40 52 C40 43.163 47.163 36 56 36 Z" fill="#ffffff"/>
+    <text transform="matrix(1 0 0 1 50 50)" x="98" y="16.726" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="15.5" fill="#111318" text-anchor="middle"><tspan x="98" y="16.726">External Feeds</tspan></text>
+    <path id="b_fastf1" d="M62 86 L234 86 C235.105 86 236 86.895 236 88 L236 122 C236 123.105 235.105 124 234 124 L62 124 C60.895 124 60 123.105 60 122 L60 88 C60 86.895 60.895 86 62 86 Z" fill="#cbe8c5"/>
+    <text transform="matrix(1 0 0 1 64 95)" x="84" y="14.028" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13" fill="#111318" text-anchor="middle"><tspan x="84" y="14.028">Fast-F1 / OpenF1</tspan></text>
+    <path id="b_fia2027" d="M62 136 L234 136 C235.105 136 236 136.895 236 138 L236 172 C236 173.105 235.105 174 234 174 L62 174 C60.895 174 60 173.105 60 172 L60 138 C60 136.895 60.895 136 62 136 Z" fill="#cbe8c5"/>
+    <text transform="matrix(1 0 0 1 64 145)" x="84" y="14.028" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13" fill="#111318" text-anchor="middle"><tspan x="84" y="14.028">FIA 2027 &amp; Circuits</tspan></text>
+    <path id="c1_ops" d="M56 228 L240 228 C248.837 228 256 235.163 256 244 L256 732 C256 740.837 248.837 748 240 748 L56 748 C47.163 748 40 740.837 40 732 L40 244 C40 235.163 47.163 228 56 228 Z" fill="#ffffff"/>
+    <text transform="matrix(1 0 0 1 50 246)" x="98" y="16.726" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="15.5" fill="#111318" text-anchor="middle"><tspan x="98" y="16.726">2027 Live Ops</tspan></text>
+    <path id="c1_cli_box" d="M66 284 L230 284 C235.523 284 240 288.477 240 294 L240 438 C240 443.523 235.523 448 230 448 L66 448 C60.477 448 56 443.523 56 438 L56 294 C56 288.477 60.477 284 66 284 Z" fill="#ffffff" stroke="#22252a" stroke-width="1.1" stroke-miterlimit="10"/>
+    <text transform="matrix(1 0 0 1 66 296)" x="82" y="15.647" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="14.5" fill="#111318" text-anchor="middle"><tspan x="82" y="15.647">Weekend CLI</tspan></text>
+    <path id="b_prewknd" d="M74 334 L222 334 C223.105 334 224 334.895 224 336 L224 370 C224 371.105 223.105 372 222 372 L74 372 C72.895 372 72 371.105 72 370 L72 336 C72 334.895 72.895 334 74 334 Z" fill="#cbe8c5"/>
+    <text transform="matrix(1 0 0 1 76 343)" x="72" y="14.028" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13" fill="#111318" text-anchor="middle"><tspan x="72" y="14.028">Pre-Weekend</tspan></text>
+    <path id="b_livesess" d="M74 388 L222 388 C223.105 388 224 388.895 224 390 L224 424 C224 425.105 223.105 426 222 426 L74 426 C72.895 426 72 425.105 72 424 L72 390 C72 388.895 72.895 388 74 388 Z" fill="#cbe0f8"/>
+    <text transform="matrix(1 0 0 1 76 397)" x="72" y="14.028" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13" fill="#111318" text-anchor="middle"><tspan x="72" y="14.028">Live Sessions</tspan></text>
+    <path id="c1_dos_box" d="M66 472 L230 472 C235.523 472 240 476.477 240 482 L240 674 C240 679.523 235.523 684 230 684 L66 684 C60.477 684 56 679.523 56 674 L56 482 C56 476.477 60.477 472 66 472 Z" fill="#ffffff" stroke="#22252a" stroke-width="1.1" stroke-miterlimit="10"/>
+    <text transform="matrix(1 0 0 1 66 484)" x="82" y="15.647" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="14.5" fill="#111318" text-anchor="middle"><tspan x="82" y="15.647">Dossiers</tspan></text>
+    <path id="b_dos_q" d="M74 520 L222 520 C223.105 520 224 520.895 224 522 L224 556 C224 557.105 223.105 558 222 558 L74 558 C72.895 558 72 557.105 72 556 L72 522 C72 520.895 72.895 520 74 520 Z" fill="#fdebb6"/>
+    <text transform="matrix(1 0 0 1 76 529)" x="72" y="14.028" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13" fill="#111318" text-anchor="middle"><tspan x="72" y="14.028">Qualifying (4p)</tspan></text>
+    <path id="b_dos_r" d="M74 572 L222 572 C223.105 572 224 572.895 224 574 L224 608 C224 609.105 223.105 610 222 610 L74 610 C72.895 610 72 609.105 72 608 L72 574 C72 572.895 72.895 572 74 572 Z" fill="#ecd0f2"/>
+    <text transform="matrix(1 0 0 1 76 581)" x="72" y="14.028" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13" fill="#111318" text-anchor="middle"><tspan x="72" y="14.028">Main Race (5p)</tspan></text>
+    <path id="b_dos_s" d="M74 624 L222 624 C223.105 624 224 624.895 224 626 L224 660 C224 661.105 223.105 662 222 662 L74 662 C72.895 662 72 661.105 72 660 L72 626 C72 624.895 72.895 624 74 624 Z" fill="#cbe0f8"/>
+    <text transform="matrix(1 0 0 1 76 633)" x="72" y="14.028" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13" fill="#111318" text-anchor="middle"><tspan x="72" y="14.028">Sprint (4p)</tspan></text>
+    <text transform="matrix(1 0 0 1 56 706)" x="92" y="10.397" xml:space="preserve" font-family="Consolas, monospace" font-size="14" fill="#2c4257" text-anchor="middle"><tspan x="92" y="10.397">.\f1  CLI</tspan></text>
+    <path id="c2_pipeline" d="M336 146 L524 146 C532.837 146 540 153.163 540 162 L540 406 C540 414.837 532.837 422 524 422 L336 422 C327.163 422 320 414.837 320 406 L320 162 C320 153.163 327.163 146 336 146 Z" fill="#ffffff"/>
+    <text transform="matrix(1 0 0 1 336 166)" x="94" y="10.769" xml:space="preserve" font-family="Consolas, monospace" font-size="14.5" fill="#111318" text-anchor="middle"><tspan x="94" y="10.769">{ Parquet }</tspan></text>
+    <text transform="matrix(1 0 0 1 336 198)" x="94" y="16.726" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="15.5" fill="#111318" text-anchor="middle"><tspan x="94" y="16.726">Data Pipeline</tspan></text>
+    <path id="b_silver" d="M350 242 L510 242 C511.105 242 512 242.895 512 244 L512 278 C512 279.105 511.105 280 510 280 L350 280 C348.895 280 348 279.105 348 278 L348 244 C348 242.895 348.895 242 350 242 Z" fill="#cbe8c5"/>
+    <text transform="matrix(1 0 0 1 352 251)" x="78" y="14.028" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13" fill="#111318" text-anchor="middle"><tspan x="78" y="14.028">Silver Lake</tspan></text>
+    <path id="b_kalman_pipe" d="M350 296 L510 296 C511.105 296 512 296.895 512 298 L512 332 C512 333.105 511.105 334 510 334 L350 334 C348.895 334 348 333.105 348 332 L348 298 C348 296.895 348.895 296 350 296 Z" fill="#fdebb6"/>
+    <text transform="matrix(1 0 0 1 352 305)" x="78" y="14.028" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13" fill="#111318" text-anchor="middle"><tspan x="78" y="14.028">Kalman Priors</tspan></text>
+    <path id="b_gold_pipe" d="M350 350 L510 350 C511.105 350 512 350.895 512 352 L512 386 C512 387.105 511.105 388 510 388 L350 388 C348.895 388 348 387.105 348 386 L348 352 C348 350.895 348.895 350 350 350 Z" fill="#cbe8c5"/>
+    <text transform="matrix(1 0 0 1 352 359)" x="78" y="14.028" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13" fill="#111318" text-anchor="middle"><tspan x="78" y="14.028">Gold Store</tspan></text>
+    <path id="c2_gateway" d="M336 454 L524 454 C532.837 454 540 461.163 540 470 L540 714 C540 722.837 532.837 730 524 730 L336 730 C327.163 730 320 722.837 320 714 L320 470 C320 461.163 327.163 454 336 454 Z" fill="#ffffff"/>
+    <polygon id="ic_triangle" points="430,472 444,498 416,498" fill="none" stroke="#111318" stroke-width="1.6" stroke-miterlimit="10"/>
+    <text transform="matrix(1 0 0 1 336 508)" x="94" y="16.726" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="15.5" fill="#111318" text-anchor="middle"><tspan x="94" y="16.726">Inference Gateway</tspan></text>
+    <path id="b_whatif" d="M350 552 L510 552 C511.105 552 512 552.895 512 554 L512 588 C512 589.105 511.105 590 510 590 L350 590 C348.895 590 348 589.105 348 588 L348 554 C348 552.895 348.895 552 350 552 Z" fill="#cbe0f8"/>
+    <text transform="matrix(1 0 0 1 352 561)" x="78" y="14.028" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13" fill="#111318" text-anchor="middle"><tspan x="78" y="14.028">What-If Overrides</tspan></text>
+    <path id="b_strat_gw" d="M350 606 L510 606 C511.105 606 512 606.895 512 608 L512 642 C512 643.105 511.105 644 510 644 L350 644 C348.895 644 348 643.105 348 642 L348 608 C348 606.895 348.895 606 350 606 Z" fill="#ecd0f2"/>
+    <text transform="matrix(1 0 0 1 352 615)" x="78" y="14.028" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13" fill="#111318" text-anchor="middle"><tspan x="78" y="14.028">Strategy Runner</tspan></text>
+    <path id="b_pdf_gw" d="M350 660 L510 660 C511.105 660 512 660.895 512 662 L512 696 C512 697.105 511.105 698 510 698 L350 698 C348.895 698 348 697.105 348 696 L348 662 C348 660.895 348.895 660 350 660 Z" fill="#cbe0f8"/>
+    <text transform="matrix(1 0 0 1 352 669)" x="78" y="14.028" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13" fill="#111318" text-anchor="middle"><tspan x="78" y="14.028">PDF Renderer</tspan></text>
+    <path id="c3_r1" d="M652 36 L1024 36 C1032.837 36 1040 43.163 1040 52 L1040 142 C1040 150.837 1032.837 158 1024 158 L652 158 C643.163 158 636 150.837 636 142 L636 52 C636 43.163 643.163 36 652 36 Z" fill="#ffffff"/>
+    <text transform="matrix(1 0 0 1 648 50)" x="190" y="16.726" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="15.5" fill="#111318" text-anchor="middle"><tspan x="190" y="16.726">Bayesian State-Space</tspan></text>
+    <path id="b_r1_l" d="M658 94 L800 94 C801.105 94 802 94.895 802 96 L802 132 C802 133.105 801.105 134 800 134 L658 134 C656.895 134 656 133.105 656 132 L656 96 C656 94.895 656.895 94 658 94 Z" fill="#fdebb6"/>
+    <text transform="matrix(1 0 0 1 660 104)" x="69" y="14.568" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13.5" fill="#111318" text-anchor="middle"><tspan x="69" y="14.568">Joint Kalman</tspan></text>
+    <path id="b_r1_r" d="M856 94 L998 94 C999.105 94 1000 94.895 1000 96 L1000 132 C1000 133.105 999.105 134 998 134 L856 134 C854.895 134 854 133.105 854 132 L854 96 C854 94.895 854.895 94 856 94 Z" fill="#fdebb6"/>
+    <text transform="matrix(1 0 0 1 858 104)" x="69" y="14.568" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13.5" fill="#111318" text-anchor="middle"><tspan x="69" y="14.568">2-Tier Reset</tspan></text>
+    <path id="c3_r2" d="M652 180 L1024 180 C1032.837 180 1040 187.163 1040 196 L1040 286 C1040 294.837 1032.837 302 1024 302 L652 302 C643.163 302 636 294.837 636 286 L636 196 C636 187.163 643.163 180 652 180 Z" fill="#ffffff"/>
+    <text transform="matrix(1 0 0 1 648 194)" x="190" y="16.726" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="15.5" fill="#111318" text-anchor="middle"><tspan x="190" y="16.726">Listwise ML Models</tspan></text>
+    <path id="b_r2_l" d="M658 238 L830 238 C831.105 238 832 238.895 832 240 L832 276 C832 277.105 831.105 278 830 278 L658 278 C656.895 278 656 277.105 656 276 L656 240 C656 238.895 656.895 238 658 238 Z" fill="#fdebb6"/>
+    <text transform="matrix(1 0 0 1 660 248)" x="84" y="14.568" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13.5" fill="#111318" text-anchor="middle"><tspan x="84" y="14.568">4 ML Families</tspan></text>
+    <path id="c3_r3" d="M652 324 L1024 324 C1032.837 324 1040 331.163 1040 340 L1040 418 C1040 426.837 1032.837 434 1024 434 L652 434 C643.163 434 636 426.837 636 418 L636 340 C636 331.163 643.163 324 652 324 Z" fill="#ffffff"/>
+    <path id="b_r3_mid" d="M658 358 L882 358 C883.105 358 884 358.895 884 360 L884 398 C884 399.105 883.105 400 882 400 L658 400 C656.895 400 656 399.105 656 398 L656 360 C656 358.895 656.895 358 658 358 Z" fill="#cbe8c5"/>
+    <text transform="matrix(1 0 0 1 660 368)" x="110" y="15.107" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="14" fill="#111318" text-anchor="middle"><tspan x="110" y="15.107">Causal Checkpoints</tspan></text>
+    <path id="c3_r4" d="M652 456 L1024 456 C1032.837 456 1040 463.163 1040 472 L1040 562 C1040 570.837 1032.837 578 1024 578 L652 578 C643.163 578 636 570.837 636 562 L636 472 C636 463.163 643.163 456 652 456 Z" fill="#ffffff"/>
+    <text transform="matrix(1 0 0 1 648 470)" x="190" y="16.726" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="15.5" fill="#111318" text-anchor="middle"><tspan x="190" y="16.726">Physics &amp; Strategy</tspan></text>
+    <path id="b_r4_l" d="M658 514 L800 514 C801.105 514 802 514.895 802 516 L802 552 C802 553.105 801.105 554 800 554 L658 554 C656.895 554 656 553.105 656 552 L656 516 C656 514.895 656.895 514 658 514 Z" fill="#ecd0f2"/>
+    <text transform="matrix(1 0 0 1 660 524)" x="69" y="14.568" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13.5" fill="#111318" text-anchor="middle"><tspan x="69" y="14.568">Tyre &amp; Quali</tspan></text>
+    <path id="b_r4_r" d="M856 514 L998 514 C999.105 514 1000 514.895 1000 516 L1000 552 C1000 553.105 999.105 554 998 554 L856 554 C854.895 554 854 553.105 854 552 L854 516 C854 514.895 854.895 514 856 514 Z" fill="#ecd0f2"/>
+    <text transform="matrix(1 0 0 1 858 524)" x="69" y="14.568" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13.5" fill="#111318" text-anchor="middle"><tspan x="69" y="14.568">Monte Carlo</tspan></text>
+    <path id="c3_r5" d="M652 600 L1024 600 C1032.837 600 1040 607.163 1040 616 L1040 706 C1040 714.837 1032.837 722 1024 722 L652 722 C643.163 722 636 714.837 636 706 L636 616 C636 607.163 643.163 600 652 600 Z" fill="#ffffff"/>
+    <text transform="matrix(1 0 0 1 648 614)" x="190" y="16.726" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="15.5" fill="#111318" text-anchor="middle"><tspan x="190" y="16.726">Backtest &amp; Calibration</tspan></text>
+    <path id="b_r5_l" d="M658 658 L800 658 C801.105 658 802 658.895 802 660 L802 696 C802 697.105 801.105 698 800 698 L658 698 C656.895 698 656 697.105 656 696 L656 660 C656 658.895 656.895 658 658 658 Z" fill="#cbe0f8"/>
+    <text transform="matrix(1 0 0 1 660 668)" x="69" y="14.568" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13.5" fill="#111318" text-anchor="middle"><tspan x="69" y="14.568">Causal OOF</tspan></text>
+    <path id="b_r5_r" d="M856 658 L998 658 C999.105 658 1000 658.895 1000 660 L1000 696 C1000 697.105 999.105 698 998 698 L856 698 C854.895 698 854 697.105 854 696 L854 660 C854 658.895 854.895 658 856 658 Z" fill="#cbe0f8"/>
+    <text transform="matrix(1 0 0 1 858 668)" x="69" y="14.568" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13.5" fill="#111318" text-anchor="middle"><tspan x="69" y="14.568">Temp &amp; DNF</tspan></text>
+    <path id="c4_hub" d="M1146 36 L1344 36 C1352.837 36 1360 43.163 1360 52 L1360 732 C1360 740.837 1352.837 748 1344 748 L1146 748 C1137.163 748 1130 740.837 1130 732 L1130 52 C1130 43.163 1137.163 36 1146 36 Z" fill="#ffffff"/>
+    <text transform="matrix(1 0 0 1 1142 64)" x="103" y="17.266" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="16" fill="#111318" text-anchor="middle"><tspan x="103" y="17.266">Production Hub</tspan></text>
+    <path id="b_pool" d="M1159 238 L1331 238 C1332.105 238 1333 238.895 1333 240 L1333 276 C1333 277.105 1332.105 278 1331 278 L1159 278 C1157.895 278 1157 277.105 1157 276 L1157 240 C1157 238.895 1157.895 238 1159 238 Z" fill="#fdebb6"/>
+    <text transform="matrix(1 0 0 1 1161 248)" x="84" y="14.568" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13.5" fill="#111318" text-anchor="middle"><tspan x="84" y="14.568">Log-Opinion Pool</tspan></text>
+    <text transform="matrix(1 0 0 1 1142 428)" x="103" y="16.187" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="15" fill="#111318" text-anchor="middle"><tspan x="103" y="16.187">Model Bundle</tspan></text>
+    <path id="b_exports" d="M1159 514 L1331 514 C1332.105 514 1333 514.895 1333 516 L1333 552 C1333 553.105 1332.105 554 1331 554 L1159 554 C1157.895 554 1157 553.105 1157 552 L1157 516 C1157 514.895 1157.895 514 1159 514 Z" fill="#cbe0f8"/>
+    <text transform="matrix(1 0 0 1 1161 524)" x="84" y="14.568" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="13.5" fill="#111318" text-anchor="middle"><tspan x="84" y="14.568">2027 Exports</tspan></text>
+    <text transform="matrix(1 0 0 1 1142 618)" x="103" y="16.187" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="15" fill="#111318" text-anchor="middle"><tspan x="103" y="16.187">Weekly Retrain</tspan></text>
+    <path id="leg_1" d="M42 796 L334 796 C335.105 796 336 796.895 336 798 L336 842 C336 843.105 335.105 844 334 844 L42 844 C40.895 844 40 843.105 40 842 L40 798 C40 796.895 40.895 796 42 796 Z" fill="#cbe8c5"/>
+    <text transform="matrix(1 0 0 1 44 810)" x="144" y="16.187" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="15" fill="#111318" text-anchor="middle"><tspan x="144" y="16.187">Data &amp; Features</tspan></text>
+    <path id="leg_2" d="M384 796 L676 796 C677.105 796 678 796.895 678 798 L678 842 C678 843.105 677.105 844 676 844 L384 844 C382.895 844 382 843.105 382 842 L382 798 C382 796.895 382.895 796 384 796 Z" fill="#fdebb6"/>
+    <text transform="matrix(1 0 0 1 386 810)" x="144" y="16.187" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="15" fill="#111318" text-anchor="middle"><tspan x="144" y="16.187">Bayesian &amp; ML</tspan></text>
+    <path id="leg_3" d="M726 796 L1018 796 C1019.105 796 1020 796.895 1020 798 L1020 842 C1020 843.105 1019.105 844 1018 844 L726 844 C724.895 844 724 843.105 724 842 L724 798 C724 796.895 724.895 796 726 796 Z" fill="#ecd0f2"/>
+    <text transform="matrix(1 0 0 1 728 810)" x="144" y="16.187" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="15" fill="#111318" text-anchor="middle"><tspan x="144" y="16.187">Strategy &amp; Physics</tspan></text>
+    <path id="leg_4" d="M1068 796 L1358 796 C1359.105 796 1360 796.895 1360 798 L1360 842 C1360 843.105 1359.105 844 1358 844 L1068 844 C1066.895 844 1066 843.105 1066 842 L1066 798 C1066 796.895 1066.895 796 1068 796 Z" fill="#cbe0f8"/>
+    <text transform="matrix(1 0 0 1 1070 810)" x="143" y="16.187" xml:space="preserve" font-family="&apos;Segoe UI&apos;, sans-serif" font-size="15" fill="#111318" text-anchor="middle"><tspan x="143" y="16.187">Calibration &amp; Live 2027</tspan></text>
+    <ellipse id="db1_top" cx="1084" cy="103" rx="16" ry="4" fill="#111318"/>
+    <path id="db1_b1" d="M1068 105 C1068 107.209 1075.163 109 1084 109 C1092.837 109 1100 107.209 1100 105 L1100 111 C1100 113.209 1092.837 115 1084 115 C1075.163 115 1068 113.209 1068 111 Z" fill="#111318"/>
+    <path id="db1_b2" d="M1068 113 C1068 115.209 1075.163 117 1084 117 C1092.837 117 1100 115.209 1100 113 L1100 119 C1100 121.209 1092.837 123 1084 123 C1075.163 123 1068 121.209 1068 119 Z" fill="#111318"/>
+    <path id="db1_b3" d="M1068 121 C1068 123.209 1075.163 125 1084 125 C1092.837 125 1100 123.209 1100 121 L1100 127 C1100 129.209 1092.837 131 1084 131 C1075.163 131 1068 129.209 1068 127 Z" fill="#111318"/>
+    <ellipse id="db2_top" cx="1084" cy="523" rx="16" ry="4" fill="#111318"/>
+    <path id="db2_b1" d="M1068 525 C1068 527.209 1075.163 529 1084 529 C1092.837 529 1100 527.209 1100 525 L1100 531 C1100 533.209 1092.837 535 1084 535 C1075.163 535 1068 533.209 1068 531 Z" fill="#111318"/>
+    <path id="db2_b2" d="M1068 533 C1068 535.209 1075.163 537 1084 537 C1092.837 537 1100 535.209 1100 533 L1100 539 C1100 541.209 1092.837 543 1084 543 C1075.163 543 1068 541.209 1068 539 Z" fill="#111318"/>
+    <path id="db2_b3" d="M1068 541 C1068 543.209 1075.163 545 1084 545 C1092.837 545 1100 543.209 1100 541 L1100 547 C1100 549.209 1092.837 551 1084 551 C1075.163 551 1068 549.209 1068 547 Z" fill="#111318"/>
+    <ellipse id="db3_top" cx="1084" cy="667" rx="16" ry="4" fill="#111318"/>
+    <path id="db3_b1" d="M1068 669 C1068 671.209 1075.163 673 1084 673 C1092.837 673 1100 671.209 1100 669 L1100 675 C1100 677.209 1092.837 679 1084 679 C1075.163 679 1068 677.209 1068 675 Z" fill="#111318"/>
+    <path id="db3_b2" d="M1068 677 C1068 679.209 1075.163 681 1084 681 C1092.837 681 1100 679.209 1100 677 L1100 683 C1100 685.209 1092.837 687 1084 687 C1075.163 687 1068 685.209 1068 683 Z" fill="#111318"/>
+    <path id="db3_b3" d="M1068 685 C1068 687.209 1075.163 689 1084 689 C1092.837 689 1100 687.209 1100 685 L1100 691 C1100 693.209 1092.837 695 1084 695 C1075.163 695 1068 693.209 1068 691 Z" fill="#111318"/>
+    <ellipse id="db4_top" cx="1222" cy="366.5" rx="18" ry="4.5" fill="#111318"/>
+    <path id="db4_b1" d="M1204 369 C1204 371.485 1212.059 373.5 1222 373.5 C1231.941 373.5 1240 371.485 1240 369 L1240 375.5 C1240 377.985 1231.941 380 1222 380 C1212.059 380 1204 377.985 1204 375.5 Z" fill="#111318"/>
+    <path id="db4_b2" d="M1204 378 C1204 380.485 1212.059 382.5 1222 382.5 C1231.941 382.5 1240 380.485 1240 378 L1240 384.5 C1240 386.985 1231.941 389 1222 389 C1212.059 389 1204 386.985 1204 384.5 Z" fill="#111318"/>
+    <path id="db4_b3" d="M1204 387 C1204 389.485 1212.059 391.5 1222 391.5 C1231.941 391.5 1240 389.485 1240 387 L1240 393.5 C1240 395.985 1231.941 398 1222 398 C1212.059 398 1204 395.985 1204 393.5 Z" fill="#111318"/>
+    <line id="l_cli_kal" x1="240" y1="366" x2="341.2" y2="318.2" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_cli_kal" points="348,315 341.2,322.9 337.6,315.3" fill="#111318"/>
+    <line id="l_cli_gld" x1="240" y1="366" x2="340.5" y2="368.8" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_cli_gld" points="348,369 338.4,372.9 338.6,364.5" fill="#111318"/>
+    <line id="l_pipe_r1" x1="540" y1="284" x2="651.7" y2="124.1" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_pipe_r1" points="656,118 654,128.2 647.1,123.4" fill="#111318"/>
+    <line id="l_pipe_r2" x1="540" y1="284" x2="648.6" y2="263.4" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_pipe_r2" points="656,262 647.4,267.9 645.9,259.6" fill="#111318"/>
+    <line id="l_pipe_r3" x1="540" y1="284" x2="650" y2="367.5" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_pipe_r3" points="656,372 645.9,369.6 651,362.9" fill="#111318"/>
+    <line id="l_gw_r3" x1="540" y1="592" x2="652.3" y2="392.5" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_gw_r3" points="656,386 655,396.3 647.7,392.2" fill="#111318"/>
+    <line id="l_gw_r4" x1="540" y1="592" x2="649.3" y2="537.4" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_gw_r4" points="656,534 649.4,542 645.6,534.5" fill="#111318"/>
+    <line id="l_gw_r5" x1="540" y1="592" x2="650" y2="673.5" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_gw_r5" points="656,678 645.9,675.7 650.9,669" fill="#111318"/>
+    <line id="l_cp_db4" x1="884" y1="379" x2="1190" y2="379" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_cp_db4" points="1198,379 1188.5,374.8 1188.5,383.2" fill="#111318"/>
+    <polyline id="l_pool_db4" points="1292,278 1292,379 1254,379" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_pool_db4" points="1246,379 1255.5,374.8 1255.5,383.2" fill="#111318"/>
+    <line id="l_bun_exp" x1="1245" y1="458" x2="1245" y2="506" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_bun_exp" points="1245,514 1240.8,504.5 1249.2,504.5" fill="#111318"/>
+    <line id="r_r1_mid" x1="802" y1="114" x2="846" y2="114" fill="none" stroke="#c8102e" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="ra_r1_mid" points="854,114 844.5,109.8 844.5,118.2" fill="#c8102e"/>
+    <line id="r_r1_db" x1="1000" y1="114" x2="1054" y2="114" fill="none" stroke="#c8102e" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="ra_r1_db" points="1062,114 1052.5,109.8 1052.5,118.2" fill="#c8102e"/>
+    <line id="r_ml_pool" x1="832" y1="258" x2="1149" y2="258" fill="none" stroke="#c8102e" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="ra_ml_pool" points="1157,258 1147.5,253.8 1147.5,262.2" fill="#c8102e"/>
+    <line id="r_r4_mid" x1="802" y1="534" x2="846" y2="534" fill="none" stroke="#c8102e" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="ra_r4_mid" points="854,534 844.5,529.8 844.5,538.2" fill="#c8102e"/>
+    <line id="r_r4_db" x1="1000" y1="534" x2="1054" y2="534" fill="none" stroke="#c8102e" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="ra_r4_db" points="1062,534 1052.5,529.8 1052.5,538.2" fill="#c8102e"/>
+    <line id="r_r5_mid" x1="802" y1="678" x2="846" y2="678" fill="none" stroke="#c8102e" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="ra_r5_mid" points="854,678 844.5,673.8 844.5,682.2" fill="#c8102e"/>
+    <line id="r_r5_db" x1="1000" y1="678" x2="1054" y2="678" fill="none" stroke="#c8102e" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="ra_r5_db" points="1062,678 1052.5,673.8 1052.5,682.2" fill="#c8102e"/>
+    <polyline id="r_bus_main" points="1245,648 1245,764 592,764 592,104 648,104" fill="none" stroke="#c8102e" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="ra_bus_r1" points="656,104 646.5,99.8 646.5,108.2" fill="#c8102e"/>
+    <line id="r_bus_r2" x1="592" y1="248" x2="648" y2="248" fill="none" stroke="#c8102e" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="ra_bus_r2" points="656,248 646.5,243.8 646.5,252.2" fill="#c8102e"/>
+    <polyline id="r_tap_r1" points="927,134 927,168 592,168" fill="none" stroke="#c8102e" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polyline id="r_tap_r4" points="927,554 927,588 592,588" fill="none" stroke="#c8102e" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polyline id="r_tap_r5" points="927,698 927,738 592,738" fill="none" stroke="#c8102e" stroke-width="1.7" stroke-miterlimit="10"/>
+    <line id="l_ext_pipe" x1="256" y1="116" x2="343.7" y2="242.8" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_ext_pipe" points="348,249 339.1,243.6 346,238.8" fill="#111318"/>
+    <line id="l_cli_sil" x1="240" y1="366" x2="342.4" y2="273" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_cli_sil" points="348,268 343.8,277.5 338.1,271.3" fill="#111318"/>
+    <line id="l_gw_dq" x1="320" y1="591" x2="246.3" y2="543.1" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_gw_dq" points="240,539 250.3,540.7 245.7,547.7" fill="#111318"/>
+    <line id="l_gw_dr" x1="320" y1="591" x2="247.5" y2="591" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_gw_dr" points="240,591 249.5,586.8 249.5,595.2" fill="#111318"/>
+    <line id="l_gw_ds" x1="320" y1="591" x2="246.3" y2="638.9" fill="none" stroke="#111318" stroke-width="1.7" stroke-miterlimit="10"/>
+    <polygon id="a_gw_ds" points="240,643 245.7,634.3 250.3,641.3" fill="#111318"/>
   </g>
 </svg>

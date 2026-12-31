@@ -17,6 +17,27 @@ Diagram berikut menggambarkan alur komputasi aktual sistem dari penarikan teleme
 
 *(Versi vektor skalabel tersedia di [`docs/assets/system_architecture.svg`](docs/assets/system_architecture.svg), dan file sumber asli VectorCraft di [`docs/assets/system_architecture.vectorcraft`](docs/assets/system_architecture.vectorcraft).)*
 
+### Penjelasan Alur Diagram (Panduan Baca End-to-End)
+
+Diagram di atas dibuat ringkas agar struktur sistem cepat terbaca; seluruh detail alur data, kode warna, dan perpindahan antar-komponen dijelaskan sebagai berikut:
+
+**Legenda Domain & Konvensi Garis**
+- **Hijau (*Data & Features*):** Penarikan telemetri, tabel *Silver Parquet*, metadata sirkuit & regulasi FIA 2027, serta *Gold Causal Checkpoints*.
+- **Kuning (*Bayesian & ML*):** Estimasi *Joint Kalman State-Space*, empat famili model *listwise ML*, dan penggabungan probabilitas *Log-Opinion Pool*.
+- **Ungu (*Strategy & Physics*):** Estimasi degradasi ban, proyeksi lap time kualifikasi, simulasi balapan *Monte Carlo*, serta komponen dossier strategi balapan utama.
+- **Biru (*Calibration & Live 2027*):** Evaluasi *Causal Expanding-Window OOF*, kalibrasi suhu & *DNF survival*, perintah operasional CLI `.\f1`, renderer PDF, dan struktur ekspor.
+- **Panah Hitam:** Aliran data maju (*forward data & inference flow*) dari sumber eksternal dan CLI melewati *Data Pipeline* / *Inference Gateway* menuju *Model Bundle* dan dossier akhir.
+- **Panah Merah:** Jalur pelatihan, kalibrasi, aliran probabilitas model ke *Log-Opinion Pool*, serta bus umpan balik *Weekly Retrain* pascabalapan yang memicu pembaruan Kalman dan pelatihan ulang 5 famili model.
+- **Ikon Silinder Hitam:** Penyimpanan lokal persisten di disk (prior Bayesian, cache simulasi strategi, metrik OOF, dan bundel produksi `sprint4_production_bundle.pkl`).
+
+**Urutan Alur Komputasi Tahap demi Tahap**
+1. **Input Eksternal & Operasional CLI (`External Feeds` & `2027 Live Ops -> Weekend CLI`):** Data telemetri diambil dari *Fast-F1* (dengan cadangan *OpenF1/Ergast*) bersama metadata sirkuit (`circuits.csv`) dan parameter regulasi FIA 2027 (`lineup_2027.csv`, `docs/2027_regulations_impact.md`). Saat pekan balapan berjalan, operator menjalankan perintah `.\f1` untuk mode *Pre-Weekend* atau *Live Sessions*.
+2. **Pipa Data & Pembentukan Fitur Kausal (`Data Pipeline` -> `Bayesian State-Space` & `Causal Checkpoints`):** Data mentah dinormalisasi dan disimpan ke *Silver Lake* (`data/raw/`). Mesin `Bayesian State-Space` menjalankan *Joint Kalman* untuk memisahkan skill pembalap dari performa mobil serta menerapkan *2-Tier Reset* (`2022`, `2026`, `2027`). Hasil prior digabung dengan fitur sesi yang sah untuk membentuk lima *Causal Checkpoints* (`CP-0`, `CP-S1`, `CP-S2`, `CP-Q`, `CP-R`) di *Gold Store* (`data/processed/`).
+3. **Pemodelan Paralel (`Listwise ML Models` & `Physics & Strategy`):** Setiap checkpoint dikirim ke **4 ML Families** (*Heuristic*, *Plackett-Luce*, *Listwise Softmax LightGBM*, dan *Self-Attention Neural Set-Ranker*). Secara paralel, modul **Physics & Strategy** menghitung kurva keausan ban & proyeksi waktu kualifikasi (`Tyre & Quali`), lalu menjalankan simulasi balapan **Monte Carlo** (`1,200` iterasi) untuk menghasilkan peluang strategi (`prob_strategy_sim`).
+4. **Evaluasi & Kalibrasi Kausal (`Backtest & Calibration`):** Seluruh famili model diuji pada skema *Causal Expanding-Window OOF* (`2022 R01 -> 2026 R23`) lalu melewati *Temperature Scaling* dan *DNF Survival Redistribution* (`Temp & DNF`) agar probabilitas terkalibrasi baik dan tepat berjumlah `1.0000` per sesi.
+5. **Agregasi & Penyimpanan Produksi (`Production Hub`):** Probabilitas terkalibrasi dari jalur ML dan strategi digabungkan dalam **Log-Opinion Pool** dengan bobot simpleks OOF optimal, lalu dibundel bersama *Causal Checkpoints* ke dalam **Model Bundle** (`sprint4_production_bundle.pkl`) dan disiapkan sebagai **2027 Exports**.
+6. **Inferensi Live, Dossier PDF, & Siklus Mingguan (`Inference Gateway` -> `Dossiers` -> `Weekly Retrain`):** Saat pekan balapan, *Inference Gateway* memuat bundel model, menerapkan simulasi *What-If Overrides* (penalti grid `-p` atau lintasan basah `-w`), menjalankan *Strategy Runner*, dan merender tiga dossier PDF editorial khusus sesi (**Qualifying 4p**, **Main Race 5p**, **Sprint 4p**) lewat *PDF Renderer*. Setiap Senin setelah balapan usai, jalur merah **Weekly Retrain** (`.\f1 retrain 2027`) menarik hasil ronde terbaru secara inkremental, memperbarui state Kalman, dan melatih ulang seluruh ensemble (~25 detik) untuk menghadapi ronde berikutnya.
+
 ### Empat Target Prediksi & Lima Checkpoint Kausal
 1. **Sprint Pole Position** (`CP-S1`: *Post-FP1*, khusus Sprint Weekend)
 2. **Sprint Race Winner** (`CP-S2`: *Post-Sprint Qualifying*, memakai *Pooled Main+Sprint Transfer*)
